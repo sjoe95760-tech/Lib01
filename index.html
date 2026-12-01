@@ -17,7 +17,22 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: C#</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<p><strong>Timestamp:</strong> 2026-12-01 07:24 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Swift was designed by Apple (led by Chris Lattner) and released in 2014 to replace Objective-C. Objective-C carried decades of legacy debt from Smalltalk and C, relying on dynamic message-passing, unchecked pointers, verbose syntax, and manual or loosely controlled runtime memory patterns. Swift was engineered from the ground up around three core tenets: <strong>Safety, Speed, and Expressiveness</strong>.</p>
+<p>From a programming language theory perspective, Swift is a multi-paradigm, strongly typed, statically typed language featuring a nominal type system with type inference. It bridges low-level system efficiency with high-level declarative abstractions. Its core logic centers on <strong>Protocol-Oriented Programming (POP)</strong>, value semantics, and safety-by-default—eliminating entire classes of common developer errors (such as null-pointer dereferences, buffer overflows, and uninitialized memory access) directly at compile time.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Swift draws syntactic inspiration from languages like Rust, Haskell, C#, and Ruby, presenting a clean, modern aesthetic that removes visual noise:</p>
+<ul>
+    <li><strong>Braces vs Indentation:</strong> Swift uses explicit curly braces <code>{}</code> to define execution blocks. Indentation is purely cosmetic.</li>
+    <li><strong>Semicolons:</strong> Semicolons (<code>;</code>) are optional and universally omitted unless separating multiple statements on a single line.</li>
+    <li><strong>Immutability by Default:</strong> Variables are declared using <code>let</code> (immutable/constant binding) or <code>var</code> (mutable binding). The compiler strictly enforces immutability.</li>
+    <li><strong>Control Flow:</strong> Conditional statements do not require parentheses around expressions (e.g., <code>if x &gt; 5 {}</code>), but braces are mandatory. Swift features <code>guard</code> statements, an early-exit idiom that binds unwrapped optional values to the outer scope while forcing a exit branch if conditions aren't met, avoiding nested "pyramids of doom."</li>
+    <li><strong>Exhaustive Pattern Matching:</strong> The <code>switch</code> statement is a powerful expression tool supporting destructuring, ranges, tuple matching, and type casting. All switch statements must be mathematically exhaustive at compile time.</li>
+    <li><strong>Organization:</strong> Swift eliminates header files (<code>.h</code>). Code is structured into modules. Extensions allow types to be</div><hr><div class='lesson'><h2>🔍 Deep Dive: C#</h2>
 <p><strong>Timestamp:</strong> 2026-11-30 04:54 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1205,30 +1220,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <ul>
   <li><strong>Symmetric Cryptography (Secret-Key Encryption):</strong> Uses a single shared secret key for both encryption and decryption. Fast and computationally efficient, it is ideal for bulk data encryption (e.g., full-disk encryption, TLS payload data). Common ciphers include <em>AES (Advanced Encryption Standard)</em> with key sizes of 128, 192, or 256 bits, and <em>ChaCha20</em>. Symmetric ciphers operate as either <strong>Block Ciphers</strong> (processing data in fixed chunks using modes like CBC or GCM) or <strong>Stream Ciphers</strong> (processing data bit-by-bit).</li>
 
-  <li><strong>Asymmetric Cryptography (Public-Key Encryption):</div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
-<p><strong>Timestamp:</strong> 2026-11-09 07:22 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Swift was created by Chris Lattner and Apple (introduced in 2014) to replace Objective-C as the primary language for Apple's platforms, while expanding into systems programming and server-side applications. Objective-C was hampered by its dynamic Smalltalk-style messaging layer built atop C, which introduced runtime overhead, poor safety guarantees, null pointer vulnerabilities, and archaic syntax.</p>
-<p>Swift’s core motto is <strong>"Safe by default, fast by design."</strong> From a programming language theory (PLT) perspective, Swift is a compiled, statically typed, multi-paradigm language that prioritizes:</p>
-<ul>
-  <li><strong>Protocol-Oriented Programming (POP):</strong> Preferring composition via protocols with default implementation extensions over traditional class-based inheritance hierarchies.</li>
-  <li><strong>Value Semantics over Reference Semantics:</strong> Emphasizing immutable data and copy-on-write structures to eliminate implicit shared mutable state.</li>
-  <li><strong>Type Safety & Expressiveness:</strong> Leveraging heavy static type inference, algebraic data types (ADTs via Enums), and compile-time null safety (Optionals).</li>
-  <li><strong>Direct LLVM Integration:</strong> Bypassing virtual machines or heavy runtimes to achieve performance on par with C++.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Swift uses a clean, modern C-family syntax heavily influenced by Rust, Haskell, and Python. It eliminates historical C syntactic boilerplate like mandatory semicolons, header files, and manual forward declarations.</p>
-<ul>
-  <li><strong>Structure:</strong> Code is organized into logical modules. Braces <code>{}</code> define scopes. Semicolons are optional and idiomatically omitted.</li>
-  <li><strong>Mutability Control:</strong> Explicit declaration of bindings via <code>let</code> (immutable value binding) and <code>var</code> (mutable variable binding). Immutable bindings are enforced strictly at compile time.</li>
-  <li><strong>Control Flow & Exhaustiveness:</strong> Statements like <code>switch</code> are mandatory-exhaustive and do not fall through by default. Control flow incorporates pattern matching directly (e.g., <code>if case</code>, <code>switch</code> over tuples, ranges, and types).</li>
-  <li><strong>Guards & Optionals:</strong> The <code>guard</code> statement enforces early exits, binding unwrapped optionals into the outer scope and reducing nested "pyramids of doom." Unwrapping uses strict patterns like <code>if let</code> or the null-coalescing operator <code>??</code>.</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>Swift rejects non-deterministic "stop-the-world" Garbage Collection (GC) in favor of <strong>Automatic Reference Counting (ARC)</strong> combined with aggressive <strong></div><hr>
+  <li><strong>Asymmetric Cryptography (Public-Key Encryption):</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
