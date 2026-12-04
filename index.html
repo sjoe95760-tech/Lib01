@@ -17,7 +17,32 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Rust</h2>
+<p><strong>Timestamp:</strong> 2026-12-04 06:30 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Rust was created by Graydon Hoare at Mozilla to eliminate the two historical banes of systems programming in C and C++: <strong>memory unsafety</strong> (buffer overflows, use-after-free, double frees) and <strong>data races in concurrent execution</strong>. Its foundational design philosophy is centered around <em>zero-cost abstractions</em>—providing high-level declarative idioms without incurring runtime performance penalties relative to hand-written imperative code.</p>
+<p>Architecturally, Rust defies simple paradigm classification:</p>
+<ul>
+    <li><strong>Not Object-Oriented (in the classical sense):</strong> Rust intentionally omits class-based inheritance, virtual method tables by default, and subtype polymorphism. Instead, it relies on structural composition and trait-based interfaces.</li>
+    <li><strong>Strongly Functional Influences:</strong> Heavily inspired by the ML family of languages (OCaml, Haskell), Rust features expression-oriented syntax, algebraic data types (enums), pattern matching, higher-order functions, and affine type systems.</li>
+    <li><strong>Procedural & Imperative Control:</strong> At the hardware boundary, Rust compiles directly to native machine code via LLVM, offering precise control over memory layouts, cache locality, inline assembly, and low-level pointer manipulation when explicitly gated inside <code>unsafe</code> blocks.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Rust adopts a C-style block syntax using curly braces (<code>{}</code>) for scoping and semicolons (<code>;</code>) as statement terminators. However, its control flow is fundamentally <strong>expression-based</strong> rather than statement-based. In Rust, almost every construct yields a value.</p>
+<pre><code>// Semicolon suppression transforms an expression into an implicit return value
+fn calculate_tax(income: f64) -&gt; f64 {
+    if income &gt; 100_000.0 {
+        income * 0.30
+    } else {
+        income * 0.15
+    }
+}
+</code></pre>
+<p>Key structural and syntactic rules include:</p>
+<ul>
+    <li><strong>Implicit Return:</strong> Omitting the trailing semicolon on the final line of a block evaluates that expression as the block's return value. Adding a semicolon evaluates the expression, drops its result, and returns the unit type <code>()</div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
 <p><strong>Timestamp:</strong> 2026-12-01 07:24 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1201,26 +1226,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <p><strong>Timestamp:</strong> 2026-11-10 00:56 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
-<p>Python was conceived in late 1989 by Guido van Rossum as a successor to the ABC language, designed to bridge the gap</div><hr><div class='lesson'><h2>🔍 Deep Dive: Cryptography</h2>
-<p><strong>Timestamp:</strong> 2026-11-09 17:55 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>Cryptography is the science of using mathematical algorithms to encrypt, decrypt, authenticate, and verify data. It serves as the absolute backbone of modern information security, transforming plaintext data into unreadable ciphertext to protect information at rest, in transit, and in use.</p>
-<p>Without cryptography, the modern digital economy would collapse. Plaintext communications across networks would leave sensitive data vulnerable to widespread eavesdropping, session hijacking, and data tampering. Cryptography directly addresses core information security guarantees:</p>
-<ul>
-  <li><strong>Confidentiality:</strong> Ensures unauthorized parties cannot read sensitive data.</li>
-  <li><strong>Integrity:</strong> Ensures data has not been modified, corrupted, or tampered with in transit or storage.</li>
-  <li><strong>Authentication:</strong> Verifies the identity of users, systems, or data origins.</li>
-  <li><strong>Non-Repudiation:</strong> Provides proof of the origin and integrity of data, preventing a sender from denying they sent a message.</li>
-</ul>
-
-<h3>2. How It Works</h3>
-<p>Cryptography relies on distinct mathematical primitives and operational frameworks designed for specific security goals:</p>
-
-<ul>
-  <li><strong>Symmetric Cryptography (Secret-Key Encryption):</strong> Uses a single shared secret key for both encryption and decryption. Fast and computationally efficient, it is ideal for bulk data encryption (e.g., full-disk encryption, TLS payload data). Common ciphers include <em>AES (Advanced Encryption Standard)</em> with key sizes of 128, 192, or 256 bits, and <em>ChaCha20</em>. Symmetric ciphers operate as either <strong>Block Ciphers</strong> (processing data in fixed chunks using modes like CBC or GCM) or <strong>Stream Ciphers</strong> (processing data bit-by-bit).</li>
-
-  <li><strong>Asymmetric Cryptography (Public-Key Encryption):</div><hr>
+<p>Python was conceived in late 1989 by Guido van Rossum as a successor to the ABC language, designed to bridge the gap</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
