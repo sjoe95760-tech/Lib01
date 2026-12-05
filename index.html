@@ -17,7 +17,12 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<div class='lesson'><h2>🔍 Deep Dive: SQL</h2>
+<p><strong>Timestamp:</strong> 2026-12-05 12:49 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>SQL (Structured Query Language) was created in the early 1970s by Donald Chamberlin and Raymond Boyce at IBM, rooted directly in Edgar F. Codd’s landmark 1970 paper introducing the <em>Relational Model for Data Banks</em>. Prior to SQL, database interaction was procedural and navigational (e.g., CODASYL, hierarchical models): developers had to write low-level code explicitly instructing the computer how to traverse physical pointers on disk to retrieve records.</p>
+<p>SQL was designed to solve the <strong>Physical Data Independence</strong> problem by decoupling the logical representation of data from its underlying physical storage engine. It is fundamentally a <strong>declarative, domain-specific programming language based on First-Order Predicate Logic and Relational Algebra</strong>. Rather than using Object-Oriented (OOP), Functional, or Procedural paradigms as primary primitives, SQL operates on relations (tables) containing sets of tuples (</div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
 <p><strong>Timestamp:</strong> 2026-12-05 03:56 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1131,41 +1136,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
     else -&gt; "Unknown"
 }</code></pre>
     </li>
-    <li><strong>Top-Level Structure:</div><hr><div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
-<p><strong>Timestamp:</strong> 2026-11-11 01:34 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>JavaScript was created in 1995 by Brendan Eich at Netscape in just ten days. Originally designed as a lightweight, interpreted scripting language to make HTML documents interactive, it was forced to adopt a C/Java-like syntax for commercial marketing reasons despite drawing its foundational mechanics from <strong>Scheme</strong> (first-class functions and lexical scoping) and <strong>Self</strong> (prototypal inheritance).</p>
-<p>JavaScript is fundamentally a multi-paradigm, dynamic, dynamically typed language. It solves the problem of runtime dynamic behavior across unpredictable execution environments. Rather than compelling developers into a strict object-oriented or purely functional structure, it provides malleable primitives that allow procedural, object-oriented (prototypal), and functional programming paradigms to coexist seamlessly. Its governing design ethos prioritizes high flexibility, backward compatibility ("don't break the web"), and non-blocking I/O.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>JavaScript inherits its block structure, braces (<code>{}</code>), and operator syntax from the C family. Statements are logically terminated by semicolons, though the engine implements Automatic Semicolon Insertion (ASI), a parser mechanism that injects implicit semicolons during parsing—a feature that remains a common vector for edge-case syntax bugs.</p>
-<p>Key syntactic rules and flow control features include:</p>
-<ul>
-  <li><strong>Lexical Scoping:</strong> Modern JavaScript uses <code>const</code> and <code>let</code> to enforce block-level scoping. The legacy <code>var</code> keyword exhibits function-level scoping and variable hoisting (where declarations are moved to the top of their execution context during parsing).</li>
-  <li><strong>Dynamic & Weak Typing:</strong> Types are bound to values, not variables. Implicit coercion rules are aggressively applied during operations (e.g., <code>'5' + 3</code> results in <code>'53'</code>, whereas <code>'5' - 3</code> yields <code>2</code>). Strict equality (<code>===</code>) is required to bypass type coercion during comparisons.</li>
-  <li><strong>Module Systems:</strong> Code structure relies on official ES Modules (ESM) using static <code>import</code> and <code>export</code> statements, replacing legacy asynchronous module formats (AMD) and server-side CommonJS (<code>require</code>/<code>module.exports</code>).</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>JavaScript delegates memory management entirely to the runtime engine (such as V8, JavaScriptCore, or SpiderMonkey). Developers do not perform explicit memory allocation or deallocation (such as C's <code>malloc</code>/<code>free</code>) nor rely on compile-time ownership tracking (like Rust).</p>
-
-<p>Engines employ automated <strong>Tracing Garbage Collection</strong>, typically implemented via a generational garbage collector:</p>
-<ul>
-  <li><strong>Mark-and-Sweep Algorithm:</strong> The GC identifies "roots" (global objects, currently executing stack frames/variables) and recursively traverses all referenced object graphs. Unreachable objects are marked for collection and freed during the sweep phase.</li>
-  <li><strong>Generational Collection:</strong> Memory is split into the <em>Young Generation</em> (short-lived allocations, collected via fast parallel scavengers) and the <em>Old Generation</em> (surviving objects, managed via full mark-sweep-compact cycles).</li>
-  <li><strong>Memory Leak Vectors:</strong> Unintended references retained via uncleaned closures, dangling event listeners, global variable pollution, or detached DOM nodes prevent the tracing collector from freeing memory.</li>
-</ul>
-
-<h3>4. Paradigms & Tactics</h3>
-<p>JavaScript's core architecture dictates specific approaches to structural layout, concurrency, and control flow:</p>
-
-<p><strong>Object-Oriented Programming (Prototypal):</strong> JavaScript does not possess traditional classical inheritance. The <code>class</code> keyword introduced in ES6 is purely syntactic sugar over standard dynamic prototype chains. Every object holds an internal link (<code>[[Prototype]]</code>) to another object. Property lookups traverse up this chain until the property is found or <code>null</code> is reached.</p>
-
-<p><strong>Concurrency & Event Loop:</strong> JavaScript operates on a <em>single-threaded, non-blocking event loop</em> execution model using a single call stack.
-<ul>
-  <li><strong>Asynchronous Tactics:</strong> Non-blocking operations rely on callbacks, Promises, and the <code>async/await</code> syntax.</li>
-  <li><strong>Microtasks vs. Macrotasks:</strong> Execution priorities are strictly scheduled. Microtasks (Promise resolutions, <code>queueMicrotask</code>) clear entirely after the</div><hr>
+    <li><strong>Top-Level Structure:</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
