@@ -17,7 +17,18 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<p><strong>Timestamp:</strong> 2026-12-05 03:56 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>C++ was created in 1979 by Bjarne Stroustrup (originally named "C with Classes") at Bell Labs. Stroustrup's goal was to synthesize the bare-metal execution speed, precise hardware control, and system-level utility of C with the high-level structural abstractions for large-scale software design found in Simula.</p>
+<p>The fundamental philosophical foundation of C++ is the <strong>Zero-Overhead Principle</strong> (or zero-cost abstractions): <em>What you don't use, you don't pay for. And further, what you do use, you couldn't hand-code any better.</em> C++ refuses to place an interpreter, virtual machine, or mandatory runtime execution layer between the developer's source code and the underlying host hardware architecture.</p>
+<p>Architecturally, C++ is a <strong>multi-paradigm language</strong> by design, refusing to force developers into a single conceptual model. It fully supports:</p>
+<ul>
+  <li><strong>Procedural Programming:</strong> Direct manipulation of memory, global state, structural functions, and deterministic CPU flow.</li>
+  <li><strong>Object-Oriented Programming (OOP):</strong> User-defined types, strict access encapsulations, dynamic polymorphism via dynamic dispatch tables, and class hierarchies.</li>
+  <li><strong>Generic Programming:</strong> Parameterized compile-time metaprogramming using templates, enabling hyper-efficient algorithms divorced from data structure layouts.</li>
+  <li><strong>Functional Programming:</strong> First-class anonymous functions (lambdas), immutable expressions (<code>constexpr</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
 <p><strong>Timestamp:</strong> 2026-12-04 22:51 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1154,100 +1165,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <p><strong>Concurrency & Event Loop:</strong> JavaScript operates on a <em>single-threaded, non-blocking event loop</em> execution model using a single call stack.
 <ul>
   <li><strong>Asynchronous Tactics:</strong> Non-blocking operations rely on callbacks, Promises, and the <code>async/await</code> syntax.</li>
-  <li><strong>Microtasks vs. Macrotasks:</strong> Execution priorities are strictly scheduled. Microtasks (Promise resolutions, <code>queueMicrotask</code>) clear entirely after the</div><hr><div class='lesson'><h2>🔍 Deep Dive: Web Application Security</h2>
-<p><strong>Timestamp:</strong> 2026-11-10 21:35 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p><strong>Web Application Security</strong> is the practice of protecting web applications, web APIs, and the underlying web services from malicious threats throughout their entire lifecycle. Because web applications are publicly accessible by design and frequently handle sensitive user inputs, financial data, and personal information, they serve as the primary attack surface for modern enterprise breaches.</p>
-
-<p>In the modern business ecosystem, web applications are no longer simple static pages; they are complex dynamic software systems communicating across multi-tier networks, cloud databases, and microservice architectures. Failing to secure these systems exposes organizations to unauthorized data exfiltration, ransomware deployment, regulatory penalties (such as GDPR, PCI-DSS, or HIPAA violations), and severe brand damage.</p>
-
-<h3>2. How It Works</h3>
-<p>Web application security operates on the principle of continuous validation across the HTTP request-response cycle and the underlying application stacks. Web applications communicate over a stateless protocol (HTTP/HTTPS), relying on sessions, tokens, and logic checks to process requests securely.</p>
-
-<p>Security mechanisms are implemented at multiple layers of the application stack:</p>
-<ul>
-  <li><strong>Transport Layer Security (TLS):</strong> Encrypts network traffic to prevent eavesdropping and man-in-the-middle (MitM) attacks.</li>
-  <li><strong>Input Sanitization & Output Encoding:</strong> Ensures that data submitted by users is treated strictly as data, never as executable code or database commands.</li>
-  <li><strong>Authentication & Session Management:</strong> Validates user identity (via credentials, multi-factor authentication, or OAuth/OIDC) and securely tracks active sessions (using secure HTTP cookies or JSON Web Tokens).</li>
-  <li><strong>Authorization & Access Control:</strong> Enforces access permissions server-side to restrict authenticated users to their authorized data and capabilities.</li>
-  <li><strong>Security Headers & Browser Controls:</strong> Instructs client browsers on how to enforce origin security policies via mechanisms like Content Security Policy (CSP) and Cross-Origin Resource Sharing (CORS).</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-<p>Security analysts categorize web application vulnerabilities using models like the OWASP Top 10. Below are common attack vectors alongside their primary defenses:</p>
-
-<ul>
-  <li>
-    <strong>SQL Injection (SQLi)</strong>
-    <br><em>Attack:</em> An attacker inserts malicious SQL code into input fields, instructing the back-end database to execute arbitrary commands, bypass authentication, or exfiltrate databases.
-    <br><em>Defense:</em> Use parameterized queries (prepared statements) and Object-Relational Mapping (ORM) engines that isolate input data from the SQL command structure.
-  </li>
-  <li>
-    <strong>Cross-Site Scripting (XSS)</strong>
-    <br><em>Attack:</em> Malicious JavaScript is injected into trusted web applications, executing within benign users' browser contexts to hijack session tokens or deface content.
-    <br><em>Defense:</em> Apply context-aware output encoding (HTML, JavaScript, CSS), utilize dynamic client frameworks (React, Angular) that escape data by default, and deploy strict Content Security Policies (CSP).
-  </li>
-  <li>
-    <strong>Broken Object Level Authorization (BOLA / IDOR)</strong>
-    <br><em>Attack:</em> An attacker modifies resource identifiers in API requests (e.g., <code>/api/user/1001</code> to <code>/api/user/1002</code>) to access unauthorized records.
-    <br><em>Defense:</em> Implement strict server-side access control checks for every user request that query authorization rules based on session context rather than client-supplied inputs.
-  </li>
-  <li>
-    <strong>Server-Side Request Forgery (SSRF)</strong>
-    <br><em>Attack:</em> An attacker forces a server-side application to make unauthorized HTTP requests to internal networks, cloud metadata services, or loopback interfaces.
-    <br><em>Defense:</em> Enforce strict URL whitelist filtering, isolate network egress traffic, and block direct server access to cloud metadata endpoints (e.g., IMDSv2 in AWS).
-  </li>
-</ul>
-
-<h3>4. Real-World Examples</h3>
-<p>Understanding major security incidents contextualizes the business and technical risks of web application security flaws:</p>
-
-<ul>
-  <li><strong>The Equifax Breach (2017):</strong> Caused by an unpatched remote code execution vulnerability in Apache Struts (a popular Java web app framework). Attackers exploited this flaw to access the internal network, leading to the theft of sensitive personal and financial data belonging to nearly 148 million individuals.</li>
-  <li><strong>The Capital One Breach (2019):</strong> Involved a Server-Side Request Forgery (SSRF) attack exploiting a misconfigured Web Application Firewall (WAF) deployed on AWS. The attacker leveraged the vulnerability to access internal instance metadata credentials, exfiltrating over 100 million customer records stored in Amazon S3 buckets.</li>
-</ul>
-
-<h3>5. Tools & Frameworks</h3>
-<p>Modern security analysts and developers utilize an ecosystem of specialized tooling to audit, monitor, and defend web applications:</p>
-
-<ul>
-  <li><strong>Testing Tools (DAST & Penetration Testing):</strong>
-    <ul>
-      <li><em>Burp Suite Professional / OWASP ZAP:</em> Industry-standard proxy tools used for manual dynamic analysis, request manipulation, and vulnerability scanning.</li>
-    </ul>
-  </li>
-  <li><strong>Code Analysis Tools (SAST & SCA):</strong>
-    <ul>
-      <li><em>SonarQube, Snyk, Semgrep:</em> Static Application Security Testing (SAST) engines that analyze raw source code for security flaws and Software Composition Analysis (SCA) tools that monitor third-party dependencies for known vulnerabilities (CVEs).</li>
-    </ul>
-  </li>
-  <li><strong>Defensive Technologies (WAF & RASP):</strong>
-    <ul>
-      <li><em>Web Application Firewalls (Cloudflare, AWS WAF, ModSecurity):</em> Filter, monitor, and block malicious HTTP traffic targeted at web services.</li>
-      <li><em>Runtime Application Self-Protection (RASP):</em> Tools embedded directly within the application execution runtime to intercept attacks in real time.</li>
-    </ul>
-  </li>
-  <li><strong>Standards & Guidance:</strong>
-    <ul>
-      <li><em>OWASP ASVS (Application Security Verification Standard):</em> A structured benchmark detailing technical requirements for designing, building, and testing secure web applications.</li>
-    </ul>
-  </li>
-</ul>
-
-<h3>6. How a Security Professional Thinks About It</h3>
-<p>A senior security analyst views web application security through a lens of <strong>zero trust</strong>, <strong>defense-in-depth</strong>, and <strong>threat modeling</strong>.</p>
-
-<p>Instead of viewing a web app as a single entry point, an analyst maps out trust boundaries—where data transitions from untrusted clients to internal systems. The core mindset centers on the rule: <em>All input is malicious until proven otherwise, and client-side controls offer zero security guarantee.</em></p>
-
-<p>When approaching an application, a security professional asks key questions:</p>
-<ul>
-  <li>What data is being processed, and what are the consequences if it is leaked or modified?</li>
-  <li>How does the application establish user identity, and can access controls be bypassed or manipulated?</li>
-  <li>Are third-party components patched and verified securely?</li>
-  <li>How can we move security testing "left" into the development pipeline (DevSecOps) so vulnerabilities are fixed prior to deployment?</li>
-</ul>
-<p>Ultimately, modern web application security is not a single tool or a post-development checklist; it is an integrated process of continuous threat modeling, automated auditing, secure software design, and real-world defense execution.</p></div><hr>
+  <li><strong>Microtasks vs. Macrotasks:</strong> Execution priorities are strictly scheduled. Microtasks (Promise resolutions, <code>queueMicrotask</code>) clear entirely after the</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
