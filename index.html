@@ -17,7 +17,18 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Java</h2>
+<div class='lesson'><h2>🔍 Deep Dive: PHP</h2>
+<p><strong>Timestamp:</strong> 2026-12-06 11:04 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>PHP (originally <em>Personal Home Page</em>, now the recursive acronym <em>PHP: Hypertext Preprocessor</em>) was birthed by Rasmus Lerdorf in 1994 to solve a pragmatic engineering problem: efficiently rendering dynamic HTML pages and managing state over CGI binaries written in C. Unlike general-purpose systems languages designed for persistent processes, PHP was built around the fundamental architectural principle of <strong>"Shared-Nothing" per-request execution</strong>. Every HTTP request runs in isolated state: memory is initialized, the script executes, the response is rendered, and all allocated resources are instantly discarded by the execution runtime engine.</p>
+<p>Architecturally, PHP is a modern multi-paradigm dynamic language. While its beginnings were strictly procedural with inline templating syntax, PHP underwent a complete language-theoretic overhaul through the Zend Engine iterations (PHP 5, 7, and 8). Today, it features a robust nominal Type System (gradual typing), strict Object-Oriented Programming (OOP), functional programming primitives (first-class functions, closures, pure arrow functions), dynamic meta-programming, and stackful coroutines via Fibers.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>PHP inherits its core syntax heavily from the C/C++ lineage, combined with dynamic features influenced by Perl (such as variable sigils). Key syntactic mechanics include:</p>
+<ul>
+    <li><strong>Sigils & Explicit Variables:</strong> All variables are declared with a leading <code>$</code> sigil (e.g., <code>$request</code>). Variable names are context-sensitive pointers bound to internal data containers (<code>zval</code>).</li>
+    <li><strong>Lexical Scoping & Delimiters:</strong> Code blocks use standard C-style braces <code>{}</code> and explicit statement-</div><hr><div class='lesson'><h2>🔍 Deep Dive: Java</h2>
 <p><strong>Timestamp:</strong> 2026-12-06 02:05 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1098,32 +1109,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 
 <h3>3. Memory Management</h3>
 <p>HTML and CSS do not expose manual memory management primitives (such as allocation pointers or manual deallocation), nor do they expose explicit garbage collection APIs to the developer. Memory management is completely abstracted and delegated to the host runtime engine (e.g., Chromium's Blink, Firefox's Gecko, Safari's WebKit).</p>
-<p>Under the hood, browser engines manage layout memory via native host environments (predominantly C++ or Rust):</p></div><hr><div class='lesson'><h2>🔍 Deep Dive: C#</h2>
-<p><strong>Timestamp:</strong> 2026-11-12 04:43 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>C# was designed in 2000 by Anders Hejlsberg at Microsoft as a core component of the .NET initiative. Originally created to provide a type-safe, component-oriented, object-oriented language for business and enterprise applications, C# solved key operational issues inherent in C++ (such as manual memory allocation, complex header files, and unsafe pointer arithmetic) while avoiding the implementation lock-in and performance bottlenecks of early Java virtual machines.</p>
-
-<p>From a programming language theory perspective, C# began as a classic imperative, strongly-typed, object-oriented language (OOP). However, over two decades of rapid evolution, it has morphed into a sophisticated, multi-paradigm language that blends strong object-oriented design with first-class functional programming semantics and low-level systems capabilities:</p>
-
-<ul>
-    <li><strong>Object-Oriented Core:</strong> Strict nominal subtyping, single-class inheritance, multiple interface implementation, and explicit polymorphism.</li>
-    <li><strong>Functional Capabilities:</strong> Monadic sequence processing (LINQ), higher-order functions (delegates, lambda expressions), pattern matching, algebraic data types (records, positional patterns), and immutability primitives.</li>
-    <li><strong>Managed System Programming:</strong> Safe low-level pointer-like semantics (`Span<T>`, `Memory<T>`, `ref struct`) allowing developers to operate directly on contiguous memory without garbage collector overhead or memory safety violations.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>C# uses a C-style syntax bounded by curly braces (`{}`) and explicit statement termination with semicolons (`;`). It is whitespace-insensitive and relies on rigid structural boundaries enforced by its nominal type system.</p>
-
-<p>Code organization is top-down hierarchical:</p>
-<pre><code>Global Statements / File-Scoped Namespaces
- └── Namespaces
-      └── Types (Classes, Structs, Interfaces, Records, Enums, Delegates)
-           └── Members (Fields, Properties, Methods, Events, Indexers)</code></pre>
-
-<p>Key syntactic mechanics include:</p>
-<ul>
-    <li><strong>Properties over Getter/Setter Boilerplate:</strong> First-class syntax for encapsulated field access</div><hr>
+<p>Under the hood, browser engines manage layout memory via native host environments (predominantly C++ or Rust):</p></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
