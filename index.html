@@ -17,7 +17,26 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Java</h2>
+<p><strong>Timestamp:</strong> 2026-12-06 02:05 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Java was engineered at Sun Microsystems in the mid-1990s primarily to address the acute software engineering failure modes of C and C++: memory corruption, dangling pointers, platform-specific system dependencies, and low cross-platform portability. Its foundational design philosophy is encapsulated by the doctrine <em>"Write Once, Run Anywhere" (WORA)</em>. This architectural portability is achieved by compiling source code not to machine-native binary, but to an intermediate bytecode executed within a sandboxed software engine: the Java Virtual Machine (JVM).</p>
+<p>From a programming language theory perspective, classical Java is a statically typed, nominally typed, class-based Object-Oriented (OOP) language. It intentionally omitted unsafe features like direct pointer arithmetic, operator overloading, and explicit manual deallocation. Over time, Java has evolved into a multi-paradigm language. While its core spine remains strongly object-oriented, modern iterations seamlessly incorporate functional constructs (lambda expressions, streams, immutability via records, and pattern matching), shifting its focus from verbose boilerplate toward high-level domain modeling and runtime safety.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Java inherits its basic syntax directly from the C/C++ family. Statements end with explicit semicolons (<code>;</code>), code blocks are visually and lexically defined by curly braces (<code>{}</code>), and whitespace is syntactically meaningless. Code structure is strictly hierarchical: code is partitioned into <strong>Packages</strong> (namespaces), which contain <strong>Classes</strong> and <strong>Interfaces</strong>, which in turn contain fields and methods.</p>
+<p>Key structural rules include:</p>
+
+<ul>
+  <li><strong>File/Class Correlation:</strong> A public class must reside in a file named identically to that class (e.g., <code>OrderProcessor.java</code> must contain <code>public class OrderProcessor</code>).</li>
+  <li><strong>Type System Rigor:</strong> Java enforces a strict dual-type hierarchy: primitive types (<code>int</code>, <code>boolean</code>, <code>double</code>, etc., allocated on the stack) vs. reference types (subclasses of <code>java.lang.Object</code>, allocated on the heap). While autoboxing unifies them syntactically, they remain distinct at the bytecode level.</li>
+  <li><strong>Control Flow:</strong> Standard structured control constructs govern execution (<code>if/else</code>, <code>switch</code> expressions, standard/enhanced <code>for</code> loops, <code>while</code> loops). Flow can also be non-locally interrupted via explicit exception control blocks (<code>try-catch-finally</code> or <code>try-with-resources</code>).</li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>Java entirely abstracts manual dynamic memory allocation away from the software engineer. Developers construct object instances using the <code>new</code> keyword on the heap, but never explicitly deallocate memory. There are no raw pointers, memory references, or Rust-like explicit ownership semantics exposed to application code.</p>
+<p>Memory lifecycle</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
 <p><strong>Timestamp:</strong> 2026-12-05 20:59 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1104,49 +1123,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 
 <p>Key syntactic mechanics include:</p>
 <ul>
-    <li><strong>Properties over Getter/Setter Boilerplate:</strong> First-class syntax for encapsulated field access</div><hr><div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
-<p><strong>Timestamp:</strong> 2026-11-11 16:43 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>Network Security encompasses the set of technologies, policies, and practices designed to protect the usability, integrity, confidentiality, and availability of an organization's network infrastructure and data in transit. In modern enterprise environments, networks act as the circulatory system of IT operations, carrying sensitive payloads across local networks, cloud environments, and hybrid endpoints.</p>
-<p>Without robust network security, organizations face catastrophic risks: unauthorized access to critical databases, lateral movement by malicious actors, data exfiltration, service disruptions via Distributed Denial of Service (DDoS) attacks, and Man-in-the-Middle (MitM) eavesdropping. Securing the network layer ensures that even if an individual device is compromised, the breach remains contained and preventable from spreading across the broader corporate ecosystem.</p>
-
-<h3>2. How It Works</h3>
-<p>Network security operates through a layered approach—often referred to as Defense-in-Depth—spanning physical, technical, and administrative controls across the OSI (Open Systems Interconnection) and TCP/IP models.</p>
-<ul>
-  <li><strong>Traffic Inspection & Filtering:</strong> Firewalls and intrusion detection/prevention systems (IDS/IPS) inspect inbound and outbound packets against access control lists (ACLs) and signature databases, analyzing headers, state protocols, and payload contents (Deep Packet Inspection or DPI).</li>
-  <li><strong>Segmentation & Isolation:</strong> By dividing networks into virtual local area networks (VLANs) or micro-segmented zones using software-defined networking (SDN), network architects enforce strict boundaries that block unauthenticated traffic between internal zones.</li>
-  <li><strong>Encryption in Transit:</strong> Cryptographic protocols such as Transport Layer Security (TLS 1.3) and IPsec establish secure tunnels across untrusted media, safeguarding data confidentiality and authenticity.</li>
-  <li><strong>Identity & Access Control:</strong> Network Access Control (NAC) solutions enforce device compliance (802.1X) before granting network access, verifying health posture and user authorization via Centralized Identity Providers (IdP).</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-<p>Understanding the interplay between offensive exploitation techniques and defensive controls is critical for effective threat mitigation:</p>
-<ul>
-  <li><strong>Reconnaissance & Scanning:</strong> 
-    <br><em>Offense:</em> Attackers utilize TCP SYN scans, port enumeration, and banner grabbing to discover active hosts and vulnerable services.
-    <br><em>Defense:</em> Implement strict ingress/egress firewall rules, rate-limiting, and port-knocking techniques; deploy honeypots to detect scan activity.
-  </li>
-  <li><strong>Man-in-the-Middle (MitM) & Spoofing:</strong>
-    <br><em>Offense:</em> Threat actors execute ARP poisoning, DNS spoofing, or rogue Wi-Fi access points to intercept and manipulate unencrypted communications.
-    <br><em>Defense:</em> Enforce Dynamic ARP Inspection (DAI), DHCP Snooping, strict TLS enforcement, and DNSSEC.
-  </li>
-  <li><strong>Distributed Denial of Service (DDoS):</strong>
-    <br><em>Offense:</em> Botnets overwhelm targets using UDP floods, SYN floods, or HTTP application-layer flood attacks to deplete system resources.
-    <br><em>Defense:</em> Deploy cloud scrubbing services, Anycast routing, rate-limiting, and Web Application Firewalls (WAF).
-  </li>
-  <li><strong>Lateral Movement:</strong>
-    <br><em>Offense:</em> Attackers compromise a low-privilege host and leverage stolen credentials via Pass-the-Hash, SSH tunneling, or SMB exploitation to traverse the internal network.
-    <br><em>Defense:</em> Enforce Zero Trust Network Access (ZTNA), micro-segmentation, strictly disable unnecessary protocol features (e.g., LLMNR/NBT-NS), and monitor traffic with Network Detection and Response (NDR) solutions.
-  </li>
-</ul>
-
-<h3>4. Real-World Examples</h3>
-<p><strong>The Target Data Breach (2013):</strong> Attackers breached Target's internal network using compromised credentials from a third-party HVAC vendor. Because the internal network lacked granular segmentation, the attackers were able to pivot laterally from the vendor-accessible zone directly into the Point-of-Sale (POS) environment, exfiltrating millions of payment card details. This breach redefined modern network segmentation practices.</p>
-<p><strong>The Dyn DDoS Attack (2016):</strong> A massive botnet compromised of IoT devices running the Mirai malware launched a synchronized volume flood against Dyn, a major DNS provider. The overwhelming traffic disrupted DNS resolution services for major platforms globally, demonstrating how network infrastructure dependencies can pose systemic operational risks.</p>
-
-<h3>5. Tools & Frameworks</h3>
-<p>Security professionals rely on standard toolsets and governance frameworks to design, operate, and assess network security posture</div><hr>
+    <li><strong>Properties over Getter/Setter Boilerplate:</strong> First-class syntax for encapsulated field access</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
