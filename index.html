@@ -17,7 +17,27 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
+<p><strong>Timestamp:</strong> 2026-12-07 01:33 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>JavaScript was created in 1995 by Brendan Eich at Netscape under extreme time constraints (famously prototyped in 10 days). Its original mandate was to serve as a lightweight, accessible "glue language" for the browser, enabling non-professional developers to manipulate DOM elements, handle client-side form validation, and inject dynamism into web pages without requiring full server round-trips.</p>
+<p>Architecturally, JavaScript is a multi-paradigm language formed by an idiosyncratic confluence of dynamic programming language concepts:</p>
+<ul>
+    <li><strong>Scheme:</strong> First-class functions, higher-order functions, and lexical closures.</li>
+    <li><strong>Self:</strong> Prototype-based delegation rather than class-based inheritance.</li>
+    <li><strong>Java/C:</strong> Syntax surface structure (curly braces, C-style statements) engineered intentionally to appeal to 1990s enterprise developers.</li>
+</ul>
+<p>JavaScript solved the critical problem of real-time client-side interactivity. With the introduction of V8 (JIT compilation) and Node.js, JavaScript evolved from a simple browser scripting engine into an isomorphic, ubiquitous runtime operating across browsers, edge nodes, backend services, mobile devices, and embedded systems.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>JavaScript utilizes a C-family, block-scoped syntax structured by curly braces <code>{}</code>. Statements are delimited by semicolons, though the language engine includes an Automatic Semicolon Insertion (ASI) mechanism—a source of historic syntactic ambiguity that leads most systems architects to mandate explicit semicolon usage via linters.</p>
+<p>Key structural elements include:</p>
+<ul>
+    <li><strong>Dynamic & Weak Typing:</strong> Types are associated with runtime values, not static variable declarations. Dynamic type coercion occurs automatically during binary operations (e.g., <code>"5" - 1 === 4</code>, but <code>"5" + 1 === "51"</code>). Strict equality (<code>===</code>) is preferred over abstract equality (<code>==</code>) to bypass coercion edge cases.</li>
+    <li><strong>Variable Binding Mechanics:</strong> 
+        <ul>
+            <li><code>var</code>: Function-scoped or globally scoped, subject to variable hoisting</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
 <p><strong>Timestamp:</strong> 2026-12-06 19:36 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1122,31 +1142,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
     <strong>Web Application Logic & Injection Exploitation:</strong>
     <ul>
       <li><em>Offensive Technique:</em> Exploiting Server-Side Request Forgery (SSRF) or SQL Injection (SQLi) to exfiltrate database contents or bypass network controls to hit backend cloud metadata endpoints.</li>
-      <li><em>Defensive Control:</em> Input sanitization, parameterized database queries, strict egress filtering, and deployment of Web Application Firewalls (WAF) operating with positive security</div><hr><div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
-<p><strong>Timestamp:</strong> 2026-11-13 10:15 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Created in 1995 by Yukihiro "Matz" Matsumoto, Ruby was designed with a single overarching goal: human productivity and developer joy, grounded in the <em>Principle of Least Surprise</em> (POLS). From a programming language theory standpoint, Ruby synthesizes the pure object-oriented paradigm of Smalltalk, the text-processing pragmatic scripting capabilities of Perl, the meta-linguistic abstraction of Lisp, and the clean syntax of Eiffel and Ada.</p>
-
-<p>Ruby solves the problem of cognitive friction between a programmer's mental model and the written code. It rejects the idea that code is primarily written for compilers, prioritizing expressive, human-centric syntax instead. Architecturally, Ruby is a <strong>pure, dynamic Object-Oriented Language (POOPL)</strong> where literally every value—including primitive integers, booleans, `nil`, and classes themselves—is an instance of an object residing on the heap with its own methods and internal state.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Ruby syntactically minimizes ceremonial boilerplate. Statements are terminated by newlines rather than semicolons, and code blocks are bounded by explicit keywords (such as <code>def...end</code>, <code>class...end</code>, <code>if...end</code>) or curly braces <code>{ ... }</code> for short, inline closures.</p>
-
-<ul>
-  <li><strong>Implicit Returns:</strong> Functions automatically return the evaluation of their final expression, reducing syntactic noise.</li>
-  <li><strong>Optional Parentheses:</strong> Method invocations do not require parentheses unless needed to resolve ambiguity, allowing the creation of highly readable Domain-Specific Languages (DSLs).</li>
-  <li><strong>Dynamic & Duck Typing:</strong> Types are checked at runtime based on capabilities rather than class hierarchy ("If it walks like a duck and quacks like a duck, it is a duck").</li>
-  <li><strong>Lexical Scope & Modules:</strong> Organization is file-decoupled. Code is encapsulated inside <code>Module</code> namespaces and <code>Class</code> definitions. The file hierarchy does not dictate module structure, allowing open classes (re-opening existing class definitions to add or modify behavior at runtime).</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>Ruby relies entirely on managed memory with automatic Garbage Collection (GC). Developers do not manually allocate (`malloc`) or deallocate (`free`) memory, nor does Ruby impose compile-time ownership or borrow-checking rules like Rust.</p>
-
-<ul>
-  <li><strong>Heap Structure:</strong> In the canonical implementation (CRuby/MRI), memory is structured as a collection of fixed-size slots called `RVALUE` objects (typically 40 bytes). Small values (like fixnums or short strings via embedded string optimization) reside directly inside the slot; larger allocations point to external memory allocated on the C heap.</li>
-  <li><strong>Collector Evolution:</strong> Historical Ruby used a basic, synchronous Mark-and-Sweep collector, which caused noticeable pause times ("stop-the-world"). Modern CRuby utilizes an advanced <strong>Generational, Incremental Garbage Collector (RGenGC)</strong> with <strong>Variable Width Allocation (VWA)</strong>. It categorizes objects into young and old generations based on the weak generational hypothesis, performing frequent minor collections on young objects and deferred major collections on mature objects.</li>
-  <li><strong>Reference Graph:</strong> References are tracked transitively from roots (stack frames, global tables, object constants). Unreachable cycles are</div><hr>
+      <li><em>Defensive Control:</em> Input sanitization, parameterized database queries, strict egress filtering, and deployment of Web Application Firewalls (WAF) operating with positive security</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
