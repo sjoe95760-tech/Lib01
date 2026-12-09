@@ -17,7 +17,50 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<p><strong>Timestamp:</strong> 2026-12-09 07:16 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Swift was created at Apple by Chris Lattner and a dedicated language team, introduced in 2014 as a modern replacement for Objective-C. Objective-C, while powerful due to its Smalltalk-style dynamic message passing built on top of C, carried over 30 years of legacy baggage: unchecked pointers, unsafe dynamic dispatch, verbose syntax, header file maintenance, and implicit `nil` pointer dereferencing (C.A.R. Hoare's "Billion-Dollar Mistake").</p>
+
+<p>Swift was designed with three foundational goals: <strong>Safety</strong>, <strong>Speed</strong>, and <strong>Expressiveness</strong>. Its core logic bridges the gap between low-level performance (like C++) and high-level developer ergonomics (like Python or Ruby).</p>
+
+<p>From a PL theory perspective, Swift is multi-paradigm:</p>
+<ul>
+    <li><strong>Protocol-Oriented Programming (POP):</strong> Swift privileges interface abstraction and composition via protocols and protocol extensions over classical class-based inheritance hierarchies.</li>
+    <li><strong>Value-Oriented Programming:</strong> It favors immutability and value semantics (`struct`, `enum`) over reference semantics (`class`) to prevent unintended state sharing.</li>
+    <li><strong>Functional Programming Elements:</strong> Algebraically typed sum types (`enum`), powerful pattern matching, first-class functions, higher-order functions (`map`, `filter`, `reduce`), and Monadic error handling (`Optional`, `Result`).</li>
+    <li><strong>Procedural & Imperative:</strong> Allows sequential, high-performance imperative code compiled via LLVM straight to native machine instructions.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Swift features a clean, block-scoped (`{}`) syntax heavily influenced by Rust, Haskell, C#, and Python. Semicolons are optional and idiomatically omitted. Whitespace is insignificant, but string interpolation and operator definitions require strict lexical formatting.</p>
+
+<p>Key syntactic characteristics include:</p>
+<ul>
+    <li><strong>Type Inference & Safety:</strong> Swift uses a strong, static type system with sophisticated type inference (derived from constraint-based Hindley-Milner type inference algorithms). You rarely need explicit type annotations unless disambiguating.</li>
+    <li><strong>First-Class Optionals:</strong> Nullability is explicit. A type `T` can never be `nil`. To represent absence of value, Swift wraps `T` inside an algebraic Enum `Optional<Wrapped>` (syntactic sugar: `T?`).
+<pre><code>// Unwrapping safely via conditional binding
+if let value = optionalValue {
+    print(value)
+} else {
+    // Handling absence
+}
+
+// Early exit pattern matching
+guard let requiredValue = optionalValue else { return }
+</code></pre>
+    </li>
+    <li><strong>Code Organization:</strong> Swift eliminates header files (`.h`). Code is organized into <em>Modules</em>. Any symbol declared inside a file is automatically accessible across the entire module unless restricted by access control modifiers (`private`, `fileprivate`, `internal`, `package`, `public`, `open`).</li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>Unlike languages utilizing a tracing Garbage Collector (GC) with non-deterministic pause times (e.g., Java, Go), Swift uses <strong>Automatic Reference Counting (ARC)</strong> for reference types (`class`). Memory allocations for class instances are tracked at compile-time by injecting `retain` and `release` instructions.</p>
+
+<p>To eliminate memory leaks caused by reference cycles, Swift relies on explicit memory ownership modifiers:</p>
+<ul>
+    <li><code>strong</code>: Default reference type keeping a strong pointer incrementing the reference count.</li>
+    <li><code>weak</code>: Non-owning reference stored as an optional. When the referenced</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
 <p><strong>Timestamp:</strong> 2026-12-08 22:43 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1094,34 +1137,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 
 <h4>IDS/IPS Operating Modes & Detection Engines</h4>
 <ul>
-  <li><strong>Deployment Modes:</strong> IDS typically operates via <em>SPAN/TAP ports</em> (promiscuous mode, out-of-band</div><hr><div class='lesson'><h2>🔍 Deep Dive: Penetration Testing</h2>
-<p><strong>Timestamp:</strong> 2026-11-14 18:34 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>Penetration testing (or "pentesting") is an authorized, simulated cyberattack against an organization's IT infrastructure, web applications, physical assets, or personnel. Unlike malicious hacking, it is conducted with explicit permission, defined scope, and strict rules of engagement to identify and exploit security vulnerabilities before real-world adversaries can leverage them.</p>
-
-<p>Automated vulnerability scanners can only flag potential missing patches or baseline misconfigurations; they cannot assess business context or demonstrate actual risk. Penetration testing addresses the critical risk of <strong>chained vulnerabilities</strong>—where multiple low-severity weaknesses are combined by a human adversary to achieve full system compromise. It acts as the ultimate reality check for an organization’s security posture, proving whether existing security controls, detection mechanisms, and incident response teams can effectively resist and contain an active attack.</p>
-
-<h3>2. How It Works</h3>
-<p>A structured penetration test follows a standardized methodology (such as the Penetration Testing Execution Standard - PTES) consisting of six distinct phases:</p>
-
-<ul>
-    <li><strong>Pre-engagement & Scoping:</strong> Defining the boundaries, target IP ranges/domains, legal agreements (Non-Disclosure Agreements, Hold Harmless letters), emergency contact points, and acceptable testing windows.</li>
-    <li><strong>Reconnaissance & Intelligence Gathering:</strong> Collecting information on the target using passive methods (OSINT, DNS lookups, public breaches) and active methods (port scanning, service enumeration).</li>
-    <li><strong>Vulnerability Analysis:</strong> Analyzing gathered data to map entry points, identifying unpatched software, weak configurations, and flaw patterns in applications or networks.</li>
-    <li><strong>Exploitation:</strong> Safely executing exploits against identified vulnerabilities to gain unauthorized access, bypass security mechanisms, or execute arbitrary code.</li>
-    <li><strong>Post-Exploitation & Privilege Escalation:</strong> Determining the value of the compromised host, escalating privileges (e.g., local admin to Domain Admin), establishing persistence, pivoting to internal subnets, and demonstrating potential business impact (e.g., simulating sensitive data exfiltration).</li>
-    <li><strong>Reporting & Remediation Guidance:</strong> Authoring an actionable document containing an Executive Summary for leadership and detailed technical findings with steps to reproduce and remediate for engineering teams.</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-
-<p><strong>Offensive Technique 1: Kerberoasting (Active Directory Exploitation)</strong><br>
-<em>Attack:</em> Pentesters request Kerberos service tickets (TGS) for service accounts with Service Principal Names (SPNs) set in Active Directory. Because parts of the ticket are encrypted with the service account's password hash, attackers extract these tickets offline and crack them using brute-force wordlists.<br>
-<em>Defense:</em> Enforce complex, 25+-character passwords for service accounts, deploy Managed Service Accounts (gMSA), and continuously monitor Active Directory event logs for anomalous <code>Event ID 4769</code> ticket requests.</p>
-
-<p><strong>Offensive Technique 2: SQL Injection (SQLi) into Remote Code Execution</strong><br>
-<em>Attack:</em> Inserting malicious SQL syntax into unsanitized web application input fields to bypass authentication, read or modify database contents, and potentially use administrative database functions (e.g., <code>xp_cmdshell</code> in MSS</div><hr>
+  <li><strong>Deployment Modes:</strong> IDS typically operates via <em>SPAN/TAP ports</em> (promiscuous mode, out-of-band</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
