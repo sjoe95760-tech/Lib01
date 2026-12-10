@@ -17,7 +17,26 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
+<p><strong>Timestamp:</strong> 2026-12-10 10:55 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Ruby was created in 1995 by Yukihiro "Matz" Matsumoto with a foundational philosophy centered on developer happiness, human-centric ergonomics, and expressive elegance. Matz famously designed Ruby according to the "Principle of Least Surprise" (specifically tuned to surprise human intuition as little as possible, rather than prioritizing compiler simplicity or raw execution speed).</p>
+
+<p>Architecturally, Ruby solves the tension between the strict OO rigidity of C++/Java and the pragmatic, textual power of scripting languages like Perl. Its design combines three primary influences:</p>
+<ul>
+    <li><strong>Pure Object-Oriented Programming (Smalltalk-style):</strong> Every value in Ruby is a full-fledged object—including primitive literals like integers (<code>1</code>), booleans, and <code>nil</code>. There are no primitive types vs. wrapper types.</li>
+    <li><strong>Functional Dynamic Mechanics (Lisp/Scheme-style):</strong> First-class blocks, lambdas, closures, and higher-order iteration methods are built into the core control flow of the language.</li>
+    <li><strong>Text-Processing &amp; Utility Ergonomics (Perl-style):</strong> Expressive syntax for regular expressions, string manipulation, and system scripting without boilerplate.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Ruby’s syntax is clean, block-oriented, and explicitly designed to feel natural to read. It eschews curly braces for structural code blocks in favor of explicit <code>end</code> statements, while reserving braces for inline blocks and hash literals.</p>
+
+<ul>
+    <li><strong>Block-Delimited Scope:</strong> Methods, classes, modules, and control structures are delimited by keywords: <code>def ... end</code>, <code>class ... end</code>, <code>if ... end</code>.</li>
+    <li><strong>Semicolons &amp; Expressions:</strong> Semicolons are optional and rarely used; newlines act as logical statement separators. Almost every construct in Ruby is an expression that yields a value (e.g., <code>if</code> statements return the value of their evaluated branch).</li>
+    </div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
 <p><strong>Timestamp:</strong> 2026-12-09 22:52 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1146,20 +1165,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <ul>
     <li><strong>Syntactic Rules & Whitespace:</strong> Indentation is convention-based (typically 2 spaces) rather than syntactically enforced like Python. Newlines act as statement terminators. Semicolons can be used to separate multiple expressions on a single line, but are omitted in standard idiomatic code. Parentheses around method arguments are frequently optional when intent remains unambiguous.</li>
     <li><strong>Code Blocks & Delimiters:</strong> Blocks are fundamental syntactic units bounded by <code>do...end</code> (for multi-line statements) or curly braces <code>{...}</code> (for inline expressions). Blocks allow passing arbitrary code chunks directly into methods.</li>
-    <li><strong>Implicit Returns:</strong></div><hr><div class='lesson'><h2>🔍 Deep Dive: Java</h2>
-<p><strong>Timestamp:</strong> 2026-11-15 02:14 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Java was engineered at Sun Microsystems in the mid-1990s by James Gosling to solve the structural fragmentation, memory-unsafe behaviors, and architectural fragility of C++. Built around the core ethos of <em>"Write Once, Run Anywhere" (WORA)</em>, Java introduced an intermediate execution layer—the Java Virtual Machine (JVM)—decoupling application code from host CPU architectures and operating systems.</p>
-<p>Architecturally, Java was designed as a strongly typed, class-based Object-Oriented (OO) language with extreme emphasis on safety, stability, and developer predictability. It deliberately eliminated unsafe pointer arithmetic, implicit type conversions, and manual memory deallocation. Over time, Java has evolved into a pragmatic multi-paradigm language, integrating functional constructs (Lambdas, Streams, Method References) alongside object immutability (Records) and pattern matching, while strictly retaining its static, class-centric baseline.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Java borrows heavily from C/C++ syntactic conventions, utilizing block scope defined by curly braces (<code>{}</code>) and requiring explicit statement terminators via semicolons (<code>;</code>). Whitespace is non-semantic, serving purely aesthetic and readable purposes.</p>
-<p>The unit of organization in Java is the Class, mapped directly to physical source files. The language enforces a rigid structural layout:</p>
-<ul>
-  <li><strong>Namespacing:</strong> Package declarations (e.g., <code>package com.architecture.system;</code>) correspond directly to the directory hierarchy on the filesystem.</li>
-  <li><strong>Compilation Unit:</strong> A single source file (<code>.java</code>) can generally host only one top-level <code>public</code> class matching the filename.</li>
-  <li><strong>Compilation Pipeline:</strong> High-level source code is compiled</div><hr>
+    <li><strong>Implicit Returns:</strong></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
