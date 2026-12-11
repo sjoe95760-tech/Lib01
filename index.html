@@ -17,7 +17,39 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
+<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<p><strong>Timestamp:</strong> 2026-12-11 03:59 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>C++ was created by Bjarne Stroustrup at Bell Labs starting in 1979 (originally named "C with Classes") to combine the low-level efficiency and hardware control of C with the high-level organizational abstractions of Simula. The foundational directive of C++ design is the <strong>Zero-Cost Abstraction Principle</strong>: <em>What you don't use, you don't pay for; and what you do use, you couldn't hand-code any better yourself.</em></p>
+<p>Unlike languages designed around a single dynamic runtime or single paradigm, C++ is an uncompromised multi-paradigm language. It supports:</p>
+<ul>
+  <li><strong>Procedural Programming:</strong> Direct hardware manipulation, raw pointer arithmetic, and explicit state mutation.</li>
+  <li><strong>Object-Oriented Programming (OOP):</strong> Class-based encapsulation, inheritance, and dynamic dispatch via virtual function tables.</li>
+  <li><strong>Generic &amp; Metaprogramming:</strong> Turing-complete compile-time evaluation via templates, concepts, and <code>constexpr</code> constructs.</li>
+  <li><strong>Functional Concepts:</strong> First-class lambdas, pure expressions, and stateless function objects (functors).</li>
+</ul>
+<p>C++ bridges the gap between hardware architecture and high-level domain abstractions without introducing mandatory software abstraction layers such as virtual machines or garbage collection runtimes.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>C++ inherits C-style block structure using curly braces (<code>{}</code>) to define scope boundaries and semicolons (<code>;</code>) to terminate statements. White space is syntactically meaningless. Type evaluation is strongly, statically checked at compile time, though explicit type coercion (casting) offers raw memory reinterpretation when explicitly requested.</p>
+<p>Code organization historically relies on split translation units:</p>
+<ul>
+  <li><strong>Header Files (<code>.h</code> / <code>.hpp</code>):</strong> Declarations of interfaces, types, templates, and inline function definitions.</li>
+  <li><strong>Source Files (<code>.cpp</code>):</strong> Implementation details compiled independently into object files (<code>.o</code> / <code>.obj</code>).</li>
+  <li><strong>Modules (Modern C++20):</strong> <code>import</code> and <code>module</code> directives that eliminate physical header inclusion text-substitution issues, accelerating compilation and offering explicit symbol export.</li>
+</ul>
+<p>Execution follows a classical multi-stage compilation model: <strong>Preprocessor</strong> (macro expansion, header insertion) &rarr; <strong>Compiler</strong> (AST generation, type checking, optimization, assembly emitting) &rarr; <strong>Assembler</strong> (machine code generation) &rarr; <strong>Linker</strong> (resolving cross-translation-unit symbols into an executable binary or shared library).</p>
+
+<h3>3. Memory Management</h3>
+<p>C++ rejects runtime garbage collection in favor of explicit, deterministic memory and resource lifetimes. Memory is conceptually divided into distinct regions:</p>
+<ul>
+  <li><strong>Stack:</strong> Frame-allocated, high-speed contiguous memory managed automatically by push/pop hardware registers as functions enter and exit.</li>
+  <li><strong>Heap (Free Store):</strong> Dynamic allocation managed explicitly via direct calls to operating system allocators (<code>new</code> / <code>delete</code> or standard allocators).</li>
+  <li><strong>Static/Global Memory:</strong> Allocated for the entire process duration.</li>
+</ul>
+<p>Modern C++ (C++11 through C++26) enforces <strong>RAII (Resource Acquisition Is Initialization)</strong> as its primary resource management paradigm. Resources (heap memory, file handles, socket descriptors, mutex locks) are bound to the object lifetime of stack-allocated wrapper objects. Destruction is non-deterministic in GC languages, but strictly deterministic in C++: when a scope closes, stack object destructors fire in reverse order of construction.</p>
+<p>Ownership patterns are formally captured using standard smart pointers and move semantics:</</div><hr><div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
 <p><strong>Timestamp:</strong> 2026-12-10 10:55 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1146,26 +1178,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <ul>
   <li><strong>Symmetric Encryption:</strong> Uses a single shared secret key for both encryption and decryption. Algorithms like <strong>AES (Advanced Encryption Standard)</strong> with 128-bit or 256-bit keys and <strong>ChaCha20</strong> operate on block or stream data at high speeds, making them ideal for bulk data encryption at rest (e.g., BitLocker, LUKS) and in transit (e.g., TLS data phase).</li>
   <li><strong>Asymmetric Encryption (Public-Key Cryptography):</strong> Uses a mathematically linked key pair: a <em>Public Key</em> for encryption/verification and a <em>Private Key</em> for decryption/signing. Grounded in hard mathematical problems like integer factorization (RSA) or discrete logarithms over elliptic curves (ECC/ECDSA), asymmetric crypto solves the key distribution problem and powers digital signatures and secure key exchanges.</li>
-  <li><strong>Cryptographic Hash Functions & MACs:</strong> Deterministic, one-way mathematical functions (e.g., SHA-256, SHA-3) that map arbitrary input data to a fixed-size digest. Hash functions are irreversible and collision-resistant. When combined with a</div><hr><div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
-<p><strong>Timestamp:</strong> 2026-11-15 10:05 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Ruby was created in 1995 by Yukihiro "Matz" Matsumoto with a singular overarching vision: <strong>maximizing developer happiness and human productivity</strong>. Matz sought a scripting language more powerful than Perl and more object-oriented than Python, drawing heavy inspiration from Smalltalk, Lisp, and Eiffel. Its core design philosophy rests on the <em>Principle of Least Surprise (POLS)</em>—not that the language never surprises a beginner, but that it avoids surprising experienced programmers by maintaining deep internal consistency and natural, human-centric syntax.</p>
-
-<p>Architecturally, Ruby is a <strong>pure Object-Oriented Language</strong> where functional and procedural styles are seamlessly integrated:</p>
-<ul>
-    <li><strong>Pure Object Orientation:</strong> Every piece of data in Ruby is a fully realized object. Primitive literals (numbers, booleans), methods, classes, and even <code>nil</code> possess class identities, methods, and states. There are no fundamental "primitive" types that bypass the object model.</li>
-    <li><strong>Functional Elements:</strong> First-class blocks, lambdas, and closures are native primitives. Higher-order methods (like <code>map</code>, <code>reduce</code>, and <code>select</code> via the <code>Enumerable</code> module) are standard, allowing clean, declarative data transformation pipelines.</li>
-    <li><strong>Procedural Shell:</strong> Top-level code executes inside an implicit main object (<code>main</code>), allowing developers to write simple linear scripts without boilerplate class definitions.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Ruby prioritizes dynamic expressive freedom over syntactic rigidity. It is an expression-oriented language, meaning nearly every construct (including control flow structures) evaluates to a value.</p>
-
-<ul>
-    <li><strong>Syntactic Rules & Whitespace:</strong> Indentation is convention-based (typically 2 spaces) rather than syntactically enforced like Python. Newlines act as statement terminators. Semicolons can be used to separate multiple expressions on a single line, but are omitted in standard idiomatic code. Parentheses around method arguments are frequently optional when intent remains unambiguous.</li>
-    <li><strong>Code Blocks & Delimiters:</strong> Blocks are fundamental syntactic units bounded by <code>do...end</code> (for multi-line statements) or curly braces <code>{...}</code> (for inline expressions). Blocks allow passing arbitrary code chunks directly into methods.</li>
-    <li><strong>Implicit Returns:</strong></div><hr>
+  <li><strong>Cryptographic Hash Functions & MACs:</strong> Deterministic, one-way mathematical functions (e.g., SHA-256, SHA-3) that map arbitrary input data to a fixed-size digest. Hash functions are irreversible and collision-resistant. When combined with a</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
