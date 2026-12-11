@@ -17,7 +17,24 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<p><strong>Timestamp:</strong> 2026-12-11 20:31 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p><strong>Malware Analysis</strong> is the systematic process of dissecting malicious software—such as ransomware, trojans, rootkits, spyware, and worms—to understand its functionality, origin, execution flow, target scope, and potential impact. As adversaries develop increasingly sophisticated payloads, static signatures like file hashes (MD5, SHA-256) become rapidly obsolete due to techniques like polymorphism and packing.</p>
+<p>Why it matters: When an enterprise environment is breached, security operators cannot effectively defend against an unseen threat. Malware analysis provides actionable <strong>Threat Intelligence</strong>, enabling Incident Response (IR) teams to identify Indicators of Compromise (IOCs), map adversary Tactics, Techniques, and Procedures (TTPs), write custom YARA rules for containment, and patch structural vulnerabilities before widespread operational disruption occurs.</p>
+
+<h3>2. How It Works</h3>
+<p>Malware analysis follows a progressive, four-stage analytical methodology ranging from surface-level triage to deep binary reverse engineering:</p>
+<ul>
+  <li><strong>Static Analysis (Basic):</strong> Inspecting the executable without running code. This involves analyzing file headers (PE, ELF, Mach-O), calculating cryptographic hashes, inspecting embedded strings (ASCII/Unicode), and examining the Import Address Table (IAT) to infer imported system APIs (e.g., <code>VirtualAlloc</code>, <code>InternetOpenW</code>).</li>
+  <li><strong>Dynamic Analysis (Basic / Behavioral):</strong> Executing the sample inside a controlled, isolated sandbox (e.g., CAPEv2) to monitor real-time behavior. Analysts monitor file system changes, registry modifications, process spawning, and network activity (DNS requests, HTTP POST callbacks, IRC C2 channels).</li>
+  <li><strong>Advanced Static Analysis:</strong> Loading the compiled binary into a disassembler or decompiler (e.g., Ghidra, IDA Pro) to convert machine code back into Assembly language or high-level C-like pseudocode. Analysts examine control flow graphs (CFGs), reverse-engineer custom encryption routines, and decode obfuscated string tables.</li>
+  <li><strong>Advanced Dynamic Analysis:</strong> Running the malware inside an interactive debugger (e.g., x64dbg, WinDbg, GDB) step-by-step. This level allows analysts to manipulate execution control, inspect CPU registers and stack memory, unpack self-extracting payloads in memory, and bypass anti-analysis checks.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p>The space between malware authors and</div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
 <p><strong>Timestamp:</strong> 2026-12-11 03:59 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1165,20 +1182,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <ul>
     <li><strong>Stateless Packet Filters (Layer 3/4):</strong> Evaluates individual packets independently against Access Control Lists (ACLs) using source/destination IP, protocol (TCP/UDP/ICMP), and port numbers. It maintains no context regarding active connections.</li>
     <li><strong>Stateful Inspection Firewalls:</strong> Tracks the execution state of active network connections in a <em>State Table</em>. It verifies TCP 3-way handshakes (SYN, SYN-ACK, ACK) and dynamically opens ephemeral return ports only for valid, initiated connections.</li>
-    <li><strong>Next-Generation Firewalls (NGFW):</strong> Integrates traditional stateful filtering with Application Identification (App-ID), User Identification (User-ID integration with Identity Providers like Active Directory/Entra ID), SSL/TLS Decryption, and</div><hr><div class='lesson'><h2>🔍 Deep Dive: Cryptography</h2>
-<p><strong>Timestamp:</strong> 2026-11-15 17:28 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>Cryptography is the science and mathematical practice of securing information by transforming plain, human-readable data (plaintext) into an unreadable format (ciphertext) accessible only to authorized parties possessing the correct cryptographic keys. It serves as the foundational bedrock of modern information security, providing four core security guarantees: <strong>Confidentiality</strong> (preventing unauthorized access), <strong>Integrity</strong> (ensuring data is not altered in transit or at rest), <strong>Authentication</strong> (verifying the identity of communicating entities), and <strong>Non-Repudiation</strong> (ensuring a sender cannot deny creating a message).</p>
-<p>Without cryptography, every digital transaction—from accessing bank accounts, transmitting sensitive military intelligence, and storing personal medical records to executing automated software updates—would occur in cleartext across untrusted networks. It addresses the fundamental risk of unauthorized eavesdropping, data manipulation, identity impersonation, and systemic trust failure across interconnected digital infrastructure.</p>
-
-<h3>2. How It Works</h3>
-<p>Modern cryptography relies on public, mathematically rigorous algorithms paired with secret keys, adhering to <em>Kerckhoffs's Principle</em> (security must reside in the secret key, not in keeping the algorithm hidden). Cryptography is generally categorized into three main primitives:</p>
-
-<ul>
-  <li><strong>Symmetric Encryption:</strong> Uses a single shared secret key for both encryption and decryption. Algorithms like <strong>AES (Advanced Encryption Standard)</strong> with 128-bit or 256-bit keys and <strong>ChaCha20</strong> operate on block or stream data at high speeds, making them ideal for bulk data encryption at rest (e.g., BitLocker, LUKS) and in transit (e.g., TLS data phase).</li>
-  <li><strong>Asymmetric Encryption (Public-Key Cryptography):</strong> Uses a mathematically linked key pair: a <em>Public Key</em> for encryption/verification and a <em>Private Key</em> for decryption/signing. Grounded in hard mathematical problems like integer factorization (RSA) or discrete logarithms over elliptic curves (ECC/ECDSA), asymmetric crypto solves the key distribution problem and powers digital signatures and secure key exchanges.</li>
-  <li><strong>Cryptographic Hash Functions & MACs:</strong> Deterministic, one-way mathematical functions (e.g., SHA-256, SHA-3) that map arbitrary input data to a fixed-size digest. Hash functions are irreversible and collision-resistant. When combined with a</div><hr>
+    <li><strong>Next-Generation Firewalls (NGFW):</strong> Integrates traditional stateful filtering with Application Identification (App-ID), User Identification (User-ID integration with Identity Providers like Active Directory/Entra ID), SSL/TLS Decryption, and</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
