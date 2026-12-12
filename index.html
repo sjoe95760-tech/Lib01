@@ -17,7 +17,19 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
+<p><strong>Timestamp:</strong> 2026-12-12 10:49 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Ruby was created in 1995 by Yukihiro "Matz" Matsumoto with a human-centric core philosophy: maximize developer happiness, productivity, and expressiveness rather than raw machine execution speed. Matz synthesized elements from his favorite languages—Smalltalk's object model, Perl's textual processing power and pragmatism, Lisp's block abstraction, and Eiffel's explicit design aesthetics.</p>
+<p>Architecturally, Ruby is a <strong>pure Object-Oriented Language</strong> where every single piece of data is an object, including primitive literals (integers, strings, booleans), classes themselves, and <code>nil</code>. There are no true primitives or global un-scoped functions. While fundamentally object-oriented, Ruby incorporates deep functional programming abstractions through first-class closures (Blocks, Procs, and Lambdas) and rich enumerable interfaces, allowing developers to seamlessly blend OOP and functional paradigms without paradigm friction.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Ruby’s syntax is designed to mimic natural language human expression, minimizing boilerplate and visual noise:</p>
+<ul>
+    <li><strong>Expression-Based Execution:</strong> Virtually every construct in Ruby is an expression that yields a value. Control structures like <code>if/else</code>, <code>case</code>, and method bodies evaluate to their last executed line without requiring an explicit <code>return</code> statement.</li>
+    <li><strong>Block Boundaries:</strong> Ruby does not use Python's semantic indentation or C's curly-brace requirements for block scoping (though `{ ... }` is used for single-line closures). Instead, it uses keywords like <code>def</code>, <code>class</code>, <code>module</code>, and <code>do...end</code> to delineate scope.</li>
+    <li><strong>Optional Syntactic Sugar:</strong> Semicolons are unnecessary (used only to separate multiple statements on a single line), and method call parentheses are frequently optional (e.g., <code>puts "Hello"</code> instead of <code>puts("</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
 <p><strong>Timestamp:</strong> 2026-12-11 20:31 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1162,27 +1174,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <ul>
     <li><strong>Compilation Units:</strong> A source file (<code>.java</code>) generally defines one top-level public class, record, interface, or enum, and must match the file name exactly.</li>
     <li><strong>Namespaces:</strong> Packages (e.g., <code>package com.architecture.core;</code>) structure code namespaces logically and correlate directly to directory paths on the file system.</li>
-    <li><strong>Type System Dualism:</strong> Java maintains a dual type system comprising <em>primitive types</em> (<code>int</code>, <code>boolean</code>, <code>double</code>, etc., stored directly by value for raw performance) and <em>reference types</em> (subclasses of <code>java</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
-<p><strong>Timestamp:</strong> 2026-11-15 22:13 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>In network security, <strong>Firewalls</strong> and <strong>Intrusion Detection/Prevention Systems (IDS/IPS)</strong> form the foundational perimeter and internal control layers of defense-in-depth architecture.</p>
-<p>A <strong>Firewall</strong> acts as a control gatekeeper, establishing a trust boundary between networks (e.g., untrusted Internet vs. trusted Internal LAN) by inspecting incoming and outgoing traffic to permit or block packets based on defined security policy rules. Without firewalls, an organization's internal assets are exposed directly to public routable IP space, leaving services open to arbitrary connection attempts.</p>
-<p>An <strong>IDS (Intrusion Detection System)</strong> and <strong>IPS (Intrusion Prevention System)</strong> operate at a deeper level of packet payload analysis. While firewalls generally focus on IP addresses, ports, and connection state tracking (Layers 3, 4, and 7), IDS/IPS inspect the actual payload content and behavioral context of network traffic to identify malicious patterns, exploit attempts, and policy violations:</p>
-<ul>
-    <li><strong>IDS (Passive):</strong> Monitors network traffic out-of-band via TAP/SPAN ports, generating alerts when suspicious activity matches a rule or baseline anomaly, but does not interfere with traffic flow.</li>
-    <li><strong>IPS (Active/Inline):</strong> Sits inline within the network traffic path, capable of blocking, dropping, or resetting malicious streams in real-time before they reach the target host.</li>
-</ul>
-<p><strong>Why It Matters:</strong> Modern threats move fast—automated scanners, wormable exploits, and lateral movement by ransomware operators exploit open network paths within seconds. Firewalls enforce structural segmentation, while IDS/IPS enforce deep content hygiene. Together, they prevent unauthorized initial access, mitigate post-exploitation lateral movement, and restrict command-and-control (C2) egress channels.</p>
-
-<h3>2. How It Works</h3>
-<p>The technical architecture of network defense mechanisms has evolved through distinct layers of complexity:</p>
-
-<h4>Firewall Architecture Types</h4>
-<ul>
-    <li><strong>Stateless Packet Filters (Layer 3/4):</strong> Evaluates individual packets independently against Access Control Lists (ACLs) using source/destination IP, protocol (TCP/UDP/ICMP), and port numbers. It maintains no context regarding active connections.</li>
-    <li><strong>Stateful Inspection Firewalls:</strong> Tracks the execution state of active network connections in a <em>State Table</em>. It verifies TCP 3-way handshakes (SYN, SYN-ACK, ACK) and dynamically opens ephemeral return ports only for valid, initiated connections.</li>
-    <li><strong>Next-Generation Firewalls (NGFW):</strong> Integrates traditional stateful filtering with Application Identification (App-ID), User Identification (User-ID integration with Identity Providers like Active Directory/Entra ID), SSL/TLS Decryption, and</div><hr>
+    <li><strong>Type System Dualism:</strong> Java maintains a dual type system comprising <em>primitive types</em> (<code>int</code>, <code>boolean</code>, <code>double</code>, etc., stored directly by value for raw performance) and <em>reference types</em> (subclasses of <code>java</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
