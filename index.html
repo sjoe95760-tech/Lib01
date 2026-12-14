@@ -17,7 +17,26 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Rust</h2>
+<p><strong>Timestamp:</strong> 2026-12-14 06:50 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Rust was designed by Graydon Hoare at Mozilla to resolve a fundamental false dichotomy in system-level software engineering: the historical trade-off between <strong>raw mechanical speed/control</strong> (C/C++) and <strong>guaranteed memory safety</strong> (managed languages like Java, Go, or C#).</p>
+
+<p>Before Rust, software architecture was forced to accept either the non-deterministic latency spikes and runtime overhead of Garbage Collection (GC), or the high risk of catastrophic security vulnerabilities (e.g., use-after-free, double free, buffer overflows, and data races) inherent in manual memory management.</p>
+
+<p>Rust solves this by introducing a compile-time static analysis engine based on subtyping of lifetimes and affine type theory. It is a multi-paradigm language:</p>
+<ul>
+  <li><strong>Expression-Oriented &amp; Functional at Heart:</strong> Emphasizes immutability by default, algebraic data types (sum types via <code>enum</code>, product types via <code>struct</code>), pattern matching, higher-order functions, and zero-cost iterators.</li>
+  <li><strong>Trait-Based Structural Composition:</strong> Rejects classical Object-Oriented Programming (OOP) inheritance hierarchies. Rust completely divorces data (structures) from behavior (traits), preventing fragile base class problems and encouraging clean component composition.</li>
+  <li><strong>Low-Level Procedural Control:</strong> Provides deterministic memory layout guarantees, direct pointer manipulations via unsafe blocks when explicitly demanded, and zero-cost abstractions that compile down to assembly equivalent to or faster than hand-written C.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Rust uses C-style block formatting with curly braces <code>{}</code>, but its semantic evaluation model is heavily inspired by ML-family languages.</p>
+
+<ul>
+  <li><strong>Expression-Based Flow:</strong> Almost every construct in Rust is an expression that yields a value. Blocks yield the value of</div><hr><div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
 <p><strong>Timestamp:</strong> 2026-12-13 16:48 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1148,42 +1167,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <p>C++ is deliberately multi-paradigm. It does not force a single methodology; instead, it provides mechanisms for procedural, object-oriented, generic (compile-time metaprogramming), and functional programming paradigms. It solves the problem of building massive, high-performance systems—such as operating system kernels, game engines, database engines, web browser rendering cores, and financial trading platforms—where developer control over execution layout and latency is mandatory.</p>
 
 <h3>2. Syntax, Structure & Flow</h3>
-<p>C++ inherits its imperative syntax from C. It is block-scoped, context-sensitive, free-form (whitespace agnostic), and relies on curly braces <code>{}</code> to define scopes and semicolons <code>;</code> for explicit</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
-<p><strong>Timestamp:</strong> 2026-11-16 20:43 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p><strong>Malware Analysis</strong> is the art and science of dissecting malicious software—including ransomware, trojans, spyware, keyloggers, and rootkits—to understand its structure, functionality, origin, and intended impact. It is a foundational discipline within reverse engineering and incident response.</p>
-<p>In modern cybersecurity, simply knowing that a system was infected is insufficient. Organizations must answer critical questions: <em>What data was accessed or exfiltrated? How did the malware persist? What Command & Control (C2) servers did it communicate with? Can we reverse the encryption key?</em> Malware analysis provides the actionable intelligence necessary to contain active breaches, develop robust detection engineering signatures (such as YARA rules and EDR indicators), patch vulnerabilities, and attribute attacks to specific Advanced Persistent Threat (APT) groups.</p>
-
-<h3>2. How It Works</h3>
-<p>Malware analysis follows a structured, tiered methodology ranging from quick surface-level inspection to complex binary reverse engineering:</p>
-
-<ul>
-  <li><strong>Static Analysis (Basic):</strong> Examining the binary without executing it. Analysts inspect file hashes (MD5, SHA-256), examine embedded strings (looking for URLs, registry keys, error messages), inspect Portable Executable (PE) headers, analyze imported/exported DLL functions, and verify digital signatures.</li>
-  <li><strong>Dynamic Analysis (Basic):</strong> Executing the sample within an isolated, monitored environment (a sandbox) to observe real-time behavior. This includes capturing network traffic, tracing filesystem modifications, monitoring process creation, and analyzing registry alterations.</li>
-  <li><strong>Advanced Static Analysis:</strong> Loading the compiled binary into a disassembler or decompiler (e.g., Ghidra or IDA Pro) to analyze assembly code (x86/x64, ARM) and control flow graphs. This allows analysts to uncover hidden logic, custom encryption routines, and dormant capabilities.</li>
-  <li><strong>Advanced Dynamic Analysis:</strong> Attaching a debugger (e.g., x64dbg, WinDbg) to step through instructions line-by-line while execution is live. This technique is used to bypass crypters, inspect decrypted memory buffers, unpack obfuscated binaries, and manipulate program execution flow.</li>
-  <li><strong>Memory Analysis:</strong> Extracting and analyzing physical RAM dumps using tools like Volatility to detect unlinked processes, injected DLLs, hookings, and in-memory payload execution (fileless malware).</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-<p>Malware authors continuously innovate to evade security tools and hinder analysts, leading to a dynamic game of cat-and-mouse:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Offensive / Evasion Technique</th>
-      <th>Defensive / Counter-Analysis Technique</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Anti-Debugging:</strong> API calls like <code>IsDebuggerPresent()</code> or checking PEB flags to detect if a debugger is attached.</td>
-      <td><strong>Debugger Hiding:</strong> Using plugins (e.g., ScyllaHide) to patch PEB structures, intercept API calls, and hide debugger presence.</td>
-    </tr>
-    <tr>
-      <td><strong>Anti-Sandboxing:</strong> Delaying execution (sleep timers), checking for human interaction (mouse movement), or auditing system hardware specs (RAM, CPU cores, MAC address).</td>
-      <td><strong>Hypervisor Hardening & Simulation:</strong> Customizing sand</div><hr>
+<p>C++ inherits its imperative syntax from C. It is block-scoped, context-sensitive, free-form (whitespace agnostic), and relies on curly braces <code>{}</code> to define scopes and semicolons <code>;</code> for explicit</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
