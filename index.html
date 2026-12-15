@@ -17,7 +17,30 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Java</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<p><strong>Timestamp:</strong> 2026-12-15 22:33 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>Network security controls form the frontline defense of any architecture. A <strong>Firewall</strong> is a network security device or software that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It establishes a barrier between a trusted internal network and untrusted external networks (such as the Internet).</p>
+<p>An <strong>Intrusion Detection System (IDS)</strong> passively monitors network traffic or system logs for malicious activity or policy violations, issuing alerts upon detection. An <strong>Intrusion Prevention System (IPS)</strong> sits inline with traffic flow, actively inspecting traffic to detect <em>and automatically block</em> or remediate malicious packets in real time.</p>
+
+<p><strong>Why It Matters:</strong> Without robust firewalls and IDS/IPS implementations, networks lack perimeter control and internal visibility. Unprotected networks allow threat actors to perform unhindered reconnaissance, execute remote code, establish command-and-control (C2) channels, move laterally, and exfiltrate sensitive data without detection.</p>
+
+<h3>2. How It Works</h3>
+<p>Firewalls and IDS/IPS operate across different layers of the OSI model using distinct analysis engines:</p>
+
+<ul>
+  <li><strong>Packet-Filtering & Stateful Firewalls (Layers 3 & 4):</strong> Inspect packet headers (source/destination IP address, protocol, port numbers). Stateful firewalls maintain a state table tracking active connections (e.g., TCP 3-way handshake context) to ensure incoming packets correspond to legitimate, pre-established outbound requests.</li>
+  <li><strong>Next-Generation Firewalls (NGFW - Layer 7):</strong> Perform Application-Level Gateway functionality and Deep Packet Inspection (DPI). They decrypt TLS/SSL streams, map network traffic to specific applications (e.g., distinguishing standard HTTPS from Skype or BitTorrent), and enforce identity-based access policies mapped to Active Directory or IAM platforms.</li>
+  <li><strong>IDS/IPS Deployment Modes:</strong>
+    <ul>
+      <li><em>IDS (Out-of-Band):</em> Receives mirrored network traffic via a SPAN (Switch Port Analyzer) port or TAP (Terminal Access Point). It generates alerts without impacting network throughput or risk of dropping legitimate traffic.</li>
+      <li><em>IPS (Inline):</em> Placed directly in the communication path (e.g., bridge mode). Every packet must pass through the IPS engine, allowing real-time packet dropping, connection resetting (TCP RST), or dynamic firewall rule updating.</li>
+    </ul>
+  </li>
+  <li><strong>Detection Methodologies:</strong>
+    <ul>
+      <li><em>Signature-Based:</em> Matches traffic against</div><hr><div class='lesson'><h2>🔍 Deep Dive: Java</h2>
 <p><strong>Timestamp:</strong> 2026-12-15 02:57 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1140,33 +1163,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
 <h3>3. Memory Management</h3>
 <p>Ruby delegates all memory allocation and deallocation to an automatic Garbage Collector (GC), freeing developers from explicit pointers or manual destruction, though requiring internal engine optimizations for throughput.</p>
 <ul>
-    <li><strong>Object Allocation Model:</strong> Objects live on an internal heap managed by the VM (such as Matz's Ruby Interpreter, MRI). The heap consists of page slots containing fixed-size structures called <code>RVALUE</code>s. Small values like short integers (Fixnums), static symbols, <code>true</code>, <code>false</code>, and <code>nil</code> are</div><hr><div class='lesson'><h2>🔍 Deep Dive: SQL</h2>
-<p><strong>Timestamp:</strong> 2026-11-17 12:35 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Structured Query Language (SQL) was conceived in the early 1970s by Donald D. Chamberlin and Raymond F. Boyce at IBM, drawing directly from Edgar F. Codd’s seminal paper on the Relational Model for Data Banks. Prior to SQL, data manipulation relied on navigational databases (hierarchical or network models like CODASYL), where programmers had to write manual, procedural algorithms to traverse physical pointers on disk to retrieve records. This created tight coupling between application code and physical data storage schemas.</p>
-
-<p>SQL was created to enforce complete <strong>physical and logical data independence</strong>. It belongs to the <strong>Declarative Domain-Specific Language (DSL)</strong> paradigm, grounded mathematically in first-order predicate logic and relational algebra. Instead of specifying <em>how</em> to navigate disk sectors or iterate through arrays (imperative paradigm), the developer defines <em>what</em> result set is desired. The underlying Relational Database Management System (RDBMS) abstract engine is responsible for parsing, compiling, optimizing, and executing the physical retrieval strategy.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>SQL execution is distinct because its <strong>lexical order</strong> (how code is written) differs dramatically from its <strong>logical processing order</strong> (how the database engine evaluates it). A developer writes a standard query in the following lexical format:</p>
-
-<code>SELECT DISTINCT columns FROM table JOIN table2 ON condition WHERE predicate GROUP BY columns HAVING aggregate_predicate ORDER BY column LIMIT n;</code>
-
-<p>Internally, the RDBMS engine evaluates clauses in a strictly defined logical pipeline:</p>
-
-<ol>
-  <li><strong>FROM & JOIN:</strong> Cartesian products are constructed and joined based on predicates to form the base working table.</li>
-  <li><strong>WHERE:</strong> Row-level filters are applied to eliminate tuples before aggregation.</li>
-  <li><strong>GROUP BY:</strong> Remaining tuples are partitioned into equivalence classes based on unique group key combinations.</li>
-  <li><strong>HAVING:</strong> Group-level filters are applied to eliminate aggregated groups.</li>
-  <li><strong>SELECT:</strong> Expressions, projections, and scalar/aggregate calculations are evaluated.</li>
-  <li><strong>DISTINCT:</strong> Duplicate tuples are eliminated from the result set.</li>
-  <li><strong>ORDER BY:</strong> The final dataset is sorted physically or virtually using temporary buffers.</li>
-  <li><strong>LIMIT/OFFSET:</strong> Top-level window slices are extracted for pagination.</li>
-</ol>
-
-<p>SQL relies on block-based structural composition rather than indentation or functional chaining. Statements are terminated by semicolons (`;`). SQL is divided into sub-languages: <strong>DDL</strong> (Data Definition Language like <code>CREATE</code>, <code>ALTER</code>), <strong>DML</strong> (Data Manipulation Language like <code>SELECT</code>, </div><hr>
+    <li><strong>Object Allocation Model:</strong> Objects live on an internal heap managed by the VM (such as Matz's Ruby Interpreter, MRI). The heap consists of page slots containing fixed-size structures called <code>RVALUE</code>s. Small values like short integers (Fixnums), static symbols, <code>true</code>, <code>false</code>, and <code>nil</code> are</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
