@@ -17,7 +17,21 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Rust</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Java</h2>
+<p><strong>Timestamp:</strong> 2026-12-15 02:57 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Java was engineered at Sun Microsystems in the mid-1990s by James Gosling and his team to address two major pain points of late-20th-century systems engineering: pointer-driven memory corruption (endemic to C/C++) and extreme hardware platform fragmentation. The foundational philosophy was encapsulated in the mantra: <em>"Write Once, Run Anywhere"</em> (WORA).</p>
+<p>To achieve this, Java decoupled source code execution from host instruction set architectures (ISAs) by introducing an intermediate virtual layer—the <strong>Java Virtual Machine (JVM)</strong>. Java code compiles into platform-neutral bytecode, which the JVM dynamically interprets or compiles to host CPU machine instructions at runtime.</p>
+<p>From a language design perspective, Java was born as a conservative, strongly typed, class-based, single-dispatch Object-Oriented language. Its design prioritized safety, developer ergonomics in large enterprise teams, and mechanical sympathy with execution engines over hyper-expressive syntactic sugar. Over three decades, Java evolved into a hybrid paradigm: retaining its imperative object-oriented core while incorporating functional constructs (lambdas, functional interfaces, streams), data-oriented features (records, sealed classes), and pattern matching.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Java inherits its surface syntax directly from C/C++, prioritizing explicit structural boundaries over whitespace semantics.</p>
+<ul>
+    <li><strong>Lexical Structure:</strong> Code blocks are delimited strictly by curly braces (<code>{ }</code>), and individual statements must terminate with a semicolon (<code>;</code>). Indentation is purely stylistic and ignored by the compiler.</li>
+    <li><strong>Organizational Units:</strong> The primary unit of compilation is the source file (<code>.java</code>). Java enforces strict nominal coupling between files and types: a public top-level class named <code>OrderProcessor</code> <em>must</em> reside in a file named <code>OrderProcessor.java</code>.</li>
+    <li><strong>Namespaces:</strong> Java uses hierarchical <code>package</code> declarations to prevent symbol collisions and map physical directory structures directly to logical domain paths (e.g., <code>com.enterprise.billing</code>). Symbols are brought into scope using <code>import</code> statements.</li>
+    <li><strong>Control Flow:</strong> Standard imperative constructs dominate control flow: <code>if/else</code>, traditional and enhanced <code>for</code> loops, <code>while</code>, <code>do-while</code>, and structured exception handling (<code>try-catch-finally</code>). Modern Java adds expressive, expression-based <code>switch</code> constructs capable</div><hr><div class='lesson'><h2>🔍 Deep Dive: Rust</h2>
 <p><strong>Timestamp:</strong> 2026-12-14 06:50 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1152,22 +1166,7 @@ TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional
   <li><strong>LIMIT/OFFSET:</strong> Top-level window slices are extracted for pagination.</li>
 </ol>
 
-<p>SQL relies on block-based structural composition rather than indentation or functional chaining. Statements are terminated by semicolons (`;`). SQL is divided into sub-languages: <strong>DDL</strong> (Data Definition Language like <code>CREATE</code>, <code>ALTER</code>), <strong>DML</strong> (Data Manipulation Language like <code>SELECT</code>, </div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
-<p><strong>Timestamp:</strong> 2026-11-17 03:16 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>C++ was created by Bjarne Stroustrup in 1979 (originally named "C with Classes") to bridge the gap between low-level system performance and high-level abstraction. At the time, low-level efficiency required procedural C or Assembly, while object-oriented software design required languages like Simula, which introduced runtime overhead acceptable only in non-critical tasks.</p>
-
-<p>The foundational design philosophy of C++ is summarized by two core axioms:</p>
-<ul>
-    <li><strong>The Zero-Overhead Principle:</strong> What you don't use, you don't pay for. What you do use, you couldn't hand-code any better in assembly.</li>
-    <li><strong>Direct Hardware Mapping with High-Level Abstraction:</strong> Provide zero-cost abstractions (such as templates, inline functions, and RAII) that compile down to direct machine instructions without intermediate virtual machines or runtime interpreters.</li>
-</ul>
-
-<p>C++ is deliberately multi-paradigm. It does not force a single methodology; instead, it provides mechanisms for procedural, object-oriented, generic (compile-time metaprogramming), and functional programming paradigms. It solves the problem of building massive, high-performance systems—such as operating system kernels, game engines, database engines, web browser rendering cores, and financial trading platforms—where developer control over execution layout and latency is mandatory.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>C++ inherits its imperative syntax from C. It is block-scoped, context-sensitive, free-form (whitespace agnostic), and relies on curly braces <code>{}</code> to define scopes and semicolons <code>;</code> for explicit</div><hr>
+<p>SQL relies on block-based structural composition rather than indentation or functional chaining. Statements are terminated by semicolons (`;`). SQL is divided into sub-languages: <strong>DDL</strong> (Data Definition Language like <code>CREATE</code>, <code>ALTER</code>), <strong>DML</strong> (Data Manipulation Language like <code>SELECT</code>, </div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
