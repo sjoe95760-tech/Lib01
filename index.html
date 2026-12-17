@@ -17,7 +17,40 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Zero Trust Architecture</h2>
+<p><strong>Timestamp:</strong> 2026-12-17 23:14 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p><strong>Zero Trust Architecture (ZTA)</strong> is an enterprise cybersecurity framework rooted in a simple core operational axiom: <em>"Never trust, always verify."</em> Unlike legacy defense models that rely on implicit trust based on physical or logical network boundaries, Zero Trust assumes that threats exist both outside and inside the network environment at all times.</p>
+
+<p>The traditional "castle-and-moat" perimeter security model relied on heavy outer defenses (firewalls, VPNs) to protect trusted internal resources. However, this model breaks down in modern technology ecosystems due to cloud adoption, remote workforces, mobile device proliferation, and complex supply chains. Once an attacker breaches the perimeter—via stolen credentials, phishing, or an unpatched vulnerability—they gain unrestricted lateral movement across the internal network. Zero Trust solves this by enforcing strict identity verification, granular access controls, and continuous posture assessment for every resource request, regardless of where the request originates.</p>
+
+<h3>2. How It Works</h3>
+<p>Zero Trust shifts the security boundary from the network perimeter to individual identities, devices, and workloads. It operates on three fundamental principles:</p>
+
+<ul>
+  <li><strong>Explicit Verification:</strong> Always authenticate and authorize based on all available data points, including user identity, geographic location, device health, service or workload status, data classification, and anomalous behavioral metrics.</li>
+  <li><strong>Least Privilege Access:</strong> Limit user and system access using Just-In-Time (JIT) and Just-Enough-Access (JEA) models, Risk-Based Adaptive Policies, and data protection mechanisms.</li>
+  <li><strong>Assume Breach:</strong> Minimize the blast radius by micro-segmenting network access, encrypting all end-to-end communications, and leveraging real-time telemetry to detect anomalies and automate response.</li>
+</ul>
+
+<p>Architecturally (as defined by NIST SP 800-207), ZTA relies on key core components:</p>
+<ul>
+  <li><strong>Policy Engine (PE):</strong> The decision-making brain that determines whether to grant access to a resource based on enterprise policy and input from threat intelligence feeds.</li>
+  <li><strong>Policy Administrator (PA):</strong> The component that issues commands to establish or terminate the session between the subject and the resource.</li>
+  <li><strong>Policy Enforcement Point (PEP):</strong> The gatekeeper component (such as a Zero Trust Network Access proxy or gateway) that enables, monitors, and terminates connection sessions between a client and an enterprise resource.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p>Understanding Zero Trust requires looking at how offensive techniques bypass legacy controls and how defensive ZTA controls mitigate them:</p>
+
+<ul>
+  <li>
+    <strong>Credential Theft & Session Hijacking vs. Phishing-Resistant MFA & Continuous Authentication:</strong>
+    <br>
+    <em>Offense:</em> Adversaries use Adversary-in-the-Middle (AiTM) phishing kits to steal credentials and active session tokens.
+    <br>
+    <em>Defense:</em> ZTA mandates phishing-resistant Multi-Factor Authentication (FIDO2/WebAuthn) and continuously evaluates session telemetry. If a session token is re-used from an unapproved IP or non-compliant device</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
 <p><strong>Timestamp:</strong> 2026-12-17 19:27 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1160,18 +1193,7 @@ my ($first) = @items; # List context: evaluates to the list ('a', 'b', 'c'), ass
 <p>
 Perl allows postfix statement modifiers to increase readability by emphasizing the primary action over the condition:
 </p>
-<pre><code>return $cache{$key} if exists $cache{$</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
-<p><strong>Timestamp:</strong> 2026-11-21 00:25 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Python was created in 1989 by Guido van Rossum as a successor to the ABC language, aiming to bridge the gap between shell scripting and low-level system languages like C. Its underlying philosophy centers on maximizing developer velocity, code readability, and expressiveness—often summarized as "executable pseudocode."</p>
-<p>Architecturally, Python is a multi-paradigm language. It natively supports:</p>
-<ul>
-    <li><strong>Object-Oriented Programming (OOP):</strong> Pure object model where everything—including primitive types, functions, modules, and classes—is a first-class object on the heap.</li>
-    <li><strong>Procedural Programming:</strong> Clean imperative control flow without requiring boilerplate class wrappers (unlike Java).</li>
-    <li><strong>Functional Programming:</strong> First-class and higher-order functions, anonymous functions (<code>lambda</code>), list/dict comprehensions, and lazy evaluation via generators.</li>
-</ul>
-<p>The core logic is guided by <em>The Zen of Python (PEP 20)</em>, prioritizing explicit declaration over implicit behavior ("Explicit is better than implicit") and a single obvious way to achieve a task ("There should be one-- and preferably only one --obvious way</div><hr>
+<pre><code>return $cache{$key} if exists $cache{$</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
