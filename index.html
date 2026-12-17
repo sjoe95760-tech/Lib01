@@ -17,7 +17,22 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Scala</h2>
+<p><strong>Timestamp:</strong> 2026-12-17 14:43 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Scala—short for <em>Scalable Language</em>—was designed in 2004 by Martin Odersky at EPFL. Its core design objective was to synthesize Object-Oriented Programming (OOP) and Functional Programming (FP) into a unified, statically typed programming language without compromise. Odersky, having previously co-designed Generic Java and the <code>javac</code> compiler, sought to resolve the fundamental friction in modern software engineering: how to build extensible, modular software components (historically OOP's strength) while ensuring mathematical soundness, immutability, and safe concurrency (FP's strength).</p>
+
+<p>Scala solves the problem of structural verbosity and limited type expressiveness inherent in legacy imperative languages like Java, while avoiding the pragmatic isolation of pure functional languages like Haskell. It treats the dichotomy between OOP and FP as a false equivalence:</p>
+<ul>
+    <li><strong>Every value is an object:</strong> Primitive types, functions, and classes all inherit from a single root class hierarchy (<code>Any</code>).</li>
+    <li><strong>Every function is a value:</strong> Functions are first-class instances of parametric functional objects (e.g., <code>Function1[A, B]</code>).</li>
+</ul>
+
+<p>The core logic hinges on advanced compile-time abstractions: expressive static typing, localized type inference, higher-kinded types, path-dependent types, and contextual abstractions (implicits in Scala 2, <code>given</code>/<code>using</code> in Scala 3). This allows developers to build domain-specific abstractions that are fully checked at compile time with zero runtime overhead.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Scala’s syntax bridges the</div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
 <p><strong>Timestamp:</strong> 2026-12-17 07:52 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1135,19 +1150,7 @@ TypeScript operates as a <strong>compile-time static type system layer built ove
     <li><strong>Pragmatism over Absolute Soundness:</strong> Unlike purely sound languages like Haskell or OCaml, TypeScript intentionally allows controlled unsoundness (e.g., the <code>any</code> escape hatch, array bounds non-checking, method bivariance) to seamlessly interface with the chaotic nature of the existing JavaScript ecosystem.</li>
 </ul>
 <p>
-TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional Programming (</div><hr><div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
-<p><strong>Timestamp:</strong> 2026-11-20 01:29 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>JavaScript was designed in 1995 by Brendan Eich at Netscape with a clear imperative: create an accessible, dynamic scripting language embedded directly into the browser DOM to make web pages interactive. From a programming language theory perspective, JavaScript is a unique hybrid. Eich famously synthesized the syntax of C/Java with the functional semantics of Scheme (first-class functions, lexical closures) and the prototype-based object model of Self (classless object inheritance).</p>
-<p>JavaScript was built to solve the immediate problem of client-side validation and light automation without requiring server round-trips or heavy compiled applets. It is dynamic, weakly and dynamically typed, and inherently multi-paradigm. It supports functional programming (higher-order functions, point-free styles), object-oriented programming (via prototypal delegation), and standard procedural control structures. As the runtime expanded from browser engines to full-stack execution environments via Node.js, Deno, and Bun, its core philosophy evolved into non-blocking, event-driven, ubiquitous software deployment across heterogenous environments.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>JavaScript uses a C-style syntax using curly braces (<code>{}</code>) for block scoping, parenthesis for parameter lists, and operators derived from standard ALGOL/C derivatives. Code execution is organized linearly within lexical environments, with runtime semantics dictated by ECMAScript specifications (ECMA-262).</p>
-<ul>
-    <li><strong>Block Scope vs Lexical Scope:</strong> Historically, JavaScript used function scoping via <code>var</code>, which subject variables to "hoisting" (moving declarations to the top of their scope during parsing). ES6 introduced <code>let</code> and <code>const</code>, enforcing block-level lexical scoping with a Temporal Dead Zone (TDZ) to prevent reference prior to declaration.</li>
-    <li><strong>Semicolons & ASI:</strong> JavaScript includes Automatic Semicolon Insertion (ASI), allowing developers to omit trailing semicolons under specific grammar rules. However, reliance on ASI can introduce subtle parsing bugs (e.g., restricted productions with return statements), leading to strict style conventions in system engineering.</li>
-    <li><strong>Module Organization:</strong> Modern JS organizes logic into ES Modules</div><hr>
+TypeScript is fundamentally multi-paradigm. It heavily favors <strong>Functional Programming (</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
