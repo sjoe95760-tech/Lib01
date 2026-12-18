@@ -17,7 +17,26 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Zero Trust Architecture</h2>
+<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<p><strong>Timestamp:</strong> 2026-12-18 03:00 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>C++ was designed by Bjarne Stroustrup starting in 1979 (originally named "C with Classes") to bridge the gap between low-level system execution and high-level structural abstraction. It addresses a fundamental engineering dilemma: how to build complex, scalable software architectures without sacrificing the raw, bare-metal hardware control provided by C.</p>
+
+<p>The core philosophy of C++ rests on three foundational pillars:</p>
+<ul>
+    <li><strong>Zero-Cost Abstractions:</strong> What you don't use, you don't pay for. What you do use, you couldn't hand-code any better in assembly. High-level language constructs (like templates, lambdas, and RAII) must compile down to machine code that is as efficient as low-level procedural code.</li>
+    <li><strong>Value Semantics &amp; Direct Memory Control:</strong> Unlike managed languages that enforce reference-based object models via indirect pointers, C++ treats objects as direct values by default, enabling tight memory packing, cache locality, and explicit lifetime predictability.</li>
+    <li><strong>Multi-Paradigm Pragmatism:</strong> C++ rejects paradigm purity. It natively supports procedural programming, object-oriented design, functional patterns, generic programming, and compile-time metaprogramming, allowing engineers to choose the optimal abstraction for the problem space.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>C++ inherits its basic syntax from C, using curly braces <code>{}</code> to define scope blocks and semicolons <code>;</code> to terminate statements (including class definitions). Whitespace and indentation are purely aesthetic and ignored by the compiler.</p>
+
+<p>Code organization historically follows a split model, though modern standards have introduced alternatives:</p>
+<ul>
+    <li><strong>Declarations vs. Definitions:</strong> Header files (<code>.h</code>, <code>.hpp</code>) declare interfaces, structures, and function signatures to satisfy the static type checker, while translation units (<code>.cpp</code>) supply the implementations.</li>
+    <li><strong>Compilation &amp; Linking Pipeline:</strong> Source code undergoes distinct phases: the preprocessor expands directives (<code>#include</code>, <code>#define</code>), the compiler translates translation units into machine object code (<code>.o</code>/</div><hr><div class='lesson'><h2>🔍 Deep Dive: Zero Trust Architecture</h2>
 <p><strong>Timestamp:</strong> 2026-12-17 23:14 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1146,54 +1165,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
     <li><strong>Client-Side Security:</strong> The browser enforces security models such as the Same-Origin Policy (SOP) and processes response headers like Content Security Policy (CSP) and Cross-Origin Resource Sharing (CORS) rules to isolate untrusted resources.</li>
     <li><strong>Transport Security:</strong> Transport Layer Security (TLS 1.3) encrypts network traffic in transit, preventing eavesdropping, man-in-the-middle (MitM) attacks, and packet manipulation. Enforced via HTTP Strict Transport Security (HSTS).</li>
     <li><strong>Application Layer Logic:</strong> The application code itself must handle authentication (who are you?), authorization (what are you allowed to do?), session management, and strict input validation/output encoding. Data entering the system from an untrusted source must be sanitized before reaching critical sinks (e.g., database drivers, command interpreters, memory).</li>
-    <li><strong>Perimeter & Infrastructure Controls:</strong> Web Application Firewalls (WAFs), reverse proxies, and API gateways inspect incoming HTTP payloads for</div><hr><div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
-<p><strong>Timestamp:</strong> 2026-11-21 15:43 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>
-Perl (Practical Extraction and Report Language) was created by Larry Wall in 1987 while working as a system administrator. Wall, a linguist by training, designed Perl to bridge the operational gap between low-level system systems programming (C) and high-level shell scripting (<code>sh</code>, <code>sed</code>, <code>awk</code>). Its original intent was text processing and report generation, but it quickly evolved into a general-purpose, dynamic systems-glue language.
-</p>
-<p>
-The central architectural philosophy of Perl is encapsulated in the acronym <strong>TMTOWTDI</strong> ("There's More Than One Way To Do It"). This stands in direct ideological opposition to languages like Python ("there should be one—and preferably only one—obvious way to do it"). Wall applied linguistic principles to programming language design:
-</p>
-<ul>
-    <li><strong>Context Sensitivity:</strong> Words (code elements) take meaning based on their grammatical environment.</li>
-    <li><strong>Expressiveness & Redundancy:</strong> Multiple constructs exist to express the same logic, catering to human thought variation rather than machine uniformity.</li>
-    <li><strong>Huffman Coding Principles:</strong> Frequently used constructs are made concise (e.g., default variable <code>$_</code>, regular expression operations), while rare operations are syntactically heavier.</li>
-</ul>
-<p>
-Perl is fundamentally dynamic and multi-paradigm. It began as a procedural scripting language, added robust functional programming primitives (first-class functions, lexical closures, high-order list operations), and later synthesized an object-oriented system built on top of its reference architecture.
-</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>
-Perl borrows heavily from C syntax (curly braces, semicolons, operator precedence) combined with shell-scripting sigils. Statement blocks require explicit braces <code>{ ... }</code>, and statements end with standard semicolons <code>;</code>.
-</p>
-
-<h4>Sigils & Data Structures</h4>
-<p>Perl uses mandatory variable prefixes (sigils) that indicate the data container type and the context of access:</p>
-<ul>
-    <li><code>$scalar</code>: Denotes a single value (number, string, or reference).</li>
-    <li><code>@array</code>: Denotes an ordered list of scalars.</li>
-    <li><code>%hash</code>: Denotes an associative array mapping scalar keys to scalar values.</li>
-    <li><code>&subroutine</code>: Denotes a function symbol (often optional during invocation).</li>
-    <li><code>*typeglob</code>: Denotes a symbol table entry containing slots for all sigil types sharing a name.</li>
-</ul>
-
-<h4>Contextual Evaluation</h4>
-<p>
-A defining feature of Perl execution is <em>Context</em>. Expressions evaluate differently depending on whether a scalar or list value is expected:
-</p>
-<pre><code>my @items = ('a', 'b', 'c');
-my $count = @items; # Scalar context: evaluates to array length (3)
-my ($first) = @items; # List context: evaluates to the list ('a', 'b', 'c'), assigning 'a' to $first
-</code></pre>
-
-<h4>Flow Control Modifiers</h4>
-<p>
-Perl allows postfix statement modifiers to increase readability by emphasizing the primary action over the condition:
-</p>
-<pre><code>return $cache{$key} if exists $cache{$</div><hr>
+    <li><strong>Perimeter & Infrastructure Controls:</strong> Web Application Firewalls (WAFs), reverse proxies, and API gateways inspect incoming HTTP payloads for</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
