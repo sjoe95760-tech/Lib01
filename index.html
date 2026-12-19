@@ -17,7 +17,25 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<div class='lesson'><h2>🔍 Deep Dive: TypeScript</h2>
+<p><strong>Timestamp:</strong> 2026-12-19 09:43 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>TypeScript was engineered by Anders Hejlsberg at Microsoft to solve the scale problem of dynamic JavaScript in large-scale enterprise applications. Plain JavaScript lacks static contracts, leading to refactoring friction, weak IDE tooling, and runtime type errors (e.g., <code>Uncaught TypeError: Cannot read property of undefined</code>).</p>
+
+<p>From a programming language theory (PLT) perspective, TypeScript is a <strong>gradually typed, structurally subtyped superset of ECMAScript</strong>. Its core design philosophy rests on three pillars:</p>
+<ul>
+    <li><strong>Structural Type System (Set Theory):</strong> Unlike nominal languages (Java, C#) where types are defined by explicit class hierarchies, TypeScript determines type compatibility based purely on shape/structure (duck typing formalized via set algebra). A type is essentially a set of values.</li>
+    <li><strong>Compile-Time Type Erasure:</strong> TypeScript's type system exists exclusively at compile time. The compiler (<code>tsc</code>) checks types, performs type-level computations, and then strips away all types, emitted clean, standard JavaScript. It adds zero runtime overhead.</li>
+    <li><strong>Pragmatic Unsoundness:</strong> TypeScript intentionally sacrifices complete type soundness in specific areas (e.g., array mutation covariance, function parameter bivariance, the <code>any</code> escape hatch) to maintain ergonomic interoperability with idioms native to the dynamic JavaScript ecosystem.</li>
+</ul>
+<p>It is paradigm-agnostic, supporting Object-Oriented, Functional, and Procedural styles equally well depending on developer preference.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>TypeScript inherits ECMAScript syntax—using C-style curly braces <code>{}</code>, block scoping, and optional semicolons resolved via Automatic Semicolon Insertion (ASI). It layer annotations onto standard declarations:</p>
+
+<ul>
+    <li><strong>Annotations</div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
 <p><strong>Timestamp:</strong> 2026-12-19 03:51 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1150,41 +1168,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
     <li><strong>Lateral Movement &amp; Tunneling:</strong>
         <br><em>Offense:</em> Encapsulating malicious protocols inside legitimate traffic (e.g., DNS tunneling, SSH over HTTP) to bypass boundary firewalls.
         <br><em>Defense:</em> Deep Packet Inspection (DPI), strict egress filtering, TLS termination and proxy inspection, and strict Zero Trust micro-segmentation.</li>
-</div><hr><div class='lesson'><h2>🔍 Deep Dive: Kotlin</h2>
-<p><strong>Timestamp:</strong> 2026-11-22 08:58 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Kotlin was designed by JetBrains in 2011 out of pragmatic industrial necessity rather than academic experimentation. The primary goal was to enhance developer productivity, improve type safety, and eliminate the verbosity of Java while maintaining 100% seamless, bidirectional interoperability with legacy Java codebases and the Java Virtual Machine (JVM).</p>
-<p>Kotlin is an industrial-grade, statically typed, multi-paradigm language. It synthesizes Object-Oriented Programming (OOP) and Functional Programming (FP) into a pragmatic hybrid. Unlike Scala, which prioritized theoretical purity and complex type-system features, Kotlin prioritizes compilation speed, tooling support, and cognitive simplicity.</p>
-<p>The core problems Kotlin solves include:</p>
-<ul>
-    <li><strong>The Billion-Dollar Mistake:</strong> Integrated nullability into the type system (distinguishing <code>String</code> from <code>String?</code> at compile time).</li>
-    <li><strong>Boilerplate Elimination:</strong> Replaced verbose POJOs, getters/setters, builders, and explicit casting with data classes, properties, named/default arguments, and smart casts.</li>
-    <li><strong>Concurrency Friction:</strong> Solved thread exhaustion and complex async code via structured concurrency and lightweight Coroutines instead of heavy OS threads.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Kotlin uses standard C-style curly brace <code>{}</code> block scoping, but omits mandatory semicolons. Code organization is package-centric, but unlike Java, file paths do not need to strictly mirror package structures, and top-level functions, properties, and constants are first-class citizens.</p>
-<p>Key syntactic mechanics:</p>
-<ul>
-    <li><strong>Variables:</strong> Explicit mutability control via <code>val</code> (read-only/immutable reference) and <code>var</code> (mutable reference). Type inference allows skipping explicit types: <code>val name = "Kotlin"</code>.</li>
-    <li><strong>Expressions over Statements:</strong> Control flow mechanisms like <code>if-else</code>, <code>when</code> (pattern matching), and <code>try-catch</code> are expressions that evaluate to values.</li>
-    <li><strong>Smart Casts:</strong> The compiler automatically casts types after type checks (e.g., inside an <code>if (x is String)</code> block, <code>x</code> is automatically treated as <code>String</code> without explicit casting).</li>
-    <li><strong>Extension Functions:</strong> Ability to extend a class with new functionality without inheriting from it or using design patterns like Decorator: <code>fun String.toSnakeCase(): String</code>.</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>Kotlin's memory management strategy depends directly on its target execution platform (JVM, Native, JS, or Wasm):</p>
-<ul>
-    <li><strong>JVM Target:</strong> Memory is managed via the host Java Virtual Machine's Garbage Collector (e.g., G1, ZGC, Shenandoah). Objects live on the heap, and primitive wrappers are optimized away by the compiler where possible.</li>
-    <li><strong>Kotlin/Native:</strong> Employs a custom garbage collector designed for native execution. Modern Kotlin/Native uses a concurrent tracing garbage collector that operates alongside atomic reference counting paradigms without stopping the world for extended periods.</li>
-    <li><strong>Value Classes:</strong> To avoid allocation overhead, Kotlin provides <code>value class</code> (inline classes), allowing developers to wrap primitive or reference types with domain type safety without generating heap-allocation overhead at runtime.</li>
-</ul>
-
-<h3>4. Paradigms & Tactics</h3>
-<p>Kotlin seamlessly balances several programming paradigms:</p>
-<ul>
-    <li><strong>Object-Oriented Programming:</strong> Classes and methods are <code>final</code> by default to enforce "design for inheritance or prohibit it".</div><hr>
+</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
