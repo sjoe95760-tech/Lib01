@@ -17,7 +17,42 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: TypeScript</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<p><strong>Timestamp:</strong> 2026-12-19 19:24 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>Social engineering is the psychological manipulation of individuals to trick them into making security mistakes, handing over sensitive information, or granting unauthorized access to systems. Unlike traditional cyberattacks that exploit software vulnerabilities, social engineering exploits human psychology—targeting cognitive biases such as trust, urgency, fear, and deference to authority.</p>
+<p>It represents one of the greatest risks to modern enterprise security because it bypasses technical security controls like firewalls, intrusion detection systems, and end-to-end encryption. A multi-million dollar defense stack can be rendered completely useless with a single compromised password or a malicious link clicked by an authorized user.</p>
+
+<h3>2. How It Works</h3>
+<p>Social engineering attacks generally follow a structured, multi-phase lifecycle:</p>
+<ul>
+    <li><strong>Reconnaissance (OSINT):</strong> The attacker gathers intelligence on the target via LinkedIn, social media, corporate websites, and public data dumps to map out employees, organograms, vendors, and technologies.</li>
+    <li><strong>Establishing a Pretext:</strong> The attacker crafts a believable persona or scenario (e.g., acting as an internal IT technician, a C-suite executive, or an external auditor).</li>
+    <li><strong>Exploitation & Triggering Biases:</strong> The attacker initiates contact and leverages fundamental psychological triggers:
+        <ul>
+            <li><em>Urgency/Fear:</em> "Your account will be suspended in 1 hour."</li>
+            <li><em>Authority:</em> "This is the CEO, I need this wire transfer done immediately."</li>
+            <li><em>Scarcity/Greed:</em> "Claim your end-of-year bonus here."</li>
+            <li><em>Familiarity/Trust:</em> Impersonating a known colleague or vendor.</li>
+        </ul>
+    </li>
+    <li><strong>Execution & Goal Realization:</strong> The victim acts (enters credentials into a phishing site, executes a malicious payload, approves a multi-factor authentication prompt, or wire transfers funds).</li>
+    <li><strong>Covering Tracks:</strong> The attacker smoothly exits the interaction to delay detection, giving them time to establish persistence or exfiltrate data.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p><strong>Offensive Techniques:</strong></p>
+<ul>
+    <li><strong>Phishing & Spear Phishing:</strong> Mass or targeted email attacks designed to steal credentials or deliver malware.</li>
+    <li><strong>Vishing & Smishing:</strong> Social engineering via voice calls (often utilizing AI voice cloning) or SMS texts.</li>
+    <li><strong>Business Email Compromise (BEC):</strong> Impersonating executives or trusted suppliers to initiate unauthorized financial transfers.</li>
+    <li><strong>MFA Fatigue / Push Spamming:</strong> Repeatedly prompting a user with MFA push notifications until they blindly click "Approve".</li>
+    <li><strong>Pretexting & Tailgating:</strong> Inventing complex scenarios digitally or physically following authorized staff into secure buildings.</li>
+</ul>
+<p><strong>Defensive Measures:</strong></p>
+<ul>
+</div><hr><div class='lesson'><h2>🔍 Deep Dive: TypeScript</h2>
 <p><strong>Timestamp:</strong> 2026-12-19 09:43 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1134,41 +1169,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
     <li><strong>Packet Filtering (Layer 3/4):</strong> Evaluates individual packets independently using source/destination IP addresses, ports, and protocols. Highly efficient but stateless and easily spoofed.</li>
     <li><strong>Stateful Inspection (Layer 4):</strong> Tracks the context of active network connections (connection states: NEW, ESTABLISHED, RELATED). Ensures incoming packets match an established outbound session, preventing unsolicited incoming traffic.</li>
     <li><strong>Next-Generation Firewalls (NGFW - Layer 7):</strong> Performs Deep Packet Inspection (DPI) to identify specific applications (e.g., distinguishing standard HTTP traffic from BitTorrent operating over port 80), integrates user identity mapping, SSL/TLS decryption, and threat intelligence feeds.</li>
-    <li></div><hr><div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
-<p><strong>Timestamp:</strong> 2026-11-22 16:52 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p><strong>Network Security</strong> is the overarching discipline of policies, technologies, architecture, and operational practices designed to protect the integrity, confidentiality, availability, and usability of an organization's network infrastructure and data in transit. It spans physical boundary protection, virtual perimeter control, encrypted communications, and internal telemetry monitoring.</p>
-<p><strong>Why It Matters:</strong> Networks are the primary highway for modern operational infrastructure. If an attacker breaches the network layer, they gain access to internal services, sensitive datastores, and control systems. Unsecured network perimeters or flat internal architectures allow malicious actors to perform lateral movement, drop ransomware, exfiltrate confidential data, or disrupt business continuity via Denial-of-Service (DoS) attacks. Effective network security mitigates these risks by reducing the attack surface, containing breaches, and ensuring deterministic traffic flow.</p>
-
-<h3>2. How It Works</h3>
-<p>Network security operates through a multi-layered defense strategy—often mapped across the OSI model (Layers 2 through 7). It blends preventative, detective, and corrective controls to manage traffic flows and access rights.</p>
-<ul>
-    <li><strong>Perimeter and Boundary Defense:</strong> Next-Generation Firewalls (NGFWs) filter ingress and egress traffic based on IP addresses, ports, protocols, and application-layer context (Layer 7 inspection).</li>
-    <li><strong>Network Segmentation &amp; Micro-segmentation:</strong> Dividing a flat network into isolated virtual subnets (VLANs, VXLANs) or applying software-defined policies prevents unauthorized east-west (lateral) traffic between systems.</li>
-    <li><strong>Traffic Inspection &amp; Telemetry:</strong> Intrusion Detection Systems (IDS) and Intrusion Prevention Systems (IPS) analyze packet payloads against signature databases and behavioral baselines. Network Detection and Response (NDR) platforms leverage NetFlow/IPFIX and deep packet inspection (DPI) to detect anomalies in real time.</li>
-    <li><strong>Access Control &amp; Identity Integration:</strong> Network Access Control (NAC) enforces IEEE 802.1X protocols to validate device health and user identity before assigning network connectivity. Remote access relies on encrypted tunnels (IPsec/SSL VPNs) or Zero Trust Network Access (ZTNA) brokers.</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-<p>Understanding network security requires analyzing both the offensive vector and the corresponding defensive mitigation:</p>
-<ul>
-    <li><strong>Reconnaissance &amp; Port Scanning:</strong>
-        <br><em>Offense:</em> Attackers use tools like Nmap or Masscan to discover active hosts, open ports, and running services.
-        <br><em>Defense:</em> Implement strict ingress filtering, disable unnecessary public services, hide host responses, and use rate-limiting/tarpitting.
-    </li>
-    <li><strong>Man-in-the-Middle (MitM) &amp; ARP Spoofing:</strong>
-        <br><em>Offense:</em> Manipulating Layer 2 ARP tables or poisoning DNS responses to intercept, alter, or relay unencrypted traffic.
-        <br><em>Defense:</em> Dynamic ARP Inspection (DAI), DHCP Snooping, enforced TLS 1.3 encryption for data in transit, and DNSSEC implementation.
-    </li>
-    <li><strong>Distributed Denial of Service (DDoS):</strong>
-        <br><em>Offense:</em> Flooding target networks with volumetric (UDP/ICMP floods) or application-layer (HTTP GET/POST floods) traffic to saturate bandwidth or resources.
-        <br><em>Defense:</em> Cloud-based DDoS mitigation services (e.g., Cloudflare, Akamai), BGP Anycast routing, upstream rate limiting, and scrubbing centers.
-    </li>
-    <li><strong>Lateral Movement &amp; Tunneling:</strong>
-        <br><em>Offense:</em> Encapsulating malicious protocols inside legitimate traffic (e.g., DNS tunneling, SSH over HTTP) to bypass boundary firewalls.
-        <br><em>Defense:</em> Deep Packet Inspection (DPI), strict egress filtering, TLS termination and proxy inspection, and strict Zero Trust micro-segmentation.</li>
-</div><hr>
+    <li></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
