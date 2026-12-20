@@ -17,7 +17,17 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
+<p><strong>Timestamp:</strong> 2026-12-20 01:31 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>JavaScript was engineered in 1995 by Brendan Eich at Netscape to make the static web dynamic. Designed in just ten days under severe corporate pressure, its initial design philosophy was an amalgam of three distinct programming language paradigms: the lightweight, dynamic, expression-oriented semantics of <strong>Scheme</strong> (first-class functions, lexical scoping); the prototype-based object system of <strong>Self</strong> (delegation instead of class-based inheritance); and the familiar syntax of <strong>C / Java</strong> to appeal to enterprise developers.</p>
+<p>JavaScript solves the problem of high-latency, client-side dynamic execution without requiring heavy runtime environments (like Java Applets) or full client-server network round-trips. It is a <strong>dynamically typed, weakly typed, interpreted or Just-In-Time (JIT) compiled, multi-paradigm language</strong>. Rather than forcing a single paradigm, it allows programmers to mix Functional Programming (FP), Object-Oriented Programming (OOP via prototype chains), and Event-Driven Procedural styles.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>JavaScript inherits C-style syntactic grammar, utilizing curly braces <code>{}</code> to delimit code blocks and statements terminated by semicolons. However, it incorporates <strong>Automatic Semicolon Insertion (ASI)</strong>—a parser mechanism that speculatively inserts missing semicolons at line breaks according to specific production rules, which can lead to syntactic hazards (e.g., returning an object literal on a new line yields <code>undefined</code>).</p>
+<p>Unlike indentation-sensitive languages such as Python, whitespace in JavaScript is non-syntactic. Scoping is governed lexically: modern JavaScript uses block-scoped declarations (<code>let</code> and <code>const</code>) which observe a "Temporal Dead Zone" (TDZ) prior to initialization, alongside legacy function-scoped <code>var</code> declarations which undergo identifier hoisting.</p>
+<p>Code organization modernly relies on standard ECMAScript Modules (ESM) using static <code>import</code> and <code>export</code> bindings, replacing older dynamic module specs like CommonJS (<code>require</code>). Engine pipelines (such as Google V8 or Mozilla SpiderMonkey) parse this syntax into an Abstract Syntax Tree (AST), generate bytecode, and dynamically optimize hot code paths into machine instructions using adaptive JIT compilers (e.g., V8</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
 <p><strong>Timestamp:</strong> 2026-12-19 19:24 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1149,27 +1159,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
 
 <h3>3. Memory Management</h3>
 <p>C++ rejects managed runtimes and garbage collection (GC) in favor of <strong>deterministic memory management</strong>. It grants developers absolute control over the memory layout (stack vs. heap, memory alignment, cache efficiency).</p>
-<p>The foundational paradigm for resource management in C++ is <strong>RAII (Resource Acquisition Is Initialization)</strong>. The allocation of a resource (heap memory, file handles, mutex locks) is tied to the scope of a stack-allocated object. When the object goes out of scope, its destructor is executed automatically, releasing the resource deterministically</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
-<p><strong>Timestamp:</strong> 2026-11-22 22:12 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>In modern network security architecture, <strong>Firewalls</strong> and <strong>Intrusion Detection/Prevention Systems (IDS/IPS)</strong> form the foundational defensive line for controlling traffic flow and discovering malicious activity.</p>
-<ul>
-    <li><strong>Firewall:</strong> A network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It establishes a barrier between a trusted internal network and untrusted external networks (such as the Internet).</li>
-    <li><strong>IDS (Intrusion Detection System):</strong> A passive monitoring system that analyzes network traffic or system logs for suspicious activity or known threat signatures, issuing alerts to security teams when anomalies or threats are detected.</li>
-    <li><strong>IPS (Intrusion Prevention System):</strong> An active inline system that extends IDS capabilities by detecting threats and immediately taking automated actions to block, drop, or remediate malicious traffic before it reaches its target.</li>
-</ul>
-<p><strong>Why It Matters:</strong> Organizations face continuous scanning, exploitation attempts, and lateral movement from malicious actors. Flat networks without perimeter controls and internal segmentation allow initial access vectors (such as phishing or vulnerable edge systems) to compromise the entire enterprise. Firewalls enforce access policy boundaries, while IDS/IPS provide real-time inspection and rapid threat neutralisation, directly mitigating data breaches, ransomware propagation, and unmitigated protocol exposure.</p>
-
-<h3>2. How It Works</h3>
-<p>Understanding these security controls requires analyzing their operational mechanics, placement, and inspection depth across the OSI model.</p>
-
-<h4>Firewall Mechanics & Generations</h4>
-<ul>
-    <li><strong>Packet Filtering (Layer 3/4):</strong> Evaluates individual packets independently using source/destination IP addresses, ports, and protocols. Highly efficient but stateless and easily spoofed.</li>
-    <li><strong>Stateful Inspection (Layer 4):</strong> Tracks the context of active network connections (connection states: NEW, ESTABLISHED, RELATED). Ensures incoming packets match an established outbound session, preventing unsolicited incoming traffic.</li>
-    <li><strong>Next-Generation Firewalls (NGFW - Layer 7):</strong> Performs Deep Packet Inspection (DPI) to identify specific applications (e.g., distinguishing standard HTTP traffic from BitTorrent operating over port 80), integrates user identity mapping, SSL/TLS decryption, and threat intelligence feeds.</li>
-    <li></div><hr>
+<p>The foundational paradigm for resource management in C++ is <strong>RAII (Resource Acquisition Is Initialization)</strong>. The allocation of a resource (heap memory, file handles, mutex locks) is tied to the scope of a stack-allocated object. When the object goes out of scope, its destructor is executed automatically, releasing the resource deterministically</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
