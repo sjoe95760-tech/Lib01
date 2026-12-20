@@ -17,7 +17,41 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Penetration Testing</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Web Application Security</h2>
+<p><strong>Timestamp:</strong> 2026-12-20 21:59 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p><strong>Web Application Security</strong> is the discipline of protecting web applications, web services, and APIs from exploitation, unauthorized access, and data leakage throughout their development and operational lifecycles. Unlike network-level security—which focuses on securing routers, firewalls, and host infrastructure—web application security focuses on the application layer (Layer 7 of the OSI model).</p>
+<p>Because web applications must be publicly accessible to users over ports 80 (HTTP) and 443 (HTTPS), traditional perimeter defenses like standard network firewalls cannot block malicious application layer traffic. If an application accepts user input, connects to a database, or exposes business logic, it represents an attack surface. Unsecured web applications lead to catastrophic breaches, financial losses, regulatory non-compliance (such as GDPR, PCI-DSS, or HIPAA), brand degradation, and supply chain compromised access.</p>
+
+<h3>2. How It Works</h3>
+<p>Web applications function on a client-server paradigm using HTTP/HTTPS protocols. Understanding web application security requires analyzing how trust boundaries are managed as data flows across this architecture:</p>
+<ul>
+    <li><strong>Client-Side Processing:</strong> Browsers execute HTML, CSS, and JavaScript. Security professionals operate under the foundational rule: <em>never trust the client</em>. Attackers have complete control over the browser, local storage, cookies, and network requests originating from their system.</li>
+    <li><strong>Transport Layer:</strong> Data in transit must be encrypted via TLS (Transport Layer Security) to preserve confidentiality and integrity, preventing Man-in-the-Middle (MitM) eavesdropping and manipulation.</li>
+    <li><strong>Server-Side Processing & Execution:</strong> The application logic parses user input sent via HTTP headers, URLs, query parameters, cookies, or body payloads (JSON, XML, form-data). Flaws occur when untrusted input is fed directly into system commands, database queries, file paths, or memory interpreters without validation or sanitization.</li>
+    <li><strong>State & Session Management:</strong> Since HTTP is inherently stateless, applications manage state via session identifiers (cookies, JWT tokens). Secure handling of these tokens—ensuring proper flags (<code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>) and robust revocation mechanisms—is critical to preventing session hijacking.</li>
+    <li><strong>Data Persistence:</strong> Interacting with databases (SQL/NoSQL), file systems, or internal APIs introduces risks if queries or permissions are improperly framed, granting attackers unauthorized read/write capabilities.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p>Web application defense is structured around the principle of input validation, context-aware encoding, secure authentication, and defense-in-depth.</p>
+<ul>
+    <li>
+        <strong>SQL Injection (SQLi)</strong>
+        <ul>
+            <li><em>Attack:</em> Malicious SQL fragments are injected into user input fields to manipulate database queries (e.g., bypassing login checks or dumping tables).</li>
+            <li><em>Defense:</em> Use Parameterized Queries (Prepared Statements) or Object-Relational Mapping (ORM) frameworks to isolate user data from executable code.</li>
+        </ul>
+    </li>
+    <li>
+        <strong>Cross-Site Scripting (XSS)</strong>
+        <ul>
+            <li><em>Attack:</em> Injecting malicious JavaScript into trusted websites, executing in victim browsers to steal session cookies, keystrokes, or perform actions on their behalf.</li>
+            <li><em>Defense:</em> Apply Context-Aware Output Encoding (HTML, JavaScript, Attribute context) before rendering untrusted data, enforce strict Content Security Policies (CSP), and set the <code>HttpOnly</code> flag on session cookies.</li>
+        </ul>
+    </li>
+    <li></div><hr><div class='lesson'><h2>🔍 Deep Dive: Penetration Testing</h2>
 <p><strong>Timestamp:</strong> 2026-12-20 18:01 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1169,25 +1203,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
 
 <h3>3. Memory Management</h3>
 <p>PHP employs automated memory management utilizing a reference counting architecture combined with a cycle collector algorithm (based on the Bacon &amp; Rajan algorithm for synchronous non-collecting garbage collection). Under the Zend Engine, every variable container (<code>zval</code>) maintains a reference counter and flags. PHP uses a Copy-on-Write (CoW) optimization: assigning arrays or strings duplicates pointers rather than memory until a mutation occurs on one of the references.</p>
-</div><hr><div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
-<p><strong>Timestamp:</strong> 2026-11-24 01:19 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>JavaScript was designed in 1995 by Brendan Eich at Netscape under extreme time constraints (10 days). Its primary purpose was to make the Web dynamic by executing client-side scripts inside the browser, avoiding full-page server round-trips for minor user interactions. To appeal to web developers while satisfying corporate directives, Eich fused Java-like syntax with concepts from Lisp (first-class functions) and Self (prototype-based object orientation).</p>
-<p>JavaScript is fundamentally a <strong>multi-paradigm language</strong>:</p>
-<ul>
-    <li><strong>Functional:</strong> Functions are first-class objects (can be passed as arguments, returned from other functions, and assigned to variables) with lexical scoping and closures.</li>
-    <li><strong>Prototype-based Object-Oriented:</strong> Objects inherit behavior directly from other objects via dynamic prototype delegation, rather than from static class blueprints.</li>
-    <li><strong>Imperative/Event-Driven:</strong> Controls control flow sequentially while reacting asynchronously to user interactions and network events.</li>
-</ul>
-<p>The key theoretical problem JavaScript solves is executing untrusted user-land code safely within a restricted, platform-agnostic client runtime without sacrificing continuous user interface responsiveness.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>JavaScript adopts a C-style syntax using curly braces <code>{}</code> to define block scopes and statement blocks. Statements are terminated by semicolons <code>;</code>, though the language engine includes an <strong>Automatic Semicolon Insertion (ASI)</strong> parser mechanism that infers missing semicolons at line breaks—a source of syntactic edge cases.</p>
-<p>Code organization is governed by variables, scopes, and module boundaries:</p>
-<ul>
-    <li><strong>Scoping & Binding:</strong> <code>var</code> provides function-scoped binding subject to hoisting (declaration moved to the top of execution context). Modern JavaScript relies on <code>let</code> (mutable) and <code>const</code> (immutable reference), both of which are block-scoped and bounded by the Temporal Dead Zone (TDZ).</li>
-    <li><strong>Type System:</strong> Dynamic and weakly typed. Variables hold references to dynamic values, not fixed types. Implicit type coercion occurs via complex abstract operations</div><hr>
+</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
