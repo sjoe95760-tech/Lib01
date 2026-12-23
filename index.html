@@ -17,7 +17,18 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Scala</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<p><strong>Timestamp:</strong> 2026-12-23 20:17 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>Malware Analysis is the discipline of dissecting malicious software—such as ransomware, trojans, keyloggers, rootkits, and info-stealers—to understand its structure, functionality, origin, and impact. Rather than simply deleting a malicious file, malware analysts dissect it to determine how it infected a system, what data it compromised, which command-and-control (C2) servers it contacts, and how to remediate the infection enterprise-wide.</p>
+<p>In modern cybersecurity operations, malware analysis is critical for incident response, threat intelligence, and defense engineering. It transforms an isolated security event into actionable intelligence: generating Indicators of Compromise (IoCs), identifying threat actor Tactics, Techniques, and Procedures (TTPs), and providing the exact details required to build resilient detection rules and patch operational vulnerabilities before widespread damage occurs.</p>
+
+<h3>2. How It Works</h3>
+<p>Malware analysis is executed through a structured, multi-tiered approach ranging from high-level observation to deep architectural reverse engineering:</p>
+<ul>
+    <li><strong>Static Analysis (Basic & Advanced):</strong> Examining the binary without executing it. Basic static analysis inspects metadata, hashes (MD5, SHA-256), embedded ASCII/Unicode strings, file headers (e.g., Portable Executable structural headers), and imported/exported APIs. Advanced static analysis uses disassemblers and decompilers (such as Ghidra or IDA Pro) to convert machine code back into Assembly or pseudo-C code to map execution logic and control flows.</li>
+    <li><strong>Dynamic Analysis (Basic & Advanced):</strong> Executing the malware within a isolated, safe sandbox environment while monitoring its behavior. Analysts track file creation, registry modifications, process spawning, API calls, and outbound network traffic. Advanced dynamic analysis involves interactive debugging (using tools</div><hr><div class='lesson'><h2>🔍 Deep Dive: Scala</h2>
 <p><strong>Timestamp:</strong> 2026-12-23 14:29 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1165,20 +1176,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
     <li><strong>Control Flow:</strong> Standard control structures include standard branching (<code>if/elif/else</code>), loops (<code>while</code>, <code>for</code>), and structural pattern matching (<code>match/case</code> introduced in Python 3.10). Loops in Python operate explicitly via the <em>Iterator Protocol</em> (<code>__iter__()</code> and <code>__next__()</code>), translating <code>for x in iterable:</code> into continuous call operations until a <code>StopIteration</code> exception is raised.</li>
 </ul>
 
-<h3></div><hr><div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
-<p><strong>Timestamp:</strong> 2026-11-25 15:05 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Created by Larry Wall in 1987, a linguist and programmer, Perl ("Practical Extraction and Report Language") was designed to bridge the gap between low-level system languages like C and high-level, restricted scripting utilities like <code>sh</code>, <code>sed</code>, and <code>awk</code>. Its central mission was pragmatic text processing, report generation, and Unix systems administration.</p>
-<p>Perl’s design is guided by several foundational axioms:</p>
-<ul>
-    <li><strong>TMTOWTDI ("There's More Than One Way To Do It"):</strong> Unlike Python's zen of a single obvious path, Perl values expressive freedom, allowing programmers to write code matching their personal cognitive style or problem constraints.</li>
-    <li><strong>Linguistic Design Principles:</strong> Applied natural language concepts to computing. Concepts include contextual sensitivity (nouns change meaning based on singular/plural context), implicit topics (pronouns), and Huffman coding (frequently used constructs should be shorter than rare ones).</li>
-    <li><strong>Pragmatism Over Purity:</strong> Perl is fundamentally multi-paradigm. It began as a procedural, imperative shell-glue language, absorbed functional idioms (higher-order functions, map/fold), implemented nominal object-orientation via symbol table manipulation ("blessing"), and eventually adopted modern declarative class syntax.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Perl uses a C-derived syntax with block structures delimited by curly braces <code>{}</code>, explicit statement terminators (semicolons <code>;</code>), and variable sigils that define the data container</div><hr>
+<h3></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
