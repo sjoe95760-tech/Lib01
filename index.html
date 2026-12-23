@@ -18,6 +18,10 @@
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
 <div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<p><strong>Timestamp:</strong> 2026-12-23 00:01 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Python was created in the late 1980s by Guido van Rossum as a successor to the ABC language, aiming to bridging</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
 <p><strong>Timestamp:</strong> 2026-12-21 00:55 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1158,48 +1162,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
 <h3>2. Syntax, Structure & Flow</h3>
 <p>C# features a classic C-style syntax using curly braces <code>{}</code> to define execution scopes and mandatory semicolons <code>;</code> for statement termination. Whitespace and indentation are syntactically irrelevant.</p>
 
-<h4>Logical Hierarchy</div><hr><div class='lesson'><h2>🔍 Deep Dive: Web Application Security</h2>
-<p><strong>Timestamp:</strong> 2026-11-24 21:39 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p><strong>Web Application Security</strong> is the discipline of protecting web applications, web APIs, and web services from malicious exploitation across their entire software development lifecycle (SDLC). Unlike traditional network security, which focuses on securing the perimeter (firewalls, routers, and ports), web application security targets Layer 7 (the Application Layer) of the OSI model.</p>
-<p>Web applications are uniquely vulnerable because they are designed to be publicly accessible over ports 80 (HTTP) and 443 (HTTPS), allowing remote input from untrusted clients. Modern organizations rely on web apps to handle critical functions—processing financial transactions, managing sensitive Personally Identifiable Information (PII), and serving as portals to core cloud databases. A failure in application security bypasses traditional network controls, leading to high-impact breaches, regulatory non-compliance (such as GDPR, HIPAA, and PCI-DSS), brand destruction, and severe financial losses.</p>
-
-<h3>2. How It Works</h3>
-<p>Web application security revolves around managing the flow of untrusted user input into trusted internal environments. Web applications process HTTP/HTTPS requests sent by users' browsers or APIs. Because HTTP is inherently stateless, applications must maintain session state using cookies, tokens (like JWTs), or session IDs.</p>
-<p>The mechanics of securing a web application rely on establishing robust application boundaries:</p>
-<ul>
-  <li><strong>Input Boundary Enforcement:</strong> Ensuring every piece of incoming data (URL parameters, POST bodies, headers, cookies) is treated as malicious until validated, sanitized, or parameterized.</li>
-  <li><strong>Authentication &amp; Session Management:</strong> Verifying user identities (via passwords, MFA, SAML, OAuth) and maintaining secure, unpredictable session identifiers across requests.</li>
-  <li><strong>Authorization Controls:</strong> Determining whether an authenticated identity has explicit permissions to view, alter, or delete specific business objects server-side.</li>
-  <li><strong>Output Encoding:</strong> Contextually encoding data rendered back to the user to prevent client-side interpretation of untrusted scripts.</li>
-  <li><strong>Layer 7 Defense Mechanisms:</strong> Utilizing Web Application Firewalls (WAFs) and Runtime Application Self-Protection (RASP) agents to inspect incoming HTTP payloads for known attack patterns before they hit core application logic.</li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-<p>Securing a web application requires a continuous game of offensive simulation and defensive implementation. Below are three critical attack/defense pairs:</p>
-
-<h4>A. SQL Injection (SQLi)</h4>
-<ul>
-  <li><strong>Offensive Technique:</strong> Attackers supply malicious SQL commands inside user-controlled input fields (e.g., search bars, login fields) to trick the backend database into executing unauthorized queries. This can result in database extraction, modification, or remote code execution.</li>
-  <li><strong>Defensive Measure:</strong> Use <strong>Parameterized Queries (Prepared Statements)</strong> and Object-Relational Mapping (ORM) frameworks. Prepared statements ensure the database engines treat user input strictly as data, never as executable SQL code. Supplement this with the Principle of Least Privilege for database service accounts.</li>
-</ul>
-
-<h4>B. Cross-Site Scripting (XSS)</h4>
-<ul>
-  <li><strong>Offensive Technique:</strong> Attackers inject client-side scripts (usually JavaScript) into dynamic web pages. When other users view the page, their browsers execute the script in the context of their session, enabling cookie theft, session hijacking, or site defacement.</li>
-  <li><strong>Defensive Measure:</strong> Implement <strong>Context-Aware Output Encoding</strong> (HTML, JavaScript, CSS context encoding) before rendering data back to the browser. Combine this with a robust <code>Content-Security-Policy (CSP)</code> HTTP response header to restrict executable script sources and block inline execution.</li>
-</ul>
-
-<h4>C. Broken Object Level Authorization (BOLA / IDOR)</h4>
-<ul>
-  <li><strong>Offensive Technique:</strong> Also known as Insecure Direct Object References, attackers manipulate parameter values (e.g., changing <code>/api/user/account?id=1001</code> to <code>?id=1002</code>) to access or modify resources belonging to another user without authorization.</li>
-  <li><strong>Defensive Measure:</strong> Enforce strict, centralized server-side authorization checks on every data request. Validate that the logged-in session explicitly owns or has permission to interact with the requested object key. Never rely on client-side routing or hidden UI components for security.</li>
-</ul>
-
-<h3>4. Real-World Examples</h3>
-<ul>
-  <li><strong>The Equifax Breach (2017):</strong> Caused by a known vulnerability in the Apache Struts web framework (CVE-2017-5638). Attackers used a malicious HTTP <code>Content-Type</code> header to execute arbitrary</div><hr>
+<h4>Logical Hierarchy</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
