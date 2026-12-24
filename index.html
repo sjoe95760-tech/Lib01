@@ -17,7 +17,44 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<p><strong>Timestamp:</strong> 2026-12-24 00:59 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>
+Python was created in the late 1980s by Guido van Rossum as a successor to the ABC programming language, designed to bridge the gap between low-level system languages like C and shell scripting. Its core design philosophy—codified in the <em>Zen of Python</em> (PEP 20)—prioritizes developer velocity, code readability, and explicit design ("Explicit is better than implicit", "Simple is better than complex").
+</p>
+<p>
+Python solves the friction of verbosity and slow iteration cycles found in compiled languages. It is a multi-paradigm language that is dynamically typed and strongly typed:
+</p>
+<ul>
+    <li><strong>Procedural:</strong> High-level control flow structures without mandatory class boilerplate.</li>
+    <li><strong>Object-Oriented:</strong> Everything in Python is an object at runtime, including functions, modules, and primitive types.</li>
+    <li><strong>Functional:</strong> Supports first-class functions, higher-order functions, lambda expressions, map/filter/reduce, and list/dictionary comprehensions.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>
+Python enforces the <strong>off-side rule</strong>, utilizing meaningful whitespace and indentation instead of curly braces <code>{}</code> or <code>begin/end</code> keywords to delineate execution blocks. Standard convention (PEP 8) dictates 4 spaces per indentation level.
+</p>
+<p>
+Key syntactic and structural rules include:
+</p>
+<ul>
+    <li><strong>Line Termination:</strong> Newlines terminate statements. Semicolons are syntactically valid for grouping statements on a single line, but are strongly discouraged as unidiomatic.</li>
+    <li><strong>Module Organization:</strong> Source files (<code>.py</code>) act as namespaces. Directories containing an <code>__init__.py</code> (or utilizing implicit namespace packages) serve as module packages.</li>
+    <li><strong>Type Annotation:</strong> Python uses optional typing syntax (PEP 484). Type hints (e.g., <code>def add(x: int) -> int:</code>) are ignored by the runtime interpreter but validated via static analysis tools like <code>mypy</code>.</li>
+    <li><strong>Structural Pattern Matching:</strong> Modern Python includes native <code>match/case</code> control structures for destructuring complex data objects.</li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>
+Python manages memory automatically using a dual strategy within its primary runtime engine, CPython:
+</p>
+<ul>
+    <li><strong>Reference Counting:</strong> Every object (struct <code>PyObject</code>) maintains a reference counter. When a reference to an object is dropped or goes out of scope, the counter decrements. When it hits zero, the memory is immediately deallocated.</li>
+    <li><strong>Generational Garbage Collection:</strong> To handle reference cycles (e.g., Object A references Object B, and Object B references Object A), Python runs an auxiliary cyclic garbage collector. It categorizes objects into three generations (Gen 0, 1, 2) based on survival age, running collection sweeps periodically on older objects.</li>
+    <li><strong>Memory Allocation:</strong> Small objects (≤ 5</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
 <p><strong>Timestamp:</strong> 2026-12-23 20:17 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1161,22 +1198,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
     <li><strong>Structural Typing (Duck Typing formalized):</strong> Unlike nominal type systems (like Java or C#), where type equality is driven by explicit class names and declarations, TypeScript uses structural subtyping. If Type <em>A</em> has all the shape requirements of Type <em>B</em>, <em>A</em> is a subtype of <em>B</em>, regardless of how it was declared.</li>
     <li><strong>Compile-Time Type Erasure:</strong> TypeScript types exist purely as an architectural blueprint during development and static analysis. Upon compilation (transpilation), types are entirely stripped, leaving clean, standard ECMAScript. TypeScript imposes zero runtime type overhead.</li>
     <li><strong>Pragmatic Unsoundness by Design:</strong> TypeScript intentionally sacrifices mathematical type-soundness in specific scenarios (e.g., array index lookups returning <code>T</code> instead of <code>T | undefined</code> by default, bivariant function parameters) to prioritize developer ergonomics, compatibility with idiomatic JavaScript, and performance.</li>
-    <li><strong>Multi-Paradigm Support:</strong> It seamlessly blends Object-Oriented Programming (OOP) with Object/Class primitives, Functional Programming (FP) with first-class</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
-<p><strong>Timestamp:</strong> 2026-11-27 00:12 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Python was created in 1989 by Guido van Rossum as a successor to the ABC language, designed explicitly to prioritize human readability, developer velocity, and cognitive clarity over raw machine execution speed. It addresses the gap between low-level system programming languages (like C) and high-level shell scripting environments.</p>
-<p>Architecturally, Python is a dynamically typed, strongly typed, multi-paradigm interpreted language. Its design philosophy is codified in the "Zen of Python" (PEP 20), emphasizing explicit mechanisms, simplicity, and a single obvious way to accomplish tasks. It unifies Object-Oriented (OOP), Procedural, and Functional programming constructs without forcing a single paradigm upon the developer. The core abstraction principle is that <strong>everything in Python is a first-class object</strong>—including functions, modules, classes, and primitive types.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Python uses the "off-side rule," where code block boundaries are defined by explicit whitespace indentation rather than curly braces (<code>{}</code>) or explicit block-closing keywords. Semicolons are valid statement terminators but are syntactically idiomatic anti-patterns except when chaining small, single-line commands.</p>
-<ul>
-    <li><strong>Type System:</strong> Dynamic and strong. Variable names are un-typed references (pointers) bound to typed objects in heap memory. Type checks occur strictly at runtime, though optional static type hinting (PEP 484) is parsed at compile-time for external static analysis tools (e.g., <code>mypy</code>) without altering runtime execution behavior.</li>
-    <li><strong>Code Organization:</strong> Code is organized hierarchically into Modules (single <code>.py</code> files) and Packages (directories containing an <code>__init__.py</code> file).</li>
-    <li><strong>Control Flow:</strong> Standard control structures include standard branching (<code>if/elif/else</code>), loops (<code>while</code>, <code>for</code>), and structural pattern matching (<code>match/case</code> introduced in Python 3.10). Loops in Python operate explicitly via the <em>Iterator Protocol</em> (<code>__iter__()</code> and <code>__next__()</code>), translating <code>for x in iterable:</code> into continuous call operations until a <code>StopIteration</code> exception is raised.</li>
-</ul>
-
-<h3></div><hr>
+    <li><strong>Multi-Paradigm Support:</strong> It seamlessly blends Object-Oriented Programming (OOP) with Object/Class primitives, Functional Programming (FP) with first-class</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
