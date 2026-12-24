@@ -17,7 +17,29 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<p><strong>Timestamp:</strong> 2026-12-24 07:02 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Swift was created by Apple (led by Chris Lattner) and introduced in 2014 to replace Objective-C. Objective-C was burdened by its 1980s Smalltalk-on-C dynamic heritage, standard C pointer unsafety, lack of modern type inference, and verbose syntax. Swift was designed around three foundational pillars: <strong>Safe</strong>, <strong>Fast</strong>, and <strong>Expressive</strong>.</p>
+
+<p>From a programming language theory (PLT) perspective, Swift is a compiled, statically typed, multi-paradigm language with a rich type system. It combines elements of modern functional programming ( algebraic data types, pattern matching, higher-order functions, immutability by default) with object-oriented mechanics and procedural flow. However, its defining architectural contribution is <strong>Protocol-Oriented Programming (POP)</strong> alongside <strong>Value-Oriented Programming</strong>. Rather than building large class hierarchies via traditional OOP inheritance, Swift encourages composition through protocols with default implementations and immutable value types (`struct` and `enum`).</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Swift uses a clean, C-family syntax stripped of legacy boilerplate. It eliminates mandatory semicolons, header files (`.h`), and parenthetical requirements around control statements, while enforcing strict scoping rules.</p>
+
+<p><strong>Key Syntactic Mechanics:</strong></p>
+<ul>
+    <li><strong>Immutability by Default:</strong> Declarations use `let` for immutable bindings (constants) and `var` for mutable bindings. The compiler enforces strict immutability checks.</li>
+    <li><strong>Explicit Optionals:</strong> Swift eliminates untyped `null` or `nil` pointers. Nullability is lifted into the type system via `Optional<Wrapped>` (syntactic sugar: `T?`). An optional must be safely unwrapped using patterns like `if let`, `guard let`, or pattern matching before accessing the underlying value.</li>
+    <li><strong>Control Flow & Exhaustiveness:</strong> Control constructs like `switch` statements must be exhaustive. Pattern matching allows deep inspection of tuples, optionals, types, and enum associated values. The `guard` statement enforces early exits, keeping the "happy path" un-indented.</li>
+    <li><strong>Code Organization:</strong> Code is organized into modules without explicit header/implementation splits. Accessibility is explicitly controlled via `open`, `public`, `internal` (default), `fileprivate`, and `private` modifiers. Extensions (`extension`) allow extending types—including retroactively extending types from third-party libraries—with new methods, computed properties, and protocol conformances.</li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>Swift rejects runtime Garbage Collection (GC) to avoid unpredictable pauses, high memory overhead, and latency spikes. Instead, it relies on deterministic <strong>Automatic Reference Counting (ARC)</strong> combined with value semantics.</p>
+
+<p</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
 <p><strong>Timestamp:</strong> 2026-12-24 00:59 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1188,17 +1210,7 @@ Java eliminates manual memory management entirely, substituting explicit allocat
   <li><strong>Spear Phishing & Whaling:</strong> Highly targeted phishing aimed at specific individuals (spear) or high-profile executives (whaling) using tailored OSINT.</li>
   <li><strong>Vishing (Voice Phishing):</strong> Fraudulent phone calls, often utilizing caller-ID spoofing or AI-generated deepfake voice cloning, to extract information or manipulate IT helpdesks.</li>
   <li><strong>Smishing (SMS Phishing):</strong> Malicious text messages directing users to rogue links or requesting urgent actions.</li>
-  <li><strong>Pretexting:</strong></div><hr><div class='lesson'><h2>🔍 Deep Dive: TypeScript</h2>
-<p><strong>Timestamp:</strong> 2026-11-27 09:13 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Designed by Anders Hejlsberg at Microsoft and released in 2012, TypeScript was conceived to solve the problem of scaling JavaScript to enterprise-level codebases. JavaScript's dynamic, untyped nature makes refactoring risky and static analysis near-impossible at scale. TypeScript's core thesis is simple: <strong>provide a compile-time static type system over ECMAScript without changing runtime behavior</strong>.</p>
-<p>Key theoretical pillars include:</p>
-<ul>
-    <li><strong>Structural Typing (Duck Typing formalized):</strong> Unlike nominal type systems (like Java or C#), where type equality is driven by explicit class names and declarations, TypeScript uses structural subtyping. If Type <em>A</em> has all the shape requirements of Type <em>B</em>, <em>A</em> is a subtype of <em>B</em>, regardless of how it was declared.</li>
-    <li><strong>Compile-Time Type Erasure:</strong> TypeScript types exist purely as an architectural blueprint during development and static analysis. Upon compilation (transpilation), types are entirely stripped, leaving clean, standard ECMAScript. TypeScript imposes zero runtime type overhead.</li>
-    <li><strong>Pragmatic Unsoundness by Design:</strong> TypeScript intentionally sacrifices mathematical type-soundness in specific scenarios (e.g., array index lookups returning <code>T</code> instead of <code>T | undefined</code> by default, bivariant function parameters) to prioritize developer ergonomics, compatibility with idiomatic JavaScript, and performance.</li>
-    <li><strong>Multi-Paradigm Support:</strong> It seamlessly blends Object-Oriented Programming (OOP) with Object/Class primitives, Functional Programming (FP) with first-class</div><hr>
+  <li><strong>Pretexting:</strong></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
