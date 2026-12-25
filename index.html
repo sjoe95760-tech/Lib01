@@ -17,7 +17,15 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<p><strong>Timestamp:</strong> 2026-12-25 00:57 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Python was created in the late 1980s by Guido van Rossum as a successor to the ABC language, designed to bridge the gap between shell scripting and C systems programming. Its foundational philosophy prioritizes human developer velocity, code readability, and explicit expression over raw CPU throughput, summarized famously by "The Zen of Python" (PEP 20): <em>"Explicit is better than implicit," "Simple is better than complex,"</em> and <em>"Readability counts."</em></p>
+<p>From a programming language theory (PLT) perspective, Python is a high-level, dynamically typed language with strong type safety. Types are bound to heap-allocated runtime objects rather than variable names. It is fundamentally multi-paradigm: it supports dynamic object-oriented programming, imperative procedural execution, and functional programming constructs (such as higher-order functions, map/filter, and list comprehensions), while treating functions and classes as first-class citizens.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Python utilizes the "off-side rule," where code block boundaries are defined strictly by indentation levels (significant whitespace)</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
 <p><strong>Timestamp:</strong> 2026-12-24 20:55 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1183,42 +1191,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
 <ul>
   <li><strong>Reference Counting with Copy-on-Write (CoW):</strong> Every PHP variable container (<code>zval</code>) maintains a reference counter. When a variable is assigned to another variable, PHP does not duplicate memory; it increments the reference count. Allocation occurs only when one of the variables is modified (Copy-on-Write).</li>
   <li><strong>Cyclic Garbage Collection:</strong> To prevent memory leaks from circular object references, PHP implements a cyclic garbage collector based on the Bacon-Rajan algorithm. When a <code>zval</code> reference count drops but remains non-zero, it is flagged in a root buffer for potential cycle collection and swept when the buffer fills.</li>
-  <li><strong>Transient Heap Life:</strong> In traditional FPM (FastCGI Process Manager) setups, memory allocation is bounded by request lifetime. The engine performs a</div><hr><div class='lesson'><h2>🔍 Deep Dive: Java</h2>
-<p><strong>Timestamp:</strong> 2026-11-28 02:18 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>
-Java was conceived at Sun Microsystems in 1991 (originally named Oak) by James Gosling to solve the structural fragility, platform dependency, and memory management pitfalls of C and C++. Its central architectural axiom is <em>"Write Once, Run Anywhere" (WORA)</em>. Java achieves platform independence by compiling source code not to native machine code, but to an intermediate representation known as <strong>Java Bytecode</strong>, which executes inside a virtual machine environment: the <strong>Java Virtual Machine (JVM)</strong>.
-</p>
-<p>
-From a language theory perspective, Java was historically a strict, statically typed, class-based Object-Oriented Programming (OOP) language utilizing a nominal type system. It deliberately excluded complex C++ primitives such as pointer arithmetic, explicit memory deallocation, header files, operator overloading, and multiple implementation inheritance to optimize for system safety, maintainability, and developer scalability. 
-</p>
-<p>
-In modern iterations (Java 8 through 21+), Java has evolved into a pragmatic multi-paradigm language. While retaining its foundational classic nominal OOP roots, it incorporates functional programming constructs (lambda expressions, first-class functions via SAM/Functional Interfaces, lazy evaluation streams) and algebraic data types (sealed classes, records, and pattern matching).
-</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>
-Java inherits C-style syntax, relying on explicit braces <code>{}</code> to define lexical scope block structures and mandatory semicolons <code>;</code> to terminate statements. Whitespace is insignificant.
-</p>
-<p>
-Code organization enforces a strict, rigid structural hierarchy:
-</p>
-<ul>
-    <li><strong>Compilation Unit:</strong> Every <code>.java</code> source file corresponds directly to types (classes, interfaces, enums, records). A public class name must strictly match the file name.</li>
-    <li><strong>Package Namespaces:</strong> Code is organized into hierarchical namespaces via packages (e.g., <code>package com.architecture.system;</code>), which strictly map to physical directory structures on the file system.</li>
-    <li><strong>Compilation Pipeline:</strong> Source code (<code>.java</code>) &rarr; Compiler (<code>javac</code>) &rarr; Bytecode (<code>.class</code> files) &rarr; ClassLoader &rarr; JVM Execution Engine (JIT Compiler / Interpreter).</li>
-</ul>
-<p>
-Control flow uses standard imperative structures (<code>if/else</code>, <code>for</code> loops, <code>while</code> loops, <code>try-catch-finally</code>) alongside advanced pattern-matching <code>switch</code> expressions that can destructure object records directly.
-</p>
-
-<h3>3. Memory Management</h3>
-<p>
-Java eliminates manual memory management entirely, substituting explicit allocation (`malloc`/`free` or `new`/`delete`) with an automated execution context managed by the JVM runtime.
-</p>
-<ul>
-    <li><strong>Stack vs. Heap Execution Context:</strong> Local variable primitives and reference pointers live on the thread stack. All object instances themselves reside exclusively on the managed</div><hr>
+  <li><strong>Transient Heap Life:</strong> In traditional FPM (FastCGI Process Manager) setups, memory allocation is bounded by request lifetime. The engine performs a</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
