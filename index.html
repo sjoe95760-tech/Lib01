@@ -17,7 +17,36 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
+<p><strong>Timestamp:</strong> 2026-12-25 15:18 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Perl (Practical Extraction and Report Language) was created by Larry Wall in 1987 to bridge the gap between low-level systems programming in C and high-level, inefficient shell scripting (`sh`, `sed`, `awk`). Its core design philosophy is heavily influenced by natural human linguistics rather than pure mathematical computer science.</p>
+<p>The central tenets of Perl's philosophy include:</p>
+<ul>
+  <li><strong>TMTOWTDI ("There's More Than One Way To Do It"):</strong> Unlike languages that enforce a single idiomatic path (e.g., Python), Perl gives developers freedom to express logic in ways that match their mental models.</li>
+  <li><strong>Huffman Coding Principles for Syntax:</strong> Frequently used operations are designed to be short and concise, while rare operations are more verbose.</li>
+  <li><strong>Context Sensitivity:</strong> Expressions evaluate differently depending on where they appear (e.g., scalar context vs. list context), mimicking dynamic human speech where word meaning depends on surrounding grammar.</li>
+</ul>
+<p>Perl is thoroughly multi-paradigm: natively procedural at its core, retrofitted with flexible class-free dynamic Object-Oriented primitives, and fully supporting higher-order functional patterns through first-class anonymous closures.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Perl utilizes sigils to denote standard data structures rather than explicit static type declarations. The sigil indicates how the variable is being accessed and what data container it represents:</p>
+<ul>
+  <li><code>$scalar</code>: Denotes a single value (string, number, reference).</li>
+  <li><code>@array</code>: Denotes an ordered, zero-indexed list of scalars.</li>
+  <li><code>%hash</code>: Denotes an unordered associative array of key-value scalar pairs.</li>
+  <li><code>&subroutine</code>: Denotes a function symbol.</li>
+  <li><code>*typeglob</code>: Represents the symbol table entry for a given identifier.</li>
+</ul>
+<p>Code blocks rely on mandatory curly braces <code>{}</code> even for single-line conditional bodies, paired with explicit semicolons to terminate statements. Execution flow supports both standard C-style loops and postfix statement modifiers for natural readability (e.g., <code>print $x if $condition;</code>).</p>
+<p>Code units are organized into scripts (<code>.pl</code>) and reusable modules (<code>.pm</code>) mapped directly to namespaces defined via the <code>package</code> keyword. Text pattern manipulation is integrated directly into the core grammar via native regular expression operators like <code>=~</code>, <code>m//</code>, and <code>s///</code>.</p>
+
+<h3>3. Memory Management</h3>
+<p>Perl manages memory using a deterministic reference-counting garbage collector augmented by a fallback mark-and-sweep mechanism for deep cleanup during global destruction.</p>
+<ul>
+  <li><strong>Internal C Structs:</strong> Every Perl variable is represented internally in the C runtime engine by C structures: <code>SV</code> (Scalar Value), <code>AV</code> (Array Value), and <code>HV</code> (Hash Value). Each structure tracks its own dynamic reference count.</li>
+  </div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
 <p><strong>Timestamp:</strong> 2026-12-25 07:18 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1181,19 +1210,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
 <p>The core philosophy relies on <strong>Duck Typing</strong> ("If it walks like a duck and quacks like a duck, it's a duck"), where structural protocol compliance is prioritized over nominal type hierarchies.</p>
 
 <h3>2. Syntax, Structure & Flow</h3>
-<p>Python utilizes the <strong>off-side rule</strong>, employing mandatory indentation (whitespace) to define block scoping rather than curly braces (<code>{}</code>) or explicit delimiters (<code>begin/end</code>).</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
-<p><strong>Timestamp:</strong> 2026-11-28 19:14 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p><strong>Social Engineering</strong> is the psychological manipulation of human beings into performing security-compromising actions or divulging confidential information. Rather than exploiting technical vulnerabilities in software or hardware (such as a buffer overflow or an unpatched zero-day), social engineers exploit systemic flaws in human psychology—our innate tendencies toward trust, helpfulness, deference to authority, and fear of consequences.</p>
-
-<p><strong>Why It Matters:</strong> In modern enterprise cybersecurity, technical perimeters have become increasingly hardened through zero-trust architectures, automated patch management, and advanced Endpoint Detection and Response (EDR) systems. As digital locks become harder to pick, threat actors shift focus to the keyholders. Industry telemetry consistently shows that over 70% to 90% of modern enterprise data breaches involve a human element at the initial access vector. Social engineering bypasses millions of dollars in defensive technology with a single misplaced click or an unauthorized identity verification, making it the premier attack vector for cybercriminals, ransomware operators, and advanced persistent threat (APT) groups alike.</p>
-
-<h3>2. How It Works</h3>
-<p>Social engineering operates through a combination of open-source intelligence (OSINT) gathering, psychological manipulation, and process exploitation. Attacks generally follow a structured four-phase lifecycle:</p>
-
-<ul>
-    <li><strong>1. Information Gathering (Reconnaissance):</strong> The attacker conducts passive and active OSINT to identify targets, organizational structures, technology stacks, third-party vendors, and personal details (e.g</div><hr>
+<p>Python utilizes the <strong>off-side rule</strong>, employing mandatory indentation (whitespace) to define block scoping rather than curly braces (<code>{}</code>) or explicit delimiters (<code>begin/end</code>).</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
