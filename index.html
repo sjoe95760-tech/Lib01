@@ -17,7 +17,30 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<p><strong>Timestamp:</strong> 2026-12-25 07:18 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Swift was designed by Chris Lattner and Apple to completely replace Objective-C. Objective-C was held back by its 1980s Smalltalk-style dynamic dispatch grafted onto C, bringing manual memory hazards, verbose syntax, header file duplication, fragile base classes, and undefined C-level behaviors.</p>
+<p>Swift's architectural philosophy rests on three pillars: <strong>Safety, Speed, and Expressiveness</strong>. It is a compiled, statically typed language featuring aggressive type inference. Rather than forcing choice between absolute memory safety (like Java or C# via managed runtimes) and raw hardware performance (like C++), Swift achieves high performance through direct LLVM compilation while eliminating entire classes of common runtime bugs (such as null pointer dereferences, array out-of-bounds, and integer overflow) through static type checking and explicit language constructs.</p>
+<p>Swift is explicitly multi-paradigm: imperative, generic, functional, and object-oriented. However, its most defining paradigm is <strong>Protocol-Oriented Programming (POP)</strong>, which encourages composition over inheritance and heavily favors value semantics over reference semantics.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Swift inherits C-family block syntax using curly braces <code>{}</code>, but drops legacy syntactic clutter like mandatory semicolons, parenthesized condition expressions, and header files (<code>.h</code>). Code is structured into modules, files, and namespaces naturally derived from targets in the build system (Swift Package Manager or Xcode).</p>
+
+<ul>
+    <li><strong>Immutability by Default:</strong> Declarations strictly enforce mutability intent via <code>let</code> (immutable value binding) versus <code>var</code> (mutable variable binding). The compiler forces developers to default to immutability unless mutation is required.</li>
+    <li><strong>Explicit Nullability (Optionals):</strong> Swift disallows naked <code>nil</code> (null) pointers. A type must be explicitly wrapped in the <code>Optional&lt;Wrapped&gt;</code> generic enum (syntactic sugar: <code>T?</code>) to accept an absent value. Unwrapping requires safe constructs:
+<pre><code>// Safe unwrapping patterns
+if let value = optionalValue {
+    // Value is unwrapped inside block
+}
+
+guard let value = optionalValue else {
+    // Early exit pattern matching logic
+    return 
+}</code></pre>
+    </div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
 <p><strong>Timestamp:</strong> 2026-12-25 00:57 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1170,28 +1193,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
 <p>Social engineering operates through a combination of open-source intelligence (OSINT) gathering, psychological manipulation, and process exploitation. Attacks generally follow a structured four-phase lifecycle:</p>
 
 <ul>
-    <li><strong>1. Information Gathering (Reconnaissance):</strong> The attacker conducts passive and active OSINT to identify targets, organizational structures, technology stacks, third-party vendors, and personal details (e.g</div><hr><div class='lesson'><h2>🔍 Deep Dive: PHP</h2>
-<p><strong>Timestamp:</strong> 2026-11-28 11:01 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>PHP (originally Personal Home Page, now a recursive acronym for <em>PHP: Hypertext Preprocessor</em>) was created by Rasmus Lerdorf in 1994. Its initial design philosophy was radically pragmatic: solve the immediate engineering problem of rendering dynamic content within HTML documents with minimal operational overhead. Unlike general-purpose systems languages designed for long-running processes, PHP was designed specifically for the request-response lifecycle of the Web.</p>
-<p>Architecturally, PHP operates on a <strong>shared-nothing execution model</strong>. Each HTTP request is isolated into a transient process or worker thread context, initializing its state, executing business logic, returning a payload, and destroying its heap memory immediately afterward. Over three decades, PHP has evolved from a procedural CGI scripting wrapper into a modern, multi-paradigm language featuring strict nominal typing, robust Object-Oriented Programming (OOP) modelled heavily after Java/C#, and functional programming primitives (first-class functions, closures, pure arrow functions, and immutability attributes).</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>PHP uses a C-style syntax mixed with Perl-style variable sigils. Code execution is triggered inside processing tags (<code>&lt;?php ... ?&gt;</code>), allowing raw text or HTML to coexist outside these boundaries within the same compilation unit.</p>
-<ul>
-  <li><strong>Sigils &amp; Scoping:</strong> Variables are explicitly prefixed with a dollar sign (<code>$variable</code>). Variable scoping is function-scoped rather than block-scoped by default, though global variables require explicit imported binding via the <code>global</code> keyword or <code>$GLOBALS</code> superglobal.</li>
-  <li><strong>Delimiters:</strong> Statements are terminated with strict semicolons (<code>;</code>). Code blocks use standard C curly braces (<code>{}</code>).</li>
-  <li><strong>Type System:</strong> PHP implements a gradual, dynamic type system with dynamic runtime coercions (weak mode) that can be overridden using <code>declare(strict_types=1);</code>. Modern PHP (8.x+) supports scalar typing, return types, union types (<code>TypeA|TypeB</code>), intersection types (<code>TypeA&amp;TypeB</code>), disjunctive normal form (DNF) types, and <code>never</code>/<code>mixed</code> primitives.</li>
-  <li><strong>Organization:</strong> Modern PHP abandons legacy file inclusion (`require`/`include`) in favor of standard PSR-4 autoloading. Namespaces (<code>namespace App\Services;</code>) map directly to directory structures, dynamically resolved at runtime via Composer's autoloader map.</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>PHP manages memory using a hybrid strategy dominated by dynamic reference counting and dynamic garbage collection within the Zend Engine runtime:</p>
-<ul>
-  <li><strong>Reference Counting with Copy-on-Write (CoW):</strong> Every PHP variable container (<code>zval</code>) maintains a reference counter. When a variable is assigned to another variable, PHP does not duplicate memory; it increments the reference count. Allocation occurs only when one of the variables is modified (Copy-on-Write).</li>
-  <li><strong>Cyclic Garbage Collection:</strong> To prevent memory leaks from circular object references, PHP implements a cyclic garbage collector based on the Bacon-Rajan algorithm. When a <code>zval</code> reference count drops but remains non-zero, it is flagged in a root buffer for potential cycle collection and swept when the buffer fills.</li>
-  <li><strong>Transient Heap Life:</strong> In traditional FPM (FastCGI Process Manager) setups, memory allocation is bounded by request lifetime. The engine performs a</div><hr>
+    <li><strong>1. Information Gathering (Reconnaissance):</strong> The attacker conducts passive and active OSINT to identify targets, organizational structures, technology stacks, third-party vendors, and personal details (e.g</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
