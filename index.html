@@ -17,7 +17,48 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<p><strong>Timestamp:</strong> 2026-12-25 20:58 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>Malware analysis is the process of dissecting malicious software—such as executables, scripts, documents, and firmware—to understand its behavior, architecture, intent, and origin. It is a foundational discipline within incident response, threat hunting, and cyber threat intelligence.</p>
+<p>Without malware analysis, security teams operate in the dark during an incident. Analyzing malware allows defenders to extract actionable Indicators of Compromise (IOCs), uncover adversary Tactics, Techniques, and Procedures (TTPs), build robust detection signatures (YARA/Sigma), and develop effective remediation plans before threats cause widespread damage.</p>
+
+<h3>2. How It Works</h3>
+<p>Malware analysis follows a structured, progressive methodology broken into four main phases:</p>
+
+<ul>
+  <li><strong>Static Analysis (Basic):</strong> Inspecting the binary without executing it. Analysts compute cryptographic hashes (MD5, SHA-256), extract readable text strings, analyze Portable Executable (PE) headers, assess imported/exported APIs, and search against threat intelligence databases (e.g., VirusTotal).</li>
+  <li><strong>Dynamic Analysis (Basic):</strong> Detonating the malware inside a controlled, isolated environment (sandbox) to observe its runtime behavior. Analysts monitor network traffic (C2 communications), file system modifications, registry changes, and spawned child processes.</li>
+  <li><strong>Static Analysis (Advanced):</strong> Reconstructing the underlying logic using reverse engineering tools. Analysts examine compiled assembly code within disassemblers and decompilers to reverse algorithms, understand control flow, and identify hidden features.</li>
+  <li><strong>Dynamic Analysis (Advanced):</strong> Attaching a debugger to the running process to step through instructions line-by-line in memory. This allows analysts to inspect memory registers, defeat runtime packers, bypass anti-analysis checks, and analyze decrypted payloads in real time.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p>Threat actors actively attempt to defeat analysis, leading to a constant cat-and-mouse game between offensive developers and defensive analysts:</p>
+
+<ul>
+  <li><strong>Offensive (Adversary Techniques):</strong>
+    <ul>
+      <li><em>Packing & Obfuscation:</em> Compressing, encrypting, or transforming code structure to hide the true payload from static scanners.</li>
+      <li><em>Anti-Analysis & Evasion:</em> Detecting virtual machines (anti-VM), debuggers (anti-debugging), or sandbox environments, causing the malware to alter its behavior or terminate prematurely.</li>
+      <li><em>Process Injection:</em> Injecting malicious code into legitimate processes (e.g., Process Hollowing, DLL Injection) to evade process-monitoring controls.</li>
+    </ul>
+  </li>
+  <li><strong>Defensive (Countermeasures):</strong>
+    <ul>
+      <li><em>Automated De-obfuscation:</em> Using specialized scripts, memory dumps, and automated tooling to extract payload payloads in unencrypted states.</li>
+      <li><em>Hardened Analysis Environments:</em> Customizing hypervisors and sandboxes to hide artifacts (e.g., removing default VM registry keys, hooking system calls) so malware executes fully.</li>
+      <li><em>Memory Forensics:</em> Inspecting RAM dumps using tools to capture dynamic artifacts that never touch the physical disk.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>4. Real-World Examples</h3>
+<p>Practical scenarios illustrating the impact of malware analysis include:</p>
+
+<ul>
+  <li><strong>WannaCry Ransomware (2017):</strong> During basic static/dynamic triage of the WannaCry sample, security analyst Marcus Hutchins discovered an unreferenced, hardcoded domain. Registering this domain activated an internal "kill</div><hr><div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
 <p><strong>Timestamp:</strong> 2026-12-25 15:18 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1196,21 +1237,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
       <td><strong>Phishing-Resistant MFA:</strong> Enforcing FIDO2/WebAuthn standards (hardware security keys, passkeys) that bind authentication to the specific domain.</td>
     </tr>
   <tr>
-      <td><strong>Session Hijacking / Cookie Theft:</strong> Exfiltrating session tokens via infostealers to bypass</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
-<p><strong>Timestamp:</strong> 2026-11-29 00:52 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Python was created in 1989 by Guido van Rossum as a successor to the ABC language, designed to bridge the gap between low-level system languages like C and shell scripting. Its core design philosophy—codified in PEP 20 (<em>The Zen of Python</em>)—prioritizes developer velocity, syntactic clarity, and human readability over raw execution speed ("readability counts").</p>
-<p>Python is a multi-paradigm, dynamically typed, dynamically bound programming language:</p>
-<ul>
-  <li><strong>Object-Oriented:</strong> Pure dynamic OOP. Everything at runtime is an object instance, including primitive types, functions, modules, and classes.</li>
-  <li><strong>Procedural:</strong> High-level structured execution flow with top-level scripts, explicit functions, and traditional control flow constructs.</li>
-  <li><strong>Functional:</strong> Provides first-class functions, higher-order functions, anonymous functions (<code>lambda</code>), comprehensions, and lazy iterators, though it deliberately avoids pure immutability and monadic patterns by default.</li>
-</ul>
-<p>The core philosophy relies on <strong>Duck Typing</strong> ("If it walks like a duck and quacks like a duck, it's a duck"), where structural protocol compliance is prioritized over nominal type hierarchies.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Python utilizes the <strong>off-side rule</strong>, employing mandatory indentation (whitespace) to define block scoping rather than curly braces (<code>{}</code>) or explicit delimiters (<code>begin/end</code>).</div><hr>
+      <td><strong>Session Hijacking / Cookie Theft:</strong> Exfiltrating session tokens via infostealers to bypass</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
