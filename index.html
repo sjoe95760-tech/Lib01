@@ -17,7 +17,39 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<p><strong>Timestamp:</strong> 2026-12-26 22:31 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>In network security, <strong>Firewalls</strong> and <strong>Intrusion Detection/Prevention Systems (IDS/IPS)</strong> form the foundational defensive perimeter and internal monitoring apparatus of any enterprise architecture. While often conflated, they serve complementary purposes across the OSI model.</p>
+
+<p>A <strong>Firewall</strong> acts as a boundary gatekeeper. It enforces access control policies between distinct trust zones (such as the untrusted Internet and an internal corporate network) by inspecting packet headers and maintaining state connection tables. A firewall determines whether traffic is <em>permitted or denied</em> based on predefined rule sets.</p>
+
+<p>An <strong>IDS/IPS</strong> acts as an in-depth traffic analyzer. While a firewall primarily looks at envelope data (IP addresses, ports, protocol state), an IDS/IPS inspects the actual payload and behavioral context of network streams to identify malicious patterns, policy violations, or known exploit attempts.</p>
+
+<p><strong>Why It Matters:</strong> Without these controls, an enterprise network is completely exposed to malicious scanning, unauthorized remote access, lateral movement, and unmonitored data exfiltration. Together, firewalls and IDS/IPS reduce the attack surface, establish network micro-segmentation, and provide crucial real-time threat suppression and forensic visibility.</p>
+
+<h3>2. How It Works</h3>
+<p>Understanding these technologies requires examining their operational mechanics, placement, and inspection engines.</p>
+
+<h4>Firewall Mechanics & Generations</h4>
+<ul>
+  <li><strong>Packet Filters (Stateless - Layer 3/4):</strong> Evaluates individual packets independently against Access Control Lists (ACLs) matching Source/Destination IP addresses, Ports, and Protocols. Fast, but lacks dynamic state tracking.</li>
+  <li><strong>Stateful Inspection (Layer 3/4):</strong> Tracks the state of active network connections via a dynamic connection table (State Table). It verifies TCP handshakes (SYN, SYN-ACK, ACK) and automatically permits return traffic associated with established valid sessions.</li>
+  <li><strong>Next-Generation Firewalls (NGFW - Layers 3-7):</strong> Combines stateful inspection with Application Awareness (App-ID), User Identity mapping (User-ID), integrated IPS, and deep packet inspection to identify actual applications regardless of port standard (e.g., identifying SSH tunneling over TCP port 443).</li>
+  <li><strong>Web Application Firewalls (WAF - Layer 7):</strong> Purpose-built to protect web applications by inspecting HTTP/HTTPS traffic for application-layer flaws such as SQL Injection (SQLi), Cross-Site Scripting (XSS), and Layer 7 DDoS attacks.</li>
+</ul>
+
+<h4>IDS vs. IPS Mechanics</h4>
+<ul>
+  <li><strong>IDS (Intrusion Detection System):</strong> Deployed <em>out-of-band</em> (via a SPAN/mirror port or network TAP). It passively monitors copies of network traffic, evaluates the payloads, and generates alerts when malicious activity is detected. Because it is out-of-band, it introduces zero network latency, but cannot actively block traffic in real-time.</li>
+  <li><strong>IPS (Intrusion Prevention System):</strong> Deployed <em>in-line</em> (traffic physically passes through the appliance). It analyzes traffic in real-time and can actively intervene to drop malicious packets, reset connections (send TCP RST packets), or block offending IP addresses dynamically.</li>
+</ul>
+
+<h4>Detection Engines</h4>
+<ul>
+  <li><strong>Signature-Based Detection:</strong> Compares byte sequences within packets against a library of known threat signatures (e.g., a specific Snort/Suricata rule matching a CVE exploit payload). High accuracy for known threats, but completely blind to zero-day attacks.</li>
+  <li><strong>Anomaly/Heuristic-Based Detection:</strong> Establishes a baseline of normal network behavior (bandwidth usage, protocol ratios, connection frequency). Deviations from this baseline trigger alerts. Capable of catching unknown threats, but prone</div><hr><div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
 <p><strong>Timestamp:</strong> 2026-12-26 13:51 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1194,22 +1226,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
 </code></pre>
 <p>Key structural and syntactic rules include:</p>
 <ul>
-    <li><strong>Implicit Return:</strong> Omitting the trailing semicolon on the final line of a block evaluates that expression as the block's return value. Adding a semicolon evaluates the expression, drops its result, and returns the unit type <code>()</div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
-<p><strong>Timestamp:</strong> 2026-12-01 07:24 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Swift was designed by Apple (led by Chris Lattner) and released in 2014 to replace Objective-C. Objective-C carried decades of legacy debt from Smalltalk and C, relying on dynamic message-passing, unchecked pointers, verbose syntax, and manual or loosely controlled runtime memory patterns. Swift was engineered from the ground up around three core tenets: <strong>Safety, Speed, and Expressiveness</strong>.</p>
-<p>From a programming language theory perspective, Swift is a multi-paradigm, strongly typed, statically typed language featuring a nominal type system with type inference. It bridges low-level system efficiency with high-level declarative abstractions. Its core logic centers on <strong>Protocol-Oriented Programming (POP)</strong>, value semantics, and safety-by-default—eliminating entire classes of common developer errors (such as null-pointer dereferences, buffer overflows, and uninitialized memory access) directly at compile time.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Swift draws syntactic inspiration from languages like Rust, Haskell, C#, and Ruby, presenting a clean, modern aesthetic that removes visual noise:</p>
-<ul>
-    <li><strong>Braces vs Indentation:</strong> Swift uses explicit curly braces <code>{}</code> to define execution blocks. Indentation is purely cosmetic.</li>
-    <li><strong>Semicolons:</strong> Semicolons (<code>;</code>) are optional and universally omitted unless separating multiple statements on a single line.</li>
-    <li><strong>Immutability by Default:</strong> Variables are declared using <code>let</code> (immutable/constant binding) or <code>var</code> (mutable binding). The compiler strictly enforces immutability.</li>
-    <li><strong>Control Flow:</strong> Conditional statements do not require parentheses around expressions (e.g., <code>if x &gt; 5 {}</code>), but braces are mandatory. Swift features <code>guard</code> statements, an early-exit idiom that binds unwrapped optional values to the outer scope while forcing a exit branch if conditions aren't met, avoiding nested "pyramids of doom."</li>
-    <li><strong>Exhaustive Pattern Matching:</strong> The <code>switch</code> statement is a powerful expression tool supporting destructuring, ranges, tuple matching, and type casting. All switch statements must be mathematically exhaustive at compile time.</li>
-    <li><strong>Organization:</strong> Swift eliminates header files (<code>.h</code>). Code is structured into modules. Extensions allow types to be</div><hr>
+    <li><strong>Implicit Return:</strong> Omitting the trailing semicolon on the final line of a block evaluates that expression as the block's return value. Adding a semicolon evaluates the expression, drops its result, and returns the unit type <code>()</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
