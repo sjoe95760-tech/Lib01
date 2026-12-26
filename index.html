@@ -17,7 +17,28 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
+<p><strong>Timestamp:</strong> 2026-12-26 13:51 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>HTML (HyperText Markup Language) and CSS (Cascading Style Sheets) were created to solve the fundamental problem of universal, machine-agnostic document sharing and presentation over a decentralized network. Originally designed by Tim Berners-Lee and standardized by the W3C, the pair enforces a strict <strong>separation of concerns</strong>: HTML defines semantic structure and raw data tree hierarchy, while CSS defines visual presentation, spatial layout, and device-responsive constraints.</p>
+<p>Neither HTML nor CSS are traditional imperative, procedural, or object-oriented programming languages. Instead, they are <strong>Domain-Specific Declarative Languages</strong>:</p>
+<ul>
+    <li><strong>HTML:</strong> A context-free structural declarative language derived from SGML/XML. It abstracts document node trees without executing operational logic or managing state.</li>
+    <li><strong>CSS:</strong> A rule-based, constraint-driven style evaluation engine. It uses selector matching algorithms and constraint solving (such as the CSS Box Model and Flex/Grid layout algorithms) to map structural nodes to visual rendering contexts.</li>
+</ul>
+<p>The core philosophy emphasizes <em>resilience, backward compatibility, and accessibility</em>. Unlike compiled imperative languages where a structural flaw halts compilation, HTML/CSS are engineered to render deterministically under partial failures or unknown tags, ensuring content remains readable across heterogeneous client environments.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>HTML and CSS operate via distinct syntactical rules designed to compile into separate runtime data structures inside host environments (browsers):</p>
+<ul>
+    <li><strong>HTML Syntax & Structure:</strong> HTML uses an explicit nested tag syntax (<code>&lt;element attribute="value"&gt;child&lt;/element&gt;</code>). It is whitespace-insensitive and relies strictly on element opening/closing balance to construct the <strong>Document Object Model (DOM)</strong>—an explicit tree AST (Abstract Syntax Tree) representing document layout.</li>
+    <li><strong>CSS Syntax & Flow:</strong> CSS uses block-based rule-sets consisting of selectors followed by declaration blocks enclosed in braces (<code>selector { property: value; }</code>), with declarations delimited by semicolons. CSS maps declarations onto the DOM tree to construct the <strong>CSS Object Model (CSSOM)</strong>.</li>
+</ul>
+<p><strong>Execution Flow & Render Pipeline:</strong></p>
+<ol>
+    <li><strong>Parsing:</strong> The browser parses raw HTML byte streams into tokens to build the DOM tree. Concurrently, CSS stylesheets are parsed into the CSSOM tree.</li>
+    <li><strong>Style Resolution (The Cascade):</strong> The browser matches CSS selectors against DOM nodes. Conflicts are resolved via a deterministic <em>Cascade and Specificity Algorithm</em> calculated based on origin (User Agent vs. Author), explicit importance (<code>!important</code>), specificity score (Inline > ID > Class</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
 <p><strong>Timestamp:</strong> 2026-12-26 00:54 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1188,27 +1209,7 @@ fn calculate_tax(income: f64) -&gt; f64 {
     <li><strong>Immutability by Default:</strong> Variables are declared using <code>let</code> (immutable/constant binding) or <code>var</code> (mutable binding). The compiler strictly enforces immutability.</li>
     <li><strong>Control Flow:</strong> Conditional statements do not require parentheses around expressions (e.g., <code>if x &gt; 5 {}</code>), but braces are mandatory. Swift features <code>guard</code> statements, an early-exit idiom that binds unwrapped optional values to the outer scope while forcing a exit branch if conditions aren't met, avoiding nested "pyramids of doom."</li>
     <li><strong>Exhaustive Pattern Matching:</strong> The <code>switch</code> statement is a powerful expression tool supporting destructuring, ranges, tuple matching, and type casting. All switch statements must be mathematically exhaustive at compile time.</li>
-    <li><strong>Organization:</strong> Swift eliminates header files (<code>.h</code>). Code is structured into modules. Extensions allow types to be</div><hr><div class='lesson'><h2>🔍 Deep Dive: C#</h2>
-<p><strong>Timestamp:</strong> 2026-11-30 04:54 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>C# was designed by Anders Hejlsberg at Microsoft in 2000 as a central component of the .NET ecosystem. Created to directly address the unsafety and complexity of C++ and to counter the proprietary lock-in and performance limitations of early Java, C# aimed to be a modern, type-safe, component-oriented language running on a virtual execution engine—the Common Language Runtime (CLR).</p>
-
-<p>The core philosophy of C# is <strong>pragmatic versatility backed by structural rigor</strong>. It bridges the gap between high-level business abstractions and low-level execution efficiency. Rather than enforcing a single paradigm, C# evolved from a pure static, object-oriented language into a unified multi-paradigm language:</p>
-
-<ul>
-    <li><strong>Object-Oriented (OOP):</strong> Class-based inheritance, static typing, encapsulate-by-default encapsulation, polymorphic interfaces, and reified generics.</li>
-    <li><strong>Functional Programming (FP):</strong> First-class functions (delegates, lambdas), immutability abstractions (records, positional syntax, <code>with</code> expressions), pattern matching, and monadic query comprehensions via LINQ.</li>
-    <li><strong>System & Imperative:</strong> Explicit memory layouts, low-level pointer arithmetic (via <code>unsafe</code> blocks), stack allocations, and zero-allocation primitives like <code>Span&lt;T&gt;</code>.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>C# inherits its core syntax from the C family (braces <code>{}</code> for scoping, semicolons <code>;</code> for statement termination). However, its structure is strictly object-bound and namespace-driven. Every executable instruction must reside within a member function, which in turn resides within a type definition (classes, structs, records, interfaces, or enums).</p>
-
-<p>Code organization follows a logical hierarchy: <strong>Assembly &gt; Namespace &gt; Type &gt; Member</strong>. Modern iterations (C# 9–12+) introduced features to dramatically reduce ceremonial boilerplate:</p>
-
-<ul>
-    <li><strong>File-Scoped Namespaces &amp</div><hr>
+    <li><strong>Organization:</strong> Swift eliminates header files (<code>.h</code>). Code is structured into modules. Extensions allow types to be</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
