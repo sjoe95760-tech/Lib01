@@ -17,7 +17,47 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Java</h2>
+<div class='lesson'><h2>🔍 Deep Dive: TypeScript</h2>
+<p><strong>Timestamp:</strong> 2026-12-27 09:36 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>TypeScript was designed by Anders Hejlsberg at Microsoft to address the fundamental challenge of building and maintaining large-scale applications in JavaScript. JavaScript’s dynamic, weak type system and late binding make it prone to silent runtime failures, poor refactoring capabilities, and weak IDE discoverability. TypeScript solves this by layering a compile-time static type system over ECMAScript standards without introducing runtime overhead.</p>
+
+<p>The core design philosophy is guided by several critical axioms:</p>
+<ul>
+    <li><strong>Structural Type System:</strong> Type compatibility is determined by a type's shape (members and properties) rather than explicit nominal declarations. If two objects have the same structure, they are of the same type (compile-time duck typing).</li>
+    <li><strong>Erased Types:</strong> Types exist purely as a compile-time verification tool. The transpilation phase Strips (erases) all annotations, interfaces, and type aliases, leaving zero-cost, clean JavaScript execution code.</li>
+    <li><strong>Gradual & Soundness-Pragmatic Typing:</strong> TypeScript intentionally sacrifices complete mathematical soundness (e.g., allowing mutability variance or the <code>any</code> escape hatch) in favor of developer productivity and smooth interoperability with existing dynamic JavaScript codebases.</li>
+    <li><strong>Multi-Paradigm:</strong> TypeScript naturally accommodates object-oriented (classical and prototypal), functional (higher-order functions, algebraic data types), and imperative/procedural paradigms.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>TypeScript extends standard C-style ECMAScript syntax with type annotations. Code is structured into ES Modules using standard <code>import</code> and <code>export</code> declarations.</p>
+
+<ul>
+    <li><strong>Delimiters & Formatting:</strong> Uses curly braces <code>{}</code> for block scoping and optional (yet conventionally standardized) semicolons. Type annotations are applied via colon syntax: <code>const count: number = 42;</code>.</li>
+    <li><strong>Control Flow Analysis (CFA):</strong> TypeScript's compiler tracks control flow (branches, returns, throws) to perform automatic <strong>Type Narrowing</strong>. If a variable is typed as <code>string | number</code>, checking <code>if (typeof x === "string")</code> causes the compiler to narrow its type to <code>string</code> inside that block.</li>
+    <li><strong>Advanced Type Mechanics:</strong>
+        <ul>
+            <li><em>Generics:</em> Parameterized types that preserve structural information across functions and classes (e.g., <code>Map&lt;K, V&gt;</code>).</li>
+            <li><em>Mapped Types:</em> Transform existing types deterministically (e.g., <code>{ [K in keyof T]?: T[K] }</code>).</li>
+            <li><em>Conditional Types:</em> Types expressed via ternary logic (e.g., <code>T extends string ? TrueType : FalseType</code>).</li>
+            <li><em>Template Literal Types:</em> Perform string manipulation at the type level.</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>TypeScript relies entirely on the host execution engine (e.g., V8 in Chrome/Node.js, JavaScriptCore in Safari, SpiderMonkey in Firefox) for memory management. It does not implement a custom memory model, direct pointer manipulation, or explicit ownership semantics (unlike Rust).</p>
+
+<ul>
+    <li><strong>Garbage Collection (GC):</strong> Memory allocation for primitives (stored on the stack or inline) and objects (allocated on the heap) is managed automatically by a generational, tracing garbage collector (typically employing Mark-and-Sweep algorithms with incremental compacting).</li>
+    <li><strong>Reference Semantics:</strong> Primitive types (<code>number</code>, <code>string</code>, <code>boolean</code>, <code>symbol</code>, <code>bigint</code>) are value-copied. All objects (arrays, functions, instances) are held via references. Weak collections (<code>WeakMap</code>, <code>WeakSet</code>) allow garbage collection of keys when no other strong references exist.</li>
+</ul>
+
+<h3>4. Paradigms & Tactics</h3>
+
+<p><strong>Object-Oriented Programming (OOP):</strong> TypeScript provides familiar</div><hr><div class='lesson'><h2>🔍 Deep Dive: Java</h2>
 <p><strong>Timestamp:</strong> 2026-12-27 02:04 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1203,20 +1243,7 @@ guard let requiredValue = optionalValue else { return }
 <ul>
     <li><strong>Deployment Modes:</strong> IDS connects to a mirror/TAP port (out-of-band/passive). IPS sits directly inline between network nodes (in-band/active).</li>
     <li><strong>Signature-Based Detection:</strong> Matches stream payloads against static pattern rules (e.g., searching for specific byte sequences corresponding to a known buffer overflow exploit). Extremely accurate for known threats, blind to zero-days.</li>
-    <li><strong>Anomaly/Heuristic Detection:</strong> Establishes a baseline of normal network behavior (e.g., typical bandwidth usage, protocol distribution) and flags statistically significant deviations. Effective for zero-days</div><hr><div class='lesson'><h2>🔍 Deep Dive: Perl</h2>
-<p><strong>Timestamp:</strong> 2026-12-04 15:28 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Perl (Practical Extraction and Report Language) was designed by Larry Wall in 1987 as a high-level, interpreted scripting language optimized for text manipulation, system administration, and rapid glue-code development. It bridge the gap between low-level system programming in C and high-level, specialized shell scripts using utilities like <code>sed</code>, <code>awk</code>, and <code>grep</code>.</p>
-
-<p>The defining philosophy of Perl is <strong>"There's More Than One Way To Do It" (TMTOWTDI)</strong>. Unlike languages that enforce a single idiomatic path (e.g., Python's "Zen of Python"), Perl prioritizes developer expressiveness, linguistic freedom, and pragmatism over strict theoretical elegance or minimal grammar. Linguistically inspired, Perl treats code much like human language, incorporating elements of context dependency, redundancy, and poetic shorthand.</p>
-
-<p>From a programming language theory (PLT) perspective, Perl is a dynamic, weakly-to-strongly typed (depending on context), multi-paradigm language. It started as an imperative/procedural scripting engine, retrofitted first-class dynamic Object-Oriented capabilities in Perl 5, supported dynamic metaprogramming, and natively accommodates functional idioms such as higher-order functions, lexical closures, and anonymous subroutines.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Perl syntax heavily inherits from C, shell scripts, and <code>sed</code>/<code>awk</code>. It relies on C-style braces (<code>{}</code>) for block scoping and explicit semicolons (<code>;</code>) to terminate statements. Code organization relies on <code>package</code> declarations for namespace isolation, stored in <code>.pm</code> (Perl Module) files, while executable scripts typically use the <code>.pl</code> extension.</p>
-
-<p>The structural bedrock of Perl relies on <strong>sigils</strong>, which indicate the data structure type being</div><hr>
+    <li><strong>Anomaly/Heuristic Detection:</strong> Establishes a baseline of normal network behavior (e.g., typical bandwidth usage, protocol distribution) and flags statistically significant deviations. Effective for zero-days</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
