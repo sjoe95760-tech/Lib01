@@ -17,7 +17,68 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Web Application Security</h2>
+<p><strong>Timestamp:</strong> 2026-12-27 21:09 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p><strong>Web Application Security</strong> is the discipline of protecting web applications, web services, and APIs from security threats, unauthorized access, and malicious exploitation throughout their entire lifecycle. Unlike network-level security, which focuses on perimeter defenses like firewalls and router configurations, web application security operates at Layer 7 (the Application Layer) of the OSI model.</p>
+
+<p><strong>Why It Matters:</strong> Web applications are intentionally exposed to the public internet to facilitate business, making them the primary external attack surface for modern enterprises. A single vulnerability in a web application can bypass traditional perimeter controls, granting attackers direct access to sensitive databases, internal network segments, system resources, and proprietary user data. The real-world consequences include severe financial penalties (under regulations like GDPR or PCI-DSS), brand destruction, intellectual property theft, and total business disruption.</p>
+
+<h3>2. How It Works</h3>
+<p>Web application security relies on controlling, filtering, and validating the interactions between the client (usually a web browser or mobile client) and the server side (application logic, microservices, and databases). The execution flow spans several core mechanics:</p>
+
+<ul>
+  <li><strong>HTTP/HTTPS Protocol Handling:</strong> Web applications communicate via stateless HTTP protocols. Security requires encapsulating this traffic within Transport Layer Security (TLS/HTTPS) to ensure confidentiality and integrity, preventing Man-in-the-Middle (MitM) eavesdropping.</li>
+  <li><strong>Input Processing & Parsing:</strong> Every entry point—query parameters, POST bodies, HTTP headers, cookies, and file uploads—is an untrusted vector. Secure applications validate inputs against strict standard schemas (allowlisting) before processing.</li>
+  <li><strong>Authentication & Session Management:</strong> Securing stateless HTTP requires state tracking. Applications generate cryptographically secure tokens (e.g., signed JWTs, session IDs in HTTP-only/Secure cookies) to confirm user identity across requests.</li>
+  <li><strong>Authorization & Access Control Engine:</strong> Once authenticated, the application verifies permission boundaries (Role-Based Access Control or Attribute-Based Access Control) to prevent unauthorized privilege escalation or horizontal data access.</li>
+  <li><strong>Data Layer Interaction:</strong> Application logic interfaces with backend storage using parameterized interfaces (ORMs, prepared statements) to separate execution context from variable data context.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+<p>The arms race between web application attackers and defenders centers around manipulating application state and memory execution vs. enforcing strict contextual isolation.</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th>Attacker Vector / Technique</th>
+      <th>Offensive Execution</th>
+      <th>Defensive Mitigation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SQL Injection (SQLi)</strong></td>
+      <td>Injecting malicious SQL control characters into inputs to manipulate backend database queries.</td>
+      <td>Utilize parameterized queries (Prepared Statements) and Object-Relational Mapping (ORM) frameworks. Apply least-privilege database accounts.</td>
+    </tr>
+    <tr>
+      <td><strong>Cross-Site Scripting (XSS)</strong></td>
+      <td>Injecting client-side scripts (JavaScript) into web pages viewed by other users to steal session cookies or execute actions.</td>
+      <td>Implement Context-Aware Output Encoding, enforce a strict Content Security Policy (CSP), and mark session cookies as <code>HttpOnly</code> and <code>SameSite</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Broken Object Level Authorization (BOLA/IDOR)</strong></td>
+      <td>Modifying object identifiers in API calls (e.g., <code>/api/user/1001</code> to <code>/api/user/1002</code>) to access unauthorized records.</td>
+      <td>Enforce context-aware authorization checks at the data layer for every single request using explicit tenant verification.</td>
+    </tr>
+    <tr>
+      <td><strong>Server-Side Request Forgery (SSRF)</strong></td>
+      <td>Forcing the server to issue HTTP requests to internal resources, metadata services, or loopback interfaces.</td>
+      <td>Strictly validate and allowlist destination URLs/IPs; block requests to local/internal IP ranges (e.g., 169.254.169.254, 127.0.0.1); segregate network egress.</td>
+    </tr>
+    <tr>
+      <td><strong>Cross-Site Request Forgery (CSRF)</strong></td>
+      <td>Tricking an authenticated browser into submitting state-changing requests without the user's consent.</td>
+      <td>Implement Anti-CSRF Tokens (Synchronizer Token Pattern), rely on <code>SameSite=Strict/Lax</code> cookie attributes, and mandate re-authentication for sensitive actions.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4. Real-World Examples</h3>
+<ul>
+  <li><strong>Equifax Breach (2017):</strong> Caused by an unpatched Remote Code Execution (RCE) vulnerability in the Apache Struts web framework (CVE-2017-5638). Attackers exploited a flaw in how the HTTP <code>Content-Type</code> header was parsed, leading to the compromise</div><hr><div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
 <p><strong>Timestamp:</strong> 2026-12-27 16:43 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1242,18 +1303,7 @@ guard let requiredValue = optionalValue else { return }
 
 <h3>1. Core Logic & Design Philosophy</h3>
 <p>SQL (Structured Query Language) was created in the early 1970s by Donald Chamberlin and Raymond Boyce at IBM, rooted directly in Edgar F. Codd’s landmark 1970 paper introducing the <em>Relational Model for Data Banks</em>. Prior to SQL, database interaction was procedural and navigational (e.g., CODASYL, hierarchical models): developers had to write low-level code explicitly instructing the computer how to traverse physical pointers on disk to retrieve records.</p>
-<p>SQL was designed to solve the <strong>Physical Data Independence</strong> problem by decoupling the logical representation of data from its underlying physical storage engine. It is fundamentally a <strong>declarative, domain-specific programming language based on First-Order Predicate Logic and Relational Algebra</strong>. Rather than using Object-Oriented (OOP), Functional, or Procedural paradigms as primary primitives, SQL operates on relations (tables) containing sets of tuples (</div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
-<p><strong>Timestamp:</strong> 2026-12-05 03:56 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>C++ was created in 1979 by Bjarne Stroustrup (originally named "C with Classes") at Bell Labs. Stroustrup's goal was to synthesize the bare-metal execution speed, precise hardware control, and system-level utility of C with the high-level structural abstractions for large-scale software design found in Simula.</p>
-<p>The fundamental philosophical foundation of C++ is the <strong>Zero-Overhead Principle</strong> (or zero-cost abstractions): <em>What you don't use, you don't pay for. And further, what you do use, you couldn't hand-code any better.</em> C++ refuses to place an interpreter, virtual machine, or mandatory runtime execution layer between the developer's source code and the underlying host hardware architecture.</p>
-<p>Architecturally, C++ is a <strong>multi-paradigm language</strong> by design, refusing to force developers into a single conceptual model. It fully supports:</p>
-<ul>
-  <li><strong>Procedural Programming:</strong> Direct manipulation of memory, global state, structural functions, and deterministic CPU flow.</li>
-  <li><strong>Object-Oriented Programming (OOP):</strong> User-defined types, strict access encapsulations, dynamic polymorphism via dynamic dispatch tables, and class hierarchies.</li>
-  <li><strong>Generic Programming:</strong> Parameterized compile-time metaprogramming using templates, enabling hyper-efficient algorithms divorced from data structure layouts.</li>
-  <li><strong>Functional Programming:</strong> First-class anonymous functions (lambdas), immutable expressions (<code>constexpr</div><hr>
+<p>SQL was designed to solve the <strong>Physical Data Independence</strong> problem by decoupling the logical representation of data from its underlying physical storage engine. It is fundamentally a <strong>declarative, domain-specific programming language based on First-Order Predicate Logic and Relational Algebra</strong>. Rather than using Object-Oriented (OOP), Functional, or Procedural paradigms as primary primitives, SQL operates on relations (tables) containing sets of tuples (</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
