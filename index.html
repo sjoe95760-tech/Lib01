@@ -17,7 +17,50 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<p><strong>Timestamp:</strong> 2026-12-30 20:28 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>Malware analysis is the process of dissecting malicious software—such as ransomware, trojans, spyware, keyloggers, and rootkits—to understand its structure, functionality, origin, and intended impact. It transforms an unknown executable or payload into actionable intelligence.</p>
+
+<p>In modern enterprise defense, malware analysis serves critical operational needs:</p>
+<ul>
+  <li><strong>Incident Response (IR):</strong> Identifies what an adversary did after gaining execution (e.g., data exfiltration, lateral movement, credential dumping).</li>
+  <li><strong>Threat Intelligence & Attribution:</strong> Maps technical artifacts to specific Threat Groups or Advanced Persistent Threats (APTs) through code reuse and infrastructure overlap.</li>
+  <li><strong>Detection Engineering:</strong> Generates high-fidelity Indicators of Compromise (IOCs) such as file hashes, network C2 IP addresses, registry keys, and behavioral YARA or SIGMA rules to prevent future compromise.</li>
+  <li><strong>Remediation:</strong> Enables defenders to build targeted cleanup scripts that reverse persistence mechanisms or decrypt impacted data when keys are recoverable.</li>
+</ul>
+
+<h3>2. How It Works</h3>
+<p>Malware analysis follows a layered methodology, moving from low-risk high-level inspection to high-risk low-level execution and disassembly.</p>
+
+<h4>A. Static Analysis (Static Inspection)</h4>
+<ul>
+  <li><strong>Basic Static:</strong> Examining the binary without running it. Involves computing cryptographic hashes (MD5, SHA-256), extracting readable strings, inspecting Portable Executable (PE) headers, analyzing imported/exported functions (DLLs like <code>kernel32.dll</code>, <code>wininet.dll</code>), and checking digital signatures.</li>
+  <li><strong>Advanced Static (Reverse Engineering):</strong> Decompiling or disassembling the binary using disassemblers to analyze assembly instructions (x86/x64, ARM) and control flow graphs without execution. Focuses on reversing algorithms, anti-analysis traps, and custom cryptographic routines.</li>
+</ul>
+
+<h4>B. Dynamic Analysis (Behavioral Inspection)</h4>
+<ul>
+  <li><strong>Basic Dynamic:</strong> Executing the sample inside a controlled, isolated sandbox (e.g., Cuckoo, CAPEv2) while monitoring system activity: file additions, registry modifications, API calls, process spawning, and network beacons.</li>
+  <li><strong>Advanced Dynamic (Debugging):</strong> Attaching an interactive debugger to control execution step-by-step (setting breakpoints, stepping through assembly, inspecting CPU registers and memory space). Used to bypass packers, unpack payloads in memory, and observe live decryption routines.</li>
+</ul>
+
+<h4>C. Memory Forensics</h4>
+<p>Analyzing volatile RAM captures taken during dynamic execution. Tools inspect memory dumps to locate injected code, unhooked APIs, unpackaged binaries residing purely in memory, and active network connections hidden from operating system APIs.</p>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Offensive Malware Technique</th>
+      <th>Defensive Countermeasure / Analysis Tactic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <li><strong>Obfuscation & Packing:</strong> Encrypting or compressing the binary on disk</div><hr><div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
 <p><strong>Timestamp:</strong> 2026-12-30 13:18 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1270,64 +1313,7 @@ guard let requiredValue = optionalValue else { return }
     <li><strong>Dynamic & Weak Typing:</strong> Types are associated with runtime values, not static variable declarations. Dynamic type coercion occurs automatically during binary operations (e.g., <code>"5" - 1 === 4</code>, but <code>"5" + 1 === "51"</code>). Strict equality (<code>===</code>) is preferred over abstract equality (<code>==</code>) to bypass coercion edge cases.</li>
     <li><strong>Variable Binding Mechanics:</strong> 
         <ul>
-            <li><code>var</code>: Function-scoped or globally scoped, subject to variable hoisting</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
-<p><strong>Timestamp:</strong> 2026-12-06 19:36 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>Social Engineering is the psychological manipulation of human beings into performing actions, divulging confidential information, or making security concessions. Unlike traditional cyber attacks that target software vulnerabilities or misconfigured hardware, social engineering targets the human operating system—leveraging human cognitive biases, empathy, trust, and fear.</p>
-<p>It matters because human error remains the primary vector for initial access in modern cybersecurity breaches. An enterprise can deploy state-of-the-art Endpoint Detection and Response (EDR), next-generation firewalls, and strict Network Access Control (NAC), but a single user tricked into providing active session tokens or approving a push notification can render millions of dollars of technical defenses useless. It provides threat actors with the highest Return on Investment (ROI) by bypassing technical security perimeters entirely.</p>
-
-<h3>2. How It Works</h3>
-<p>Social engineering operates on well-documented psychological principles popularized by Robert Cialdini, exploited systematically across a multi-stage attack lifecycle.</p>
-
-<h4>Core Psychological Triggers</h4>
-<ul>
-    <li><strong>Authority:</strong> Targets naturally comply with orders from perceived superiors, executives, law enforcement, or IT administrators.</li>
-    <li><strong>Urgency:</strong> Creating false time pressures forces victims to act emotionally rather than logically (e.g., "Account suspended in 15 minutes").</li>
-    <li><strong>Fear & Threat:</strong> Implying negative consequences (legal action, termination, financial loss) if compliance is not immediately given.</li>
-    <li><strong>Social Proof / Consensus:</strong> Assuring the target that "everyone else in the department has already completed this step."</li>
-    <li><strong>Reciprocity & Sympathy:</strong> Offering small favors, help, or playing the victim to elicit assistance or information in return.</li>
-</ul>
-
-<h4>The Social Engineering Lifecycle</h4>
-<ol>
-    <li><strong>Footprinting & OSINT:</strong> Gathering intelligence using LinkedIn, corporate websites, social media, and leaked credential databases to identify targets, corporate structure, and vendor relationships.</li>
-    <li><strong>Establishing Rapport & Pretexting:</strong> Building a credible scenario (the "pretext") to gain the victim's trust (e.g., posing as an outsourced IT helpdesk technician).</li>
-    <li><strong>Exploitation:</strong> Executing the core objective—tricking the victim into installing malware, revealing credentials, transferring funds, or opening a secure door.</li>
-    <li><strong>Execution & Exfiltration:</strong> Utilizing the obtained access or information to move laterally within the target network.</li>
-    <li><strong>Covering Tracks:</strong> Ending the interaction naturally so the victim does not immediately realize they have been compromised and report the incident.</li>
-</ol>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-
-<h4>Offensive Techniques</h4>
-<ul>
-    <li><strong>Spear Phishing & Whaling:</strong> Highly targeted malicious emails tailored to specific individuals or executives containing malicious attachments, credential harvesters, or adversary-in-the-middle (AiTM) proxies.</li>
-    <li><strong>Vishing (Voice Phishing):</strong> Direct phone calls using caller ID spoofing and AI voice cloning to impersonate IT support, banking officials, or executives.</li>
-    <li><strong>Smishing (SMS Phishing):</strong> Text message lure campaigns directing users to malicious mobile-optimized landing pages.</li>
-    <li><strong>Baiting:</strong> Leaving infected USB drives in corporate parking lots or offering free software downloads disguised as utility tools.</li>
-    <li><strong>Watering Hole Attacks:</strong> Compromising a legitimate website frequently visited by the target organization to infect visitors via browser exploits.</li>
-    <li><strong>Tailgating / Piggybacking:</strong> Physically following an authorized person into a restricted area by leveraging courtesy or fake vendor credentials.</li>
-</ul>
-
-<h4>Defensive Countermeasures</h4>
-<ul>
-    <li><strong>Technical Controls:</strong>
-        <ul>
-            <li>Enforce FIDO2/WebAuthn hardware security keys (resisting Adversary-in-the-Middle phishing).</li>
-            <li>Implement strict email authentication protocols: DMARC (P=Reject), DKIM, and SPF.</li>
-            <li>Deploy Advanced Email Security (SEG) with machine-learning capability for anomaly and impersonation detection.</li>
-        </ul>
-    </li>
-    <li><strong>Operational & Administrative Controls:</strong>
-        <ul>
-            <li>Out-of-band (OOB) verification procedures for any sensitive requests (e.g., wire transfers or MFA resets).</li>
-            <li>Strict identity verification protocols for internal IT Helpdesk tickets.</li>
-            <li>Least Privilege access policies (Role-Based Access Control / Just-In-Time access).</li>
-        </ul>
-    </li>
-    <li><strong>Human & Cultural Controls:</strong>
-        <ul></div><hr>
+            <li><code>var</code>: Function-scoped or globally scoped, subject to variable hoisting</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
