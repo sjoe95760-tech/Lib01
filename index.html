@@ -17,7 +17,25 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Zero Trust Architecture</h2>
+<div class='lesson'><h2>🔍 Deep Dive: HTML/CSS</h2>
+<p><strong>Timestamp:</strong> 2026-12-30 13:18 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>HTML (HyperText Markup Language) and CSS (Cascading Style Sheets) are domain-specific declarative languages engineered to decouple document semantics from visual presentation over distributed network nodes. Created at CERN by Tim Berners-Lee (HTML, 1993) and Håkon Wium Lie (CSS, 1996), their core philosophy centers on the <strong>Separation of Concerns</strong>, <strong>Universal Accessibility</strong>, and <strong>Fault Tolerance</strong> across heterogeneous user agents.</p>
+<p>From a programming language perspective, neither is a traditional imperative language (Procedural, Object-Oriented, or Functional). HTML is an <em>SGML/XML-derived structural markup language</em> that defines a hierarchical tree data structure. CSS is a <em>rule-based constraint and selector language</em> that evaluates layout geometry and aesthetic attributes dynamically. Together, they solve the problem of content distribution across unknown hardware architectures, allowing documents to adapt fluidly to screen dimensions, input devices, and accessibility clients without compilation or environment-specific binaries.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>HTML utilizes an element-based tag syntax (<code>&lt;element attribute="value"&gt;content&lt;/element&gt;</code>) to construct an acyclic directed graph. CSS uses a rule-based block syntax where selectors bind visual declaration blocks (<code>property: value;</code>) to target nodes within that graph. Braces <code>{}</code> define declaration boundaries in CSS, while semicolons <code>;</code> serve as statement terminators.</p>
+<p>The operational flow of HTML/CSS does not follow linear CPU instruction execution. Instead, it operates through a browser pipeline engine:</p>
+<ul>
+    <li><strong>HTML Parsing &amp; DOM Construction:</strong> Bytes &rarr; Characters &rarr; Tokens &rarr; Nodes &rarr; Document Object Model (DOM).</li>
+    <li><strong>CSS Parsing &amp; CSSOM Construction:</strong> Style sheets are parsed into the CSS Object Model (CSSOM) tree structure.</li>
+    <li><strong>Render Tree Generation:</strong> DOM and CSSOM are merged, filtering out non-rendered nodes (e.g., <code>&lt;head&gt;</code> or <code>display: none</code>).</li>
+    <li><strong>Layout (Reflow):</strong> The engine calculates precise box-model coordinates and visual vectors (Geometry calculation).</li>
+    <li><strong>Painting &amp; Compositing:</strong> Elements are drawn into display layers and rasterized onto the GPU memory context.</li>
+</ul>
+
+<h3></div><hr><div class='lesson'><h2>🔍 Deep Dive: Zero Trust Architecture</h2>
 <p><strong>Timestamp:</strong> 2026-12-29 23:59 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1309,18 +1327,7 @@ guard let requiredValue = optionalValue else { return }
         </ul>
     </li>
     <li><strong>Human & Cultural Controls:</strong>
-        <ul></div><hr><div class='lesson'><h2>🔍 Deep Dive: PHP</h2>
-<p><strong>Timestamp:</strong> 2026-12-06 11:04 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>PHP (originally <em>Personal Home Page</em>, now the recursive acronym <em>PHP: Hypertext Preprocessor</em>) was birthed by Rasmus Lerdorf in 1994 to solve a pragmatic engineering problem: efficiently rendering dynamic HTML pages and managing state over CGI binaries written in C. Unlike general-purpose systems languages designed for persistent processes, PHP was built around the fundamental architectural principle of <strong>"Shared-Nothing" per-request execution</strong>. Every HTTP request runs in isolated state: memory is initialized, the script executes, the response is rendered, and all allocated resources are instantly discarded by the execution runtime engine.</p>
-<p>Architecturally, PHP is a modern multi-paradigm dynamic language. While its beginnings were strictly procedural with inline templating syntax, PHP underwent a complete language-theoretic overhaul through the Zend Engine iterations (PHP 5, 7, and 8). Today, it features a robust nominal Type System (gradual typing), strict Object-Oriented Programming (OOP), functional programming primitives (first-class functions, closures, pure arrow functions), dynamic meta-programming, and stackful coroutines via Fibers.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>PHP inherits its core syntax heavily from the C/C++ lineage, combined with dynamic features influenced by Perl (such as variable sigils). Key syntactic mechanics include:</p>
-<ul>
-    <li><strong>Sigils & Explicit Variables:</strong> All variables are declared with a leading <code>$</code> sigil (e.g., <code>$request</code>). Variable names are context-sensitive pointers bound to internal data containers (<code>zval</code>).</li>
-    <li><strong>Lexical Scoping & Delimiters:</strong> Code blocks use standard C-style braces <code>{}</code> and explicit statement-</div><hr>
+        <ul></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
