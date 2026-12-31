@@ -17,7 +17,34 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<p><strong>Timestamp:</strong> 2026-12-31 22:23 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p>In network security, <strong>Firewalls</strong>, <strong>Intrusion Detection Systems (IDS)</strong>, and <strong>Intrusion Prevention Systems (IPS)</strong> form the foundational defensive baseline for controlling, analyzing, and mitigating network traffic. 
+</p>
+<ul>
+  <li><strong>Firewall:</strong> A security barrier that enforces access control policies by analyzing traffic attributes (IP addresses, ports, protocols, and application-layer metadata) to determine whether traffic should be allowed or blocked.</li>
+  <li><strong>IDS (Intrusion Detection System):</strong> A passive monitoring mechanism designed to inspect traffic or system activity, detect suspicious patterns or policy violations, and generate alerts for security operations teams.</li>
+  <li><strong>IPS (Intrusion Prevention System):</strong> An active inline defense mechanism that inspects traffic in real time and automatically takes mitigation actions (e.g., dropping packets, resetting connections, or dynamically updating firewall policies) upon identifying malicious behavior.</li>
+</ul>
+<p><strong>Why It Matters:</strong> Without these controls, network boundaries remain completely exposed to unauthorized access, remote code execution, lateral movement, and data exfiltration. As modern architectures decentralize, these controls remain essential for establishing trust boundaries, enforcing micro-segmentation, and providing visibility across local, cloud, and hybrid environments.</p>
+
+<h3>2. How It Works</h3>
+<p>Network security appliances operate across multiple OSI layers, utilizing specific mechanics depending on their design and deployment model.</p>
+
+<h4>Firewall Generations & Architecture</h4>
+<ul>
+  <li><strong>Packet Filter (Stateless - Layer 3/4):</strong> Evaluates individual packets against access control lists (ACLs) based strictly on source/destination IP, port, and protocol. Fast, but lacks context.</li>
+  <li><strong>Stateful Inspection (Layer 3/4):</strong> Tracks the state of active network connections in a state table. It validates whether incoming packets belong to an established TCP handshaked session or valid UDP stream, blocking unsolicited incoming traffic.</li>
+  <li><strong>Next-Generation Firewall (NGFW - Layer 7):</strong> Performs Deep Packet Inspection (DPI) to inspect application-layer payloads (e.g., differentiating standard HTTP traffic from BitTorrent masked over port 80). NGFWs integrate TLS decryption, user-identity mapping (Active Directory/IdP integration), and dynamic threat intelligence feeds.</li>
+</ul>
+
+<h4>IDS/IPS Detection & Deployment Mechanics</h4>
+<ul>
+  <li><strong>Deployment Modes:</strong>
+    <ul>
+      <li><em>IDS (Out-of-Band):</em> Connects to a network TAP or switch SPAN/mirror port. It receives copies of traffic, meaning</div><hr><div class='lesson'><h2>🔍 Deep Dive: Network Security</h2>
 <p><strong>Timestamp:</strong> 2026-12-31 16:51 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1304,28 +1331,7 @@ guard let requiredValue = optionalValue else { return }
   </li>
   <li><strong>Detection Engines:</strong>
     <ul>
-      <li></div><hr><div class='lesson'><h2>🔍 Deep Dive: PHP</h2>
-<p><strong>Timestamp:</strong> 2026-12-08 11:26 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>PHP (originally <em>Personal Home Page</em>, now a recursive acronym for <em>PHP: Hypertext Preprocessor</em>) was birthed in 1994 by Rasmus Lerdorf. Unlike general-purpose systems languages designed for algorithm computation or OS kernel construction, PHP was explicitly forged for the web domain. Its core philosophy was immediacy and pragmatism: solving dynamic HTML rendering without the overhead of persistent server setup or heavy compile steps.</p>
-
-<p>The defining architectural axiom of classic PHP is the <strong>Shared-Nothing Request Lifecycle</strong>. Every HTTP request enters an isolated environment, boots a ephemeral execution context, executes the script, flushes output to the stream, and completely destroys all memory allocations. This eliminates class-level state leaks, memory degradation over time (in web-serving mode), and multi-threading race conditions at the language runtime level.</p>
-
-<p>Originally a simple C-based CGI template engine, PHP evolved from a purely procedural imperative scripting wrapper into a multi-paradigm, gradually typed language. Modern PHP (8.x series) pairs a robust Java-like single-inheritance Object-Oriented model with functional constructs (first-class closures, pure functions, expressions) and optional Just-In-Time (JIT) compilation embedded inside the Zend Engine.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>PHP uses a C-style syntax heavily influenced by C++, Perl, and Java. Code execution starts within specific scope delimiters (<code>&lt;?php ... ?&gt;</code>), allowing the runtime to act as a textual stream preprocessor—passing raw markup directly to the output buffer while parsing code blocks.</p>
-
-<ul>
-    <li><strong>Sigils:</strong> Variables are explicitly prefixed with a dollar sign (<code>$variable</code>), a design inherited from Perl that allows effortless string interpolation without string-concatenation operators.</li>
-    <li><strong>Braces vs Indentation:</strong> Control flow uses explicit block scoping delimited by curly braces (<code>{}</code>). Semicolons (<code>;</code>) are mandatory statement terminators.</li>
-    <li><strong>Gradual & Scalar Typing:</strong> Type declarations are optional but fully supported for parameters, return values, and class properties. Using <code>declare(strict_types=1);</code> forces runtime scalar type enforcement, switching the engine from coercive mode (where string <code>"123"</code> becomes integer <code>123</code>) to strict execution mode.</li>
-    <li><strong>Structure & Autoloading:</strong> Modern PHP organizes code via namespaces (<code>namespace App\Services;</code>) compliant with the PSR-4 standard. Class files map directly to directory paths, dynamically loaded on-demand by the autoloader rather than via legacy manual file inclusions (<code>require</code>/<code>include</code>).</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>PHP abstracts manual pointer manipulation entirely, employing an internal memory pool allocator built into the Zend Engine (Zend Memory Manager or ZMM</div><hr>
+      <li></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
