@@ -17,7 +17,30 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
+<div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
+<p><strong>Timestamp:</strong> 2026-12-31 01:24 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>JavaScript was designed in 1995 by Brendan Eich at Netscape, engineered in just ten days. Its foundational mandate was to serve as a light, accessible dynamic language for the web browser—bridging the gap between static HTML markup and complex compiled Java applets. Syntactically, it borrowed Java's C-like surface mechanics; semantically, it drew heavily from <strong>Scheme</strong> (first-class functions, lexical scoping) and <strong>Self</strong> (prototypal inheritance).</p>
+
+<p>JavaScript solves the problem of runtime dynamic interaction across heterogeneous environments without requiring client-side compilation. It is an unopinionated, multi-paradigm language (functional, prototypal OOP, imperative, and event-driven). Its design philosophy heavily prioritizes runtime resilience and backward compatibility ("don't break the web") over static type safety, relying on dynamic type coercion and dynamic object shape extension.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>JavaScript uses C-style braces (<code>{}</code>) for statement blocks and flexible expression evaluations. Code execution is structured top-to-bottom within lexical execution contexts, governed by unique syntactic nuances:</p>
+
+<ul>
+  <li><strong>Lexical Scoping & Declarations:</strong> Modern JS enforces block-scoping via <code>let</code> and <code>const</code>, rectifying the legacy function-scoped, hoisted <code>var</code> keyword. <code>const</code> guarantees binding immutability, though object properties remain mutable.</li>
+  <li><strong>Automatic Semicolon Insertion (ASI):</strong> Semicolons are technically optional at line ends; the parser automatically inserts them using fallback rules. However, reliance on ASI can cause runtime ambiguities (e.g., IIFEs on new lines or return statements breaking across lines).</li>
+  <li><strong>Hoisting Mechanics:</strong> Function declarations are fully hoisted (creatable anywhere in scope), while <code>let</code> and <code>const</code> variables exist in a "Temporal Dead Zone" (TDZ) from block entry until their actual initialization.</li>
+  <li><strong>Module Systems:</strong> Code organization evolved from global scripts to CommonJS (<code>require</code>/<code>module.exports</code>) and finally native ECMAScript Modules (ESM: <code>import</code>/<code>export</code>), which enforce static analysis for tree-shaking optimizations.</li>
+</ul>
+
+<h3>3. Memory Management</h3>
+<p>JavaScript abstracts hardware interactions entirely, using automatic memory allocation and non-deterministic <strong>Garbage Collection (GC)</strong>. It offers no low-level manual memory allocation, pointer arithmetic, or Rust-style compile-time ownership semantics.</p>
+
+<ul>
+  <li><strong>Garbage Collection Strategy:</strong> Modern engines (e.g., V8) utilize a generational <strong>Mark-and-Sweep</strong> garbage collector. Objects are partitioned into Young (frequently allocated/collected) and Old generations. Objects remaining reachable from root references (the global object, call stack frames) are preserved; unreachable memory graphs are reclaimed.</li>
+  <li><strong>Engine Optimizations:</strong> V8 uses <em>Hidden Classes (Shapes)</em> and <em>Inline Caching (IC)</em> to convert dynamic JavaScript property lookups into static offset lookups in machine code. Changing</div><hr><div class='lesson'><h2>🔍 Deep Dive: Malware Analysis</h2>
 <p><strong>Timestamp:</strong> 2026-12-30 20:28 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1293,27 +1316,7 @@ guard let requiredValue = optionalValue else { return }
 <p>Python abstracts raw pointer arithmetic entirely, employing a dual-layer automated memory management strategy:</p>
 
 <ul>
-    <li><strong></div><hr><div class='lesson'><h2>🔍 Deep Dive: JavaScript</h2>
-<p><strong>Timestamp:</strong> 2026-12-07 01:33 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>JavaScript was created in 1995 by Brendan Eich at Netscape under extreme time constraints (famously prototyped in 10 days). Its original mandate was to serve as a lightweight, accessible "glue language" for the browser, enabling non-professional developers to manipulate DOM elements, handle client-side form validation, and inject dynamism into web pages without requiring full server round-trips.</p>
-<p>Architecturally, JavaScript is a multi-paradigm language formed by an idiosyncratic confluence of dynamic programming language concepts:</p>
-<ul>
-    <li><strong>Scheme:</strong> First-class functions, higher-order functions, and lexical closures.</li>
-    <li><strong>Self:</strong> Prototype-based delegation rather than class-based inheritance.</li>
-    <li><strong>Java/C:</strong> Syntax surface structure (curly braces, C-style statements) engineered intentionally to appeal to 1990s enterprise developers.</li>
-</ul>
-<p>JavaScript solved the critical problem of real-time client-side interactivity. With the introduction of V8 (JIT compilation) and Node.js, JavaScript evolved from a simple browser scripting engine into an isomorphic, ubiquitous runtime operating across browsers, edge nodes, backend services, mobile devices, and embedded systems.</p>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>JavaScript utilizes a C-family, block-scoped syntax structured by curly braces <code>{}</code>. Statements are delimited by semicolons, though the language engine includes an Automatic Semicolon Insertion (ASI) mechanism—a source of historic syntactic ambiguity that leads most systems architects to mandate explicit semicolon usage via linters.</p>
-<p>Key structural elements include:</p>
-<ul>
-    <li><strong>Dynamic & Weak Typing:</strong> Types are associated with runtime values, not static variable declarations. Dynamic type coercion occurs automatically during binary operations (e.g., <code>"5" - 1 === 4</code>, but <code>"5" + 1 === "51"</code>). Strict equality (<code>===</code>) is preferred over abstract equality (<code>==</code>) to bypass coercion edge cases.</li>
-    <li><strong>Variable Binding Mechanics:</strong> 
-        <ul>
-            <li><code>var</code>: Function-scoped or globally scoped, subject to variable hoisting</div><hr>
+    <li><strong></div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
