@@ -17,7 +17,48 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<p><strong>Timestamp:</strong> 2027-01-01 19:17 UTC</p>
+
+<h3>1. What It Is & Why It Matters</h3>
+<p><strong>Social Engineering</strong> is the psychological manipulation of human targets to trick them into divulging confidential information, granting unauthorized physical or logical access, or executing actions that compromise an organization's security posture. Rather than exploiting zero-day software vulnerabilities or cracking cryptographic algorithms, social engineering targets the cognitive biases inherent in human nature—such as trust, fear, helpfulness, and deference to authority.</p>
+
+<p>In modern cybersecurity, social engineering represents the premier vector for initial access. High-grade encryption, endpoint detection and response (EDR), and robust network segmentations can be instantly rendered ineffective if an attacker obtains legitimate employee credentials or convinces an administrator to approve a malicious multi-factor authentication (MFA) push notification. It transforms the human element into the primary attack surface, proving that the most sophisticated security stack can be bypassed by exploiting human psychology.</p>
+
+<h3>2. How It Works</h3>
+<p>Social engineering operates as a structured methodology, typically following a four-stage execution lifecycle:</p>
+
+<ul>
+    <li><strong>1. Information Gathering (OSINT):</strong> The attacker conducts Reconnaissance using Open Source Intelligence (OSINT). They harvest employee directories, LinkedIn profiles, organizational charts, tech stacks, corporate terminology, and active vendor relationships.</li>
+    <li><strong>2. Establishing Rapport & Pretexting:</strong> The attacker crafts a plausible persona (the "pretext") designed to exploit specific psychological triggers. They establish communication through an appropriate channel (email, phone, messaging apps) and build initial trust.</li>
+    <li><strong>3. Exploitation:</strong> Once trust or compliance is established, the attacker executes the primary objective. This may involve coaxing a target into clicking a malicious link, executing a payload, revealing a password, transferring funds, or approving a secondary authentication prompt.</li>
+    <li><strong>4. Execution & Exfiltration:</strong> The attacker leverages the gained access or credentials to achieve their goal (e.g., deploying ransomware, stealing IP, or persisting on the network) while systematically severing communication to delay detection.</li>
+</ul>
+
+<p><strong>Core Psychological Triggers Leveraged:</strong></p>
+<ul>
+    <li><strong>Authority:</strong> Impersonating executives (CEO fraud), IT support, or legal entities.</li>
+    <li><strong>Urgency:</strong> Fabricating crises (e.g., "Account suspended within 15 minutes") to bypass critical thinking.</li>
+    <li><strong>Social Proof / Familiarity:</strong> Mimicking common company processes, internal lingo, or mutual connections.</li>
+    <li><strong>Fear & Intimidation:</strong> Threatening disciplinary action, termination, or legal consequences if instructions aren't followed immediately.</li>
+    <li><strong>Reciprocity & Greed:</strong> Offering fake bonuses, gifts, or assistance in exchange for small favors.</li>
+</ul>
+
+<h3>3. Common Attack/Defense Techniques</h3>
+
+<h4>Offensive Techniques</h4>
+<ul>
+    <li><strong>Spear Phishing & Whaling:</strong> Highly customized email attacks directed at specific individuals or high-profile executives, heavily leveraging OSINT.</li>
+    <li><strong>Vishing (Voice Phishing):</strong> Direct phone calls—often utilizing AI voice cloning—impersonating IT helpdesk personnel to steal credentials or reset MFA tokens.</li>
+    <li><strong>Smishing (SMS Phishing):</strong> Text-based lures directing users to adversary-controlled reverse-proxy phishing kits.</li>
+    <li><strong>Adversary-in-the-Middle (AiTM) Phishing:</strong> Proxies like Evilginx that sit between the user and legitimate login portals, capturing active session tokens and bypassing legacy MFA.</li>
+    <li><strong>MFA Fatigue / Prompt Bombing:</strong> Spamming a target with dozens of push notifications until they blindly approve one out of frustration or distraction.</li>
+    <li><strong>Tailgating / Physical Pretexting:</strong> Following authorized personnel into secure facilities by dressing as delivery workers, maintenance crew, or auditors.</li>
+</ul>
+
+<h4>Defensive Measures</h4>
+<ul>
+    <li><strong>FIDO2 / WebAuthn Hardware Keys:</strong> Transitioning to phishing-resistant authentication methods (such as YubiKeys or Passkeys) that bind authentication to the specific domain, neutralizing AiTM attacks and MFA fatigue.</div><hr><div class='lesson'><h2>🔍 Deep Dive: C++</h2>
 <p><strong>Timestamp:</strong> 2027-01-01 03:22 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1290,50 +1331,7 @@ Python manages memory automatically using a dual strategy within its primary run
 
 <h4>Defensive Measures</h4>
 <ul>
-  <li><strong>TLS/SSL Forward Proxy Decryption</div><hr><div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
-<p><strong>Timestamp:</strong> 2026-12-09 07:16 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Swift was created at Apple by Chris Lattner and a dedicated language team, introduced in 2014 as a modern replacement for Objective-C. Objective-C, while powerful due to its Smalltalk-style dynamic message passing built on top of C, carried over 30 years of legacy baggage: unchecked pointers, unsafe dynamic dispatch, verbose syntax, header file maintenance, and implicit `nil` pointer dereferencing (C.A.R. Hoare's "Billion-Dollar Mistake").</p>
-
-<p>Swift was designed with three foundational goals: <strong>Safety</strong>, <strong>Speed</strong>, and <strong>Expressiveness</strong>. Its core logic bridges the gap between low-level performance (like C++) and high-level developer ergonomics (like Python or Ruby).</p>
-
-<p>From a PL theory perspective, Swift is multi-paradigm:</p>
-<ul>
-    <li><strong>Protocol-Oriented Programming (POP):</strong> Swift privileges interface abstraction and composition via protocols and protocol extensions over classical class-based inheritance hierarchies.</li>
-    <li><strong>Value-Oriented Programming:</strong> It favors immutability and value semantics (`struct`, `enum`) over reference semantics (`class`) to prevent unintended state sharing.</li>
-    <li><strong>Functional Programming Elements:</strong> Algebraically typed sum types (`enum`), powerful pattern matching, first-class functions, higher-order functions (`map`, `filter`, `reduce`), and Monadic error handling (`Optional`, `Result`).</li>
-    <li><strong>Procedural & Imperative:</strong> Allows sequential, high-performance imperative code compiled via LLVM straight to native machine instructions.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Swift features a clean, block-scoped (`{}`) syntax heavily influenced by Rust, Haskell, C#, and Python. Semicolons are optional and idiomatically omitted. Whitespace is insignificant, but string interpolation and operator definitions require strict lexical formatting.</p>
-
-<p>Key syntactic characteristics include:</p>
-<ul>
-    <li><strong>Type Inference & Safety:</strong> Swift uses a strong, static type system with sophisticated type inference (derived from constraint-based Hindley-Milner type inference algorithms). You rarely need explicit type annotations unless disambiguating.</li>
-    <li><strong>First-Class Optionals:</strong> Nullability is explicit. A type `T` can never be `nil`. To represent absence of value, Swift wraps `T` inside an algebraic Enum `Optional<Wrapped>` (syntactic sugar: `T?`).
-<pre><code>// Unwrapping safely via conditional binding
-if let value = optionalValue {
-    print(value)
-} else {
-    // Handling absence
-}
-
-// Early exit pattern matching
-guard let requiredValue = optionalValue else { return }
-</code></pre>
-    </li>
-    <li><strong>Code Organization:</strong> Swift eliminates header files (`.h`). Code is organized into <em>Modules</em>. Any symbol declared inside a file is automatically accessible across the entire module unless restricted by access control modifiers (`private`, `fileprivate`, `internal`, `package`, `public`, `open`).</li>
-</ul>
-
-<h3>3. Memory Management</h3>
-<p>Unlike languages utilizing a tracing Garbage Collector (GC) with non-deterministic pause times (e.g., Java, Go), Swift uses <strong>Automatic Reference Counting (ARC)</strong> for reference types (`class`). Memory allocations for class instances are tracked at compile-time by injecting `retain` and `release` instructions.</p>
-
-<p>To eliminate memory leaks caused by reference cycles, Swift relies on explicit memory ownership modifiers:</p>
-<ul>
-    <li><code>strong</code>: Default reference type keeping a strong pointer incrementing the reference count.</li>
-    <li><code>weak</code>: Non-owning reference stored as an optional. When the referenced</div><hr>
+  <li><strong>TLS/SSL Forward Proxy Decryption</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
