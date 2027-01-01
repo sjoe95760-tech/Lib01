@@ -17,7 +17,44 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
+<div class='lesson'><h2>🔍 Deep Dive: C++</h2>
+<p><strong>Timestamp:</strong> 2027-01-01 03:22 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>C++ was designed by Bjarne Stroustrup starting in 1979 (originally as "C with Classes") to bridge the gap between high-level architectural abstraction and low-level hardware manipulation. It sought to combine the efficiency and hardware proximity of C with the expressive organizational capabilities of Simula's object-oriented paradigm.</p>
+
+<p>The foundational design philosophy of C++ is the <strong>Zero-Overhead Principle</strong> (or "Zero-Cost Abstractions"):</p>
+<ul>
+    <li>What you don't use, you don't pay for.</li>
+    <li>What you do use, you couldn't hand-code any better yourself.</li>
+</ul>
+
+<p>Unlike languages that impose runtime taxes (such as virtual machine interpretation, garbage collection pauses, or mandatory boxing/unboxing), C++ favors compile-time resolution. It is fundamentally a multi-paradigm language: procedural, object-oriented, generic (via compile-time templates), functional (via lambdas and constexpr evaluation), and metaprogramming-driven.</p>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>C++ inherits C’s block-structured lexical design. It uses curly braces <code>{}</code> to define scope boundaries and semicolons <code>;</code> to terminate statements. Whitespace is insignificant to the compiler.</p>
+
+<p>Code organization is historically split across two translation phases, though modern C++ is transitioning:</p>
+<ul>
+    <li><strong>Header Files (<code>.h</code> / <code>.hpp</code>):</strong> Declare interfaces, types, template definitions, and inline functions.</li>
+    <li><strong>Source Files (<code>.cpp</code>):</strong> Contain executable implementation logic.</li>
+    <li><strong>Modules (C++20 onwards):</strong> Provide deterministic, non-preprocessor import semantics (<code>import std;</code>) to eliminate header redundancy and speed up compilation.</li>
+</ul>
+
+<p>The compilation model flows through a <strong>Preprocessor</strong> (macro expansion, header inclusion), a <strong>Compiler</strong> (translates translation units into machine object code), and a <strong>Linker</strong> (resolves symbols across object files and libraries into a static binary or dynamic library).</p>
+
+<p>C++ is strongly and statically typed. Type inference exists via keywords like <code>auto</code> and <code>decltype</code>, evaluated strictly at compile time without runtime dynamic typing penalties.</p>
+
+<h3>3. Memory Management</h3>
+<p>C++ shuns automatic non-deterministic runtime Garbage Collection (GC) in favor of <strong>Deterministic Resource Management</strong> via standard ownership rules and stack semantics.</p>
+
+<p>Memory is segmented primarily into:</p>
+<ul>
+    <li><strong>Stack:</strong> Frame-allocated, high-performance contiguous memory managed automatically by scope lifetimes.</li>
+    <li><strong>Heap (Free Store):</strong> Dynamic allocation via lower-level primitives (<code>new</code>/<code>delete</code>) or system allocators.</li>
+</ul>
+
+<p>Modern C++ manages memory through the <strong>RAII (Resource Acquisition Is Initialization)</strong> idiom paired with deterministic destruction. When an object leaves scope, its destructor triggers automatically. Ownership is explicitly modeled using Smart Pointers (introduced in C++11):</</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
 <p><strong>Timestamp:</strong> 2026-12-31 22:23 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1296,42 +1333,7 @@ guard let requiredValue = optionalValue else { return }
 <p>To eliminate memory leaks caused by reference cycles, Swift relies on explicit memory ownership modifiers:</p>
 <ul>
     <li><code>strong</code>: Default reference type keeping a strong pointer incrementing the reference count.</li>
-    <li><code>weak</code>: Non-owning reference stored as an optional. When the referenced</div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
-<p><strong>Timestamp:</strong> 2026-12-08 22:43 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>In network security architecture, <strong>Firewalls</strong> and <strong>Intrusion Detection/Prevention Systems (IDS/IPS)</strong> form the foundational bedrock of perimeter defense, traffic control, and inline threat detection. While often deployed together or bundled within Next-Generation Firewalls (NGFWs), they serve distinct operational purposes:</p>
-
-<ul>
-  <li><strong>Firewall:</strong> A network security device or software module that monitors and filters incoming and outgoing network traffic based on an organization's previously established security policies. Its core goal is traffic control—permitting legitimate communications while blocking unauthorized access.</li>
-  <li><strong>Intrusion Detection System (IDS):</strong> A passive monitoring mechanism that inspects network traffic or system logs for malicious activity or policy violations, issuing alerts to security operation centers (SOCs) without actively altering traffic flow.</li>
-  <li><strong>Intrusion Prevention System (IPS):</strong> An active control system positioned inline with network traffic that inspects, detects, and automatically blocks or mitigates threat payloads in real time.</li>
-</ul>
-
-<p><strong>Why It Matters:</strong> Without these controls, an enterprise network is flat, transparent, and defenseless. Any exposed service becomes immediately reachable by automated scanners, exploit kits, and adversary infrastructure. Firewalls enforce structural boundaries (segmentation and perimeter defense), while IDS/IPS provide deep payload inspection to catch threat actors attempting to exploit reachable services.</p>
-
-<h3>2. How It Works</h3>
-
-<h4>Firewall Mechanics</h4>
-<p>Firewalls operate across different layers of the OSI model using various filtering approaches:</p>
-<ul>
-  <li><strong>Stateless Packet Filtering (OSI Layers 3–4):</strong> Inspects individual packets in isolation based on source/destination IP addresses, ports, and protocols (e.g., matching against Access Control Lists - ACLs). It has no memory of past connection states.</li>
-  <li><strong>Stateful Inspection (OSI Layers 3–4):</strong> Tracks the state of active network connections via a connection table (e.g., monitoring TCP three-way handshakes: <code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>). It automatically allows return traffic for established outbound sessions.</li>
-  <li><strong>Application-Layer / Next-Gen Firewalls (NGFW) (OSI Layers 3–7):</strong> Decodes and inspects protocol payloads (e.g., HTTP, DNS, SMB), performs SSL/TLS decryption, integrates threat intelligence feeds, and maps traffic to specific users or applications rather than relying solely on port numbers.</li>
-</ul>
-
-<h4>IDS/IPS Mechanics</h4>
-<p>IDS/IPS solutions rely on positioning and inspection engines to evaluate network streams:</p>
-<ul>
-  <li><strong>Deployment Modes:</strong>
-    <ul>
-      <li><em>Out-of-Band (IDS):</em> Receives a copy of network traffic via a SPAN (Switched Port Analyzer) port or network TAP. It analyzes traffic asynchronously without adding latency or risk of breaking legitimate connections.</li>
-      <li><em>Inline (IPS):</em> Sits directly in the flow of traffic (e.g., as a transparent bridge). Every packet must pass through the IPS engine; if malicious pattern rules trigger, the packet is dropped immediately.</li>
-    </ul>
-  </li>
-  <li><strong>Detection Engines:</strong>
-    <ul>
-      <li></div><hr>
+    <li><code>weak</code>: Non-owning reference stored as an optional. When the referenced</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
