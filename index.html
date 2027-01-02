@@ -17,7 +17,29 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Swift</h2>
+<p><strong>Timestamp:</strong> 2027-01-02 07:28 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Swift was designed by Chris Lattner and Apple engineers, debuting in 2014, with a core mission: replace Objective-C with a modern, high-performance systems and application language. Objective-C carried decades of legacy from Smalltalk and C—bringing low-level unsafe pointers, dynamic message passing overhead, and verbose syntax. Swift was architected around three non-negotiable pillars: <strong>Safety</strong>, <strong>Speed</strong>, and <strong>Expressiveness</strong>.</p>
+
+<p>From a programming language theory (PLT) perspective, Swift is a static, strongly typed, multi-paradigm language built on top of the <strong>LLVM compiler infrastructure</strong>. It solves several critical industry problems:</p>
+
+<ul>
+    <li><strong>Undefined Behavior &amp; Pointer Unsafety:</strong> Standard operations in Swift prevent uninitialized variables, array out-of-bounds access, and integer overflows (which trap deterministically rather than silently corrupting memory).</li>
+    <li><strong>The "Billion-Dollar Mistake":</strong> Swift eliminates implicit `null` references through a explicit algebraic optional type (`Optional<Wrapped>`), baked directly into the type system and checked at compile-time.</li>
+    <li><strong>Protocol-Oriented Programming (POP):</strong> Rather than relying heavily on deep classical OOP inheritance hierarchies (which suffer from the fragile base class problem and tight coupling), Swift emphasizes composition via protocols, default protocol implementations via extensions, and static polymorphism through generics.</li>
+    <li><strong>Zero-Cost Abstractions:</strong> Through the <em>Swift Intermediate Language (SIL)</em> optimizer, high-level declarative idioms (generics, closures, value types) are aggressively optimized, devirtualized, and monomorphized into lean, bare-metal native instructions.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Swift borrows syntactic ergonomics from languages like Rust, Scala, and Haskell while retaining a familiar C-style block structure (`{}`). It strips away legacy ceremony: semicolons are omitted by default, parentheses around conditional expressions are unnecessary, and type inference allows for minimal type annotations without sacrificing static type safety.</p>
+
+<p>Key structural and syntactic characteristics include:</p>
+
+<ul>
+    <li><strong>Modules and Namespaces:</strong> Swift discards C header files (`.h`). Code is organized into implicitly namespaced <em>Modules</em>. Any file within a target can access symbols in other files of the same target without explicit imports.</li>
+    <li><strong>Control Flow &amp; Pattern Matching:</strong> Control flow is expression-driven and pattern</div><hr><div class='lesson'><h2>🔍 Deep Dive: Python</h2>
 <p><strong>Timestamp:</strong> 2027-01-02 00:58 UTC</p>
 
 <h3>1. Core Logic & Design Philosophy</h3>
@@ -1284,26 +1306,7 @@ Python manages memory automatically using a dual strategy within its primary run
   <li><strong>Static/Global Memory:</strong> Allocated for the entire process duration.</li>
 </ul>
 <p>Modern C++ (C++11 through C++26) enforces <strong>RAII (Resource Acquisition Is Initialization)</strong> as its primary resource management paradigm. Resources (heap memory, file handles, socket descriptors, mutex locks) are bound to the object lifetime of stack-allocated wrapper objects. Destruction is non-deterministic in GC languages, but strictly deterministic in C++: when a scope closes, stack object destructors fire in reverse order of construction.</p>
-<p>Ownership patterns are formally captured using standard smart pointers and move semantics:</</div><hr><div class='lesson'><h2>🔍 Deep Dive: Ruby</h2>
-<p><strong>Timestamp:</strong> 2026-12-10 10:55 UTC</p>
-
-<h3>1. Core Logic & Design Philosophy</h3>
-<p>Ruby was created in 1995 by Yukihiro "Matz" Matsumoto with a foundational philosophy centered on developer happiness, human-centric ergonomics, and expressive elegance. Matz famously designed Ruby according to the "Principle of Least Surprise" (specifically tuned to surprise human intuition as little as possible, rather than prioritizing compiler simplicity or raw execution speed).</p>
-
-<p>Architecturally, Ruby solves the tension between the strict OO rigidity of C++/Java and the pragmatic, textual power of scripting languages like Perl. Its design combines three primary influences:</p>
-<ul>
-    <li><strong>Pure Object-Oriented Programming (Smalltalk-style):</strong> Every value in Ruby is a full-fledged object—including primitive literals like integers (<code>1</code>), booleans, and <code>nil</code>. There are no primitive types vs. wrapper types.</li>
-    <li><strong>Functional Dynamic Mechanics (Lisp/Scheme-style):</strong> First-class blocks, lambdas, closures, and higher-order iteration methods are built into the core control flow of the language.</li>
-    <li><strong>Text-Processing &amp; Utility Ergonomics (Perl-style):</strong> Expressive syntax for regular expressions, string manipulation, and system scripting without boilerplate.</li>
-</ul>
-
-<h3>2. Syntax, Structure & Flow</h3>
-<p>Ruby’s syntax is clean, block-oriented, and explicitly designed to feel natural to read. It eschews curly braces for structural code blocks in favor of explicit <code>end</code> statements, while reserving braces for inline blocks and hash literals.</p>
-
-<ul>
-    <li><strong>Block-Delimited Scope:</strong> Methods, classes, modules, and control structures are delimited by keywords: <code>def ... end</code>, <code>class ... end</code>, <code>if ... end</code>.</li>
-    <li><strong>Semicolons &amp; Expressions:</strong> Semicolons are optional and rarely used; newlines act as logical statement separators. Almost every construct in Ruby is an expression that yields a value (e.g., <code>if</code> statements return the value of their evaluated branch).</li>
-    </div><hr>
+<p>Ownership patterns are formally captured using standard smart pointers and move semantics:</</div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
