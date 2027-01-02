@@ -17,7 +17,25 @@
     <p>This page is automatically updated hourly by Gemini (free tier).
        It learns the logic, structure, and patterns of programming languages and cybersecurity topics.</p>
     <hr>
-<div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
+<div class='lesson'><h2>🔍 Deep Dive: Python</h2>
+<p><strong>Timestamp:</strong> 2027-01-02 00:58 UTC</p>
+
+<h3>1. Core Logic & Design Philosophy</h3>
+<p>Python was conceived in the late 1980s by Guido van Rossum as a successor to the ABC language, designed to bridge the gap between shell scripting and C systems programming. Its primary design goal is maximizing developer productivity and code readability over raw execution performance.</p>
+<p>The philosophical backbone of the language is codified in <strong>The Zen of Python (PEP 20)</strong>, emphasizing core axioms such as <em>"Readability counts,"</em> <em>"Explicit is better than implicit,"</em> and <em>"There should be one—and preferably only one—obvious way to do it."</em></p>
+<p>Architecturally, Python is a high-level, interpreted (byte-compiled), dynamic multi-paradigm language. It seamlessly unifies:</p>
+<ul>
+  <li><strong>Object-Oriented Programming (OOP):</strong> Everything in Python is a first-class object at runtime (including functions, classes, and types).</li>
+  <li><strong>Procedural Programming:</strong> Clean, sequential execution flow with global or module-scoped functions.</li>
+  <li><strong>Functional Programming:</strong> Supports higher-order functions, lambda expressions, map/filter/reduce, and list comprehensions.</li>
+</ul>
+
+<h3>2. Syntax, Structure & Flow</h3>
+<p>Python enforces the <strong>off-side rule</strong>, utilizing significant whitespace and indentation to define block scope rather than braces (<code>{}</code>) or keyword delimiters (<code>begin/end</code>). This eliminates stylistic variance across codebases.</p>
+<ul>
+  <li><strong>Syntactic Rules:</strong> Semicolons are valid for separating single-line statements, but their use is idiomatic antipattern. Statements end at newlines unless explicitly escaped with a backslash or enclosed in parentheses/brackets.</li>
+  <li><strong>Type System:</strong> Dynamic and strongly typed. Variables are unbound references (names) pointing to typed objects in heap memory. Type conversions do not happen implicitly (e.g., <code>"5" + 3</code> raises a <code>TypeError</code>).</li>
+  <li><strong>Code Organization:</strong> Code is modularized into <code>.py</code> files (Modules) and directories containing an <code>__init__.py</code> (Packages). Execution runs top-to-bottom, parsing source code into AST, compiling it to bytecode (<code>.</div><hr><div class='lesson'><h2>🔍 Deep Dive: Social Engineering</h2>
 <p><strong>Timestamp:</strong> 2027-01-01 19:17 UTC</p>
 
 <h3>1. What It Is & Why It Matters</h3>
@@ -1285,53 +1303,7 @@ Python manages memory automatically using a dual strategy within its primary run
 <ul>
     <li><strong>Block-Delimited Scope:</strong> Methods, classes, modules, and control structures are delimited by keywords: <code>def ... end</code>, <code>class ... end</code>, <code>if ... end</code>.</li>
     <li><strong>Semicolons &amp; Expressions:</strong> Semicolons are optional and rarely used; newlines act as logical statement separators. Almost every construct in Ruby is an expression that yields a value (e.g., <code>if</code> statements return the value of their evaluated branch).</li>
-    </div><hr><div class='lesson'><h2>🔍 Deep Dive: Firewalls & IDS/IPS</h2>
-<p><strong>Timestamp:</strong> 2026-12-09 22:52 UTC</p>
-
-<h3>1. What It Is & Why It Matters</h3>
-<p>In modern enterprise architecture, <strong>Firewalls</strong> and <strong>Intrusion Detection/Prevention Systems (IDS/IPS)</strong> serve as the foundational security posture for controlling, monitoring, and inspecting network traffic. <strong>Firewalls</strong> act as traffic gatekeepers between trusted internal networks and untrusted external environments (like the public internet) based on pre-defined security rules. <strong>IDS</strong> acts as a passive surveillance camera that monitors traffic and alerts analysts to malicious activity, while an <strong>IPS</strong> is an active guard positioned inline to detect and automatically block threats in real time.</p>
-
-<p>Without these controls, an organization suffers from a "hard shell, soft interior" vulnerability—or worse, a completely open topology. Unfiltered networks permit arbitrary connections, allowing attackers to perform reconnaissance, exploit exposed service vulnerabilities, move laterally across environments, and exfiltrate sensitive data completely unnoticed.</p>
-
-<h3>2. How It Works</h3>
-<p>Network security appliances operate across multiple OSI model layers, utilizing distinct mechanisms to inspect and control data flows:</p>
-
-<ul>
-  <li><strong>Packet-Filtering Firewalls (Layer 3 & 4):</strong> Inspect packet headers (Source/Destination IP, Source/Destination Port, Protocol).
-    <ul>
-      <li><em>Stateless:</em> Evaluates each packet in isolation against static Access Control Lists (ACLs).</li>
-      <li><em>Stateful:</em> Maintains a connection state table (tracking TCP handshakes like <code>SYN</code>, <code>SYN-ACK</code>, <code>ESTABLISHED</code>) to automatically allow legitimate return traffic.</li>
-    </ul>
-  </li>
-  <li><strong>Next-Generation Firewalls (NGFW) & Web Application Firewalls (WAF) (Layer 7):</strong> Perform deep application-level inspection, integrating context like identity, application protocols (HTTP, DNS, SSH), and URL filtering. WAFs specifically target Layer 7 web attacks like SQL Injection (SQLi) and Cross-Site Scripting (XSS).</li>
-  <li><strong>IDS/IPS Architecture & Placement:</strong>
-    <ul>
-      <li><em>IDS (Out-of-Band):</em> Deployed via SPAN/TAP ports to receive copies of traffic. It analyzes data without impacting network performance, generating alerts (e.g., via SIEM integration) when threats are found.</li>
-      <li><em>IPS (Inline):</em> Situated directly in the traffic flow path (e.g., between the router and core switch). It can modify or drop malicious packets, reset connections (sending TCP <code>RST</code> flags), or dynamically update firewall drop rules.</li>
-    </ul>
-  </li>
-  <li><strong>Detection Engines:</strong>
-    <ul>
-      <li><em>Signature-Based:</em> Matches traffic against known patterns of malicious activity (e.g., matching a byte sequence of a known exploit payload). High accuracy for known threats, but useless against zero-days.</li>
-      <li><em>Anomaly-Based:</em> Builds a baseline of "normal" network behavior and alerts on statistical deviations (e.g., an internal workstation suddenly transferring gigabytes of data over port 53).</li>
-      <li><em>Heuristic/Protocol Analysis:</em> Identifies non-conforming protocol behavior, such as malformed HTTP headers designed to crash a web server.</li>
-    </ul>
-  </li>
-</ul>
-
-<h3>3. Common Attack/Defense Techniques</h3>
-
-<h4>Offensive Techniques (Evasion & Attacks)</h4>
-<ul>
-  <li><strong>Packet Fragmentation:</strong> Splitting malicious payloads across smaller IP fragments so that simple signature engines fail to assemble and recognize the complete attack string.</li>
-  <li><strong>Protocol Tunneling:</strong> Encapsulating unauthorized protocols within allowed standard protocols (e.g., tunneling SSH or data exfiltration over DNS or ICMP traffic).</li>
-  <li><strong>Payload Obfuscation & Encoding:</strong> Encoding malicious requests (URL encoding, Base64, Unicode) to hide payloads from WAF and IPS signature matchers.</li>
-  <li><strong>Encryption Bypassing:</strong> Hiding C2 traffic inside valid HTTPS sessions where the firewall or IPS lacks TLS decryption capabilities.</li>
-</ul>
-
-<h4>Defensive Measures</h4>
-<ul>
-  <li><strong>TLS/SSL Forward Proxy Decryption</div><hr>
+    </div><hr>
     <footer>🔄 Updated hourly by Gemini (free tier). No human interaction required.</footer>
 </body>
 </html>
